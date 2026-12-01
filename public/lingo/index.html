@@ -2212,13 +2212,13 @@ async function viewGifts() {
       <p>Coin dars, so'z takrorlash, mashq, Oktagon va ketma-ket kunlar uchun yig'iladi. Coin yetgan sovg'a ochiladi.</p></div>
     ${[[1, "🎁 Kundalik sovg'alar"], [2, "🎧 Gadjetlar"], [3, "💎 Katta sovg'alar"]].map(([t, h]) => { const gs = r.gifts.filter((g) => (g.tier || 1) === t); return gs.length ? `<h3 class="gfh">${h}</h3><div class="gfl">${gs.map((g) => {
       const can = r.coins >= g.cost, pct = Math.min(100, Math.floor((r.coins / g.cost) * 100));
-      return `<div class="card gfi ${can ? "can" : ""} ${g.note ? "sup" : ""}"><span class="gfe"><img src="/lingo/gifts/${g.id}.jpg?v=2" alt="" loading="lazy"></span>
+      return `<div class="card gfi ${can ? "can" : ""} ${g.note ? "sup" : ""}"><span class="gfe"><img src="/lingo/gifts/${g.id}.jpg?v=3" alt="" loading="lazy"></span>
         <div class="gft">${g.note ? `<em class="gfn">⭐ ${esc(g.note)}</em>` : ""}<b>${esc(g.name)}</b><small>${IC.coin}${g.cost.toLocaleString("ru-RU")} coin</small>
           ${can ? "" : `<div class="gfp"><div style="width:${pct}%"></div></div><small class="muted">${pct}% · yana ${(g.cost - r.coins).toLocaleString("ru-RU")} coin</small>`}</div>
         ${can ? `<button class="gfb" data-g="${g.id}">Olish</button>` : `<span class="gfl0">🔒</span>`}</div>`;
     }).join("")}</div>` : ""; }).join("")}
     <p class="muted" style="font-size:12px;text-align:center;margin:10px 0 18px">Sovg'alar va coin narxlari akademiya tomonidan o'zgartirilishi mumkin</p>
-    ${r.claims.length ? `<h3 class="okh">🎁 Mening sovg'alarim</h3><div class="rl">${r.claims.map((c) => `<div class="ri"><span class="p gfm"><img src="/lingo/gifts/${c.gift}.jpg?v=2" alt=""></span><span class="nm">${esc(c.name)}<em class="gfs ${st[c.status][1]}">${st[c.status][0]}</em></span><span class="xp">-${c.cost}</span></div>`).join("")}</div>` : ""}`;
+    ${r.claims.length ? `<h3 class="okh">🎁 Mening sovg'alarim</h3><div class="rl">${r.claims.map((c) => `<div class="ri"><span class="p gfm"><img src="/lingo/gifts/${c.gift}.jpg?v=3" alt=""></span><span class="nm">${esc(c.name)}<em class="gfs ${st[c.status][1]}">${st[c.status][0]}</em></span><span class="xp">-${c.cost}</span></div>`).join("")}</div>` : ""}`;
   $("#gf").querySelectorAll(".gfb").forEach((b) => (b.onclick = async () => {
     const g = r.gifts.find((x) => x.id === b.dataset.g);
     if (!confirm(`${g.name} uchun ${g.cost.toLocaleString("ru-RU")} coin sarflanadi. Davom etasizmi?`)) return;
