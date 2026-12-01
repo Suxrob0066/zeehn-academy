@@ -608,7 +608,7 @@ h2.t{font-size:22px;font-weight:800;letter-spacing:-.3px;margin-bottom:12px}
 .gfh{font-size:16px;font-weight:800;margin:20px 2px 0}
 .gfi.sup{background:linear-gradient(135deg,#EAF3FF,#FFF6DD);border:2px solid #FFB21E}
 .gfi.sup .gfe{background:#fff}
-.gfi .gfe{width:76px;height:76px;background:#EEF4FF;border-radius:20px}.gfe img{width:70px;height:70px;display:block}[data-theme=dark] .gfi .gfe{background:#E3EEFF}.gfm img{width:34px;height:34px;display:block}
+.gfi .gfe{width:84px;height:84px;background:linear-gradient(160deg,#FFFFFF,#E9F1FF);border-radius:22px}.gfe img{width:80px;height:80px;display:block}[data-theme=dark] .gfi .gfe{background:#E3EEFF}.gfm img{width:34px;height:34px;display:block}
 [data-theme=dark] .gfi.sup{background:linear-gradient(135deg,#13285E,#3A2C0A)}[data-theme=dark] .gfi.sup .gfe{background:#fff}
 .gfn{font-style:normal;align-self:flex-start;font-size:11px;font-weight:800;color:#8A5300;background:#FFE3A3;border-radius:999px;padding:2px 9px;margin-bottom:2px}
 .gfi{display:flex;align-items:center;gap:14px}
@@ -2212,13 +2212,13 @@ async function viewGifts() {
       <p>Coin dars, so'z takrorlash, mashq, Oktagon va ketma-ket kunlar uchun yig'iladi. Coin yetgan sovg'a ochiladi.</p></div>
     ${[[1, "🎁 Kundalik sovg'alar"], [2, "🎧 Gadjetlar"], [3, "💎 Katta sovg'alar"]].map(([t, h]) => { const gs = r.gifts.filter((g) => (g.tier || 1) === t); return gs.length ? `<h3 class="gfh">${h}</h3><div class="gfl">${gs.map((g) => {
       const can = r.coins >= g.cost, pct = Math.min(100, Math.floor((r.coins / g.cost) * 100));
-      return `<div class="card gfi ${can ? "can" : ""} ${g.note ? "sup" : ""}"><span class="gfe"><img src="/lingo/gifts/${g.id}.svg" alt="" loading="lazy"></span>
+      return `<div class="card gfi ${can ? "can" : ""} ${g.note ? "sup" : ""}"><span class="gfe"><img src="/lingo/gifts/${g.id}.png" alt="" loading="lazy"></span>
         <div class="gft">${g.note ? `<em class="gfn">⭐ ${esc(g.note)}</em>` : ""}<b>${esc(g.name)}</b><small>${IC.coin}${g.cost.toLocaleString("ru-RU")} coin</small>
           ${can ? "" : `<div class="gfp"><div style="width:${pct}%"></div></div><small class="muted">${pct}% · yana ${(g.cost - r.coins).toLocaleString("ru-RU")} coin</small>`}</div>
         ${can ? `<button class="gfb" data-g="${g.id}">Olish</button>` : `<span class="gfl0">🔒</span>`}</div>`;
     }).join("")}</div>` : ""; }).join("")}
     <p class="muted" style="font-size:12px;text-align:center;margin:10px 0 18px">Sovg'alar va coin narxlari akademiya tomonidan o'zgartirilishi mumkin</p>
-    ${r.claims.length ? `<h3 class="okh">🎁 Mening sovg'alarim</h3><div class="rl">${r.claims.map((c) => `<div class="ri"><span class="p gfm"><img src="/lingo/gifts/${c.gift}.svg" alt=""></span><span class="nm">${esc(c.name)}<em class="gfs ${st[c.status][1]}">${st[c.status][0]}</em></span><span class="xp">-${c.cost}</span></div>`).join("")}</div>` : ""}`;
+    ${r.claims.length ? `<h3 class="okh">🎁 Mening sovg'alarim</h3><div class="rl">${r.claims.map((c) => `<div class="ri"><span class="p gfm"><img src="/lingo/gifts/${c.gift}.png" alt=""></span><span class="nm">${esc(c.name)}<em class="gfs ${st[c.status][1]}">${st[c.status][0]}</em></span><span class="xp">-${c.cost}</span></div>`).join("")}</div>` : ""}`;
   $("#gf").querySelectorAll(".gfb").forEach((b) => (b.onclick = async () => {
     const g = r.gifts.find((x) => x.id === b.dataset.g);
     if (!confirm(`${g.name} uchun ${g.cost.toLocaleString("ru-RU")} coin sarflanadi. Davom etasizmi?`)) return;
