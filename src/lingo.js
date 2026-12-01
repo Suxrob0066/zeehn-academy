@@ -79,10 +79,17 @@ function botAnswers(level) {
 
 // ---------- Sovg'alar ----------
 const GIFTS = [
-  { id: "sticker", e: "📒", name: "Zeehn daftar va stiker", cost: 500 },
-  { id: "tshirt", e: "👕", name: "Zeehn futbolkasi", cost: 2500 },
-  { id: "course", e: "🎓", name: "1 oy bepul kurs", cost: 4000 },
-  { id: "headphones", e: "🎧", name: "Simsiz naushnik", cost: 10000 },
+  { id: "sticker", tier: 1, e: "📒", name: "Zeehn daftar va stiker", cost: 500 },
+  { id: "tshirt", tier: 1, e: "👕", name: "Zeehn futbolkasi", cost: 2500 },
+  { id: "course", tier: 1, e: "🎓", name: "1 oy bepul kurs", cost: 4000 },
+  { id: "headphones", tier: 2, e: "🎧", name: "Simsiz naushnik", cost: 10000 },
+  { id: "mouse", tier: 2, e: "🖱️", name: "Simsiz sichqoncha", cost: 12000 },
+  { id: "powerbank", tier: 2, e: "🔋", name: "Powerbank 10 000 mAh", cost: 15000 },
+  { id: "keyboard", tier: 2, e: "⌨️", name: "Klaviatura (RGB yoritgichli)", cost: 20000 },
+  { id: "speaker", tier: 2, e: "🔊", name: "Bluetooth kolonka", cost: 25000 },
+  { id: "watch", tier: 3, e: "⌚", name: "Smart soat", cost: 40000 },
+  { id: "tablet", tier: 3, e: "📱", name: "Planshet", cost: 80000 },
+  { id: "laptop", tier: 3, e: "💻", name: "Noutbuk", cost: 150000, note: "Super sovg'a" },
 ];
 
 // ---------- Dictionary & Translator ----------
