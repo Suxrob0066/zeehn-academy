@@ -79,6 +79,7 @@ function botAnswers(level) {
 
 // ---------- Sovg'alar ----------
 const GIFTS = [
+  { id: "pen", tier: 1, e: "🖊️", name: "Zeehn ruchkasi", cost: 300 },
   { id: "sticker", tier: 1, e: "📒", name: "Zeehn daftar va stiker", cost: 500 },
   { id: "tshirt", tier: 1, e: "👕", name: "Zeehn futbolkasi", cost: 2500 },
   { id: "course", tier: 1, e: "🎓", name: "1 oy bepul kurs", cost: 4000 },
