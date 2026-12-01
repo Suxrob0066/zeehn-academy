@@ -622,7 +622,7 @@ h2.t{font-size:22px;font-weight:800;letter-spacing:-.3px;margin-bottom:12px}
 .gfl0{font-size:22px;opacity:.6}
 .gfs{display:block;font-style:normal;font-size:12px;font-weight:600;margin-top:2px}.gfs.n{color:#C98200}.gfs.d{color:#147A3D}.gfs.c{color:var(--muted)}
 .okr .okres{min-width:0}.okcols .nm{white-space:normal;overflow:visible}.ri .xp{white-space:nowrap}
-@media (min-width:960px){.oksteps{grid-template-columns:repeat(4,1fr)}.okcols{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}.gfl{grid-template-columns:1fr 1fr}.okq h2{font-size:44px}}
+@media (min-width:960px){.oksteps{grid-template-columns:repeat(4,1fr)}.okcols{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}.gfl{grid-template-columns:repeat(2,minmax(0,1fr))}.gfl .gfi{gap:10px;padding:14px;flex-wrap:wrap}.gfl .gfi .gfe{width:68px;height:68px;border-radius:16px}.gfl .gfe img{width:68px;height:68px}.gfl .gft{flex:1 1 110px}.gfl .gft b{font-size:15px;line-height:1.25}.gfl .gfb{padding:10px 14px;margin-left:auto}.gfl .gfl0{display:none}.okq h2{font-size:44px}}
 
 .invb{background:var(--coin-bg);color:#8A5300;border-radius:14px;padding:11px 14px;font-size:14px;font-weight:600;margin:6px 0 12px;line-height:1.4}
 .okfr{width:100%;max-width:380px;margin-top:10px;padding:13px;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;font-size:15px;font-weight:700;border:2px solid rgba(255,255,255,.35)}
@@ -2212,13 +2212,13 @@ async function viewGifts() {
       <p>Coin dars, so'z takrorlash, mashq, Oktagon va ketma-ket kunlar uchun yig'iladi. Coin yetgan sovg'a ochiladi.</p></div>
     ${[[1, "🎁 Kundalik sovg'alar"], [2, "🎧 Gadjetlar"], [3, "💎 Katta sovg'alar"]].map(([t, h]) => { const gs = r.gifts.filter((g) => (g.tier || 1) === t); return gs.length ? `<h3 class="gfh">${h}</h3><div class="gfl">${gs.map((g) => {
       const can = r.coins >= g.cost, pct = Math.min(100, Math.floor((r.coins / g.cost) * 100));
-      return `<div class="card gfi ${can ? "can" : ""} ${g.note ? "sup" : ""}"><span class="gfe"><img src="/lingo/gifts/${g.id}.jpg?v=3" alt="" loading="lazy"></span>
+      return `<div class="card gfi ${can ? "can" : ""} ${g.note ? "sup" : ""}"><span class="gfe"><img src="/lingo/gifts/${g.id}.jpg?v=4" alt="" loading="lazy"></span>
         <div class="gft">${g.note ? `<em class="gfn">⭐ ${esc(g.note)}</em>` : ""}<b>${esc(g.name)}</b><small>${IC.coin}${g.cost.toLocaleString("ru-RU")} coin</small>
           ${can ? "" : `<div class="gfp"><div style="width:${pct}%"></div></div><small class="muted">${pct}% · yana ${(g.cost - r.coins).toLocaleString("ru-RU")} coin</small>`}</div>
         ${can ? `<button class="gfb" data-g="${g.id}">Olish</button>` : `<span class="gfl0">🔒</span>`}</div>`;
     }).join("")}</div>` : ""; }).join("")}
     <p class="muted" style="font-size:12px;text-align:center;margin:10px 0 18px">Sovg'alar va coin narxlari akademiya tomonidan o'zgartirilishi mumkin</p>
-    ${r.claims.length ? `<h3 class="okh">🎁 Mening sovg'alarim</h3><div class="rl">${r.claims.map((c) => `<div class="ri"><span class="p gfm"><img src="/lingo/gifts/${c.gift}.jpg?v=3" alt=""></span><span class="nm">${esc(c.name)}<em class="gfs ${st[c.status][1]}">${st[c.status][0]}</em></span><span class="xp">-${c.cost}</span></div>`).join("")}</div>` : ""}`;
+    ${r.claims.length ? `<h3 class="okh">🎁 Mening sovg'alarim</h3><div class="rl">${r.claims.map((c) => `<div class="ri"><span class="p gfm"><img src="/lingo/gifts/${c.gift}.jpg?v=4" alt=""></span><span class="nm">${esc(c.name)}<em class="gfs ${st[c.status][1]}">${st[c.status][0]}</em></span><span class="xp">-${c.cost}</span></div>`).join("")}</div>` : ""}`;
   $("#gf").querySelectorAll(".gfb").forEach((b) => (b.onclick = async () => {
     const g = r.gifts.find((x) => x.id === b.dataset.g);
     if (!confirm(`${g.name} uchun ${g.cost.toLocaleString("ru-RU")} coin sarflanadi. Davom etasizmi?`)) return;

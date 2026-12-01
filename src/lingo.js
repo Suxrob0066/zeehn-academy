@@ -79,19 +79,19 @@ function botAnswers(level) {
 
 // ---------- Sovg'alar ----------
 const GIFTS = [
-  { id: "pen", tier: 1, e: "🖊️", name: "Zeehn ruchkasi", cost: 300 },
-  { id: "sticker", tier: 1, e: "📒", name: "Zeehn daftar va stiker", cost: 500 },
+  { id: "notebook_pen", tier: 1, e: "📒", name: "Zeehn daftar va ruchka", cost: 800 },
   { id: "tshirt", tier: 1, e: "👕", name: "Zeehn futbolkasi", cost: 2500 },
   { id: "course", tier: 1, e: "🎓", name: "1 oy bepul kurs", cost: 4000 },
-  { id: "headphones", tier: 2, e: "🎧", name: "Simsiz naushnik", cost: 10000 },
-  { id: "mouse", tier: 2, e: "🖱️", name: "Simsiz sichqoncha", cost: 12000 },
+  { id: "headphones", tier: 1, e: "🎧", name: "Simsiz naushnik", cost: 10000 },
   { id: "powerbank", tier: 2, e: "🔋", name: "Powerbank 10 000 mAh", cost: 15000 },
-  { id: "keyboard", tier: 2, e: "⌨️", name: "Klaviatura (RGB yoritgichli)", cost: 20000 },
   { id: "speaker", tier: 2, e: "🔊", name: "Bluetooth kolonka", cost: 25000 },
-  { id: "watch", tier: 3, e: "⌚", name: "Smart soat", cost: 40000 },
+  { id: "kb_mouse", tier: 2, e: "⌨️", name: "Klaviatura va sichqoncha", cost: 30000 },
+  { id: "watch", tier: 2, e: "⌚", name: "Smart soat", cost: 40000 },
   { id: "tablet", tier: 3, e: "📱", name: "Planshet", cost: 80000 },
   { id: "laptop", tier: 3, e: "💻", name: "Noutbuk", cost: 150000, note: "Super sovg'a" },
 ];
+// old gift ids kept so earlier claims still show a name
+const OLD_GIFTS = { pen: "Zeehn ruchkasi", sticker: "Zeehn daftar va stiker", mouse: "Simsiz sichqoncha", keyboard: "Klaviatura (RGB yoritgichli)" };
 
 // ---------- Dictionary & Translator ----------
 // Tarjima manbalari (birinchi sozlangani ishlatiladi):
@@ -902,7 +902,7 @@ export async function handleLingo(req, env, url) {
   if (path === "gifts" && m === "GET") {
     const c = await env.DB.prepare("SELECT id,gift,cost,status,created_at FROM lingo_claims WHERE user_id=? ORDER BY id DESC LIMIT 20").bind(user.id).all();
     const byId = Object.fromEntries(GIFTS.map((g) => [g.id, g]));
-    return json({ ok: true, coins: user.xp, gifts: GIFTS, claims: (c.results || []).map((x) => ({ ...x, name: byId[x.gift]?.name || x.gift, e: byId[x.gift]?.e || "🎁" })) });
+    return json({ ok: true, coins: user.xp, gifts: GIFTS, claims: (c.results || []).map((x) => ({ ...x, name: byId[x.gift]?.name || OLD_GIFTS[x.gift] || x.gift, e: byId[x.gift]?.e || "🎁" })) });
   }
 
   if (path === "gifts/claim" && m === "POST") {
@@ -933,7 +933,7 @@ export async function handleLingo(req, env, url) {
       env.DB.prepare("SELECT d.score,d.opp_score,d.result,d.coins,d.created_at,u.name FROM lingo_duels d LEFT JOIN lingo_users u ON u.id=d.opp_user WHERE d.user_id=? AND d.token IS NOT NULL AND d.result IN ('win','lose','draw') ORDER BY d.id DESC LIMIT 15").bind(user.id).all(),
       env.DB.prepare("SELECT gift,cost,status,created_at FROM lingo_claims WHERE user_id=? ORDER BY id DESC LIMIT 10").bind(user.id).all(),
     ]);
-    const gname = Object.fromEntries(GIFTS.map((g) => [g.id, g.name]));
+    const gname = { ...OLD_GIFTS, ...Object.fromEntries(GIFTS.map((g) => [g.id, g.name])) };
     const items = [];
     for (const f of fr.results || []) items.push({ t: f.created_at, e: "🤝", title: f.ref_paid ? `${f.name} birinchi darsini tugatdi` : `${f.name} havolangiz orqali qo'shildi`, text: f.ref_paid ? `Sizga +${REF_BONUS} coin berildi` : `U birinchi darsni tugatsa, ikkalangizga +${REF_BONUS} coin` });
     const rs = { win: "Siz yutdingiz! 🏆", lose: "Bu safar do'stingiz yutdi", draw: "Durrang 🤝" };
