@@ -1266,7 +1266,8 @@ async function payForm(s, month, done) {
     body: `<form class="form" id="pf">
       ${s ? `<div class="f full"><label>O'quvchi</label><div class="inp" style="display:flex;align-items:center;background:var(--cloud)"><b>${esc(s.name)}</b>&nbsp;<span class="muted">· ${esc(s.course || "")}</span></div><input type="hidden" name="student_id" value="${s.id}"></div>`
         : `<div class="f full"><label>O'quvchi *</label><select class="sel" name="student_id" id="pst"><option value="">— Tanlang —</option>${stOpts}</select></div>`}
-      <div class="f"><label>Qaysi oy uchun *</label><input class="inp" type="month" name="month" value="${month}"></div>
+      <div class="f full" id="pinfo" style="display:none"></div>
+      <div class="f"><label>Qaysi oy uchun *</label><input class="inp" type="month" name="month" id="pmo" value="${month}"></div>
       <div class="f"><label>Summa (so'm) *</label><input class="inp" name="amount" id="pam" inputmode="numeric" value="${s && s.price ? num(s.price) : ""}"></div>
       <div class="f"><label>To'lov usuli</label><select class="sel" name="method"><option value="naqd">Naqd</option><option value="karta">Karta</option><option value="click">Click</option><option value="payme">Payme</option><option value="boshqa">Boshqa</option></select></div>
       <div class="f"><label>To'langan sana</label><input class="inp" type="date" name="paid_at" value="${today}"></div>
@@ -1275,8 +1276,32 @@ async function payForm(s, month, done) {
     foot: `<button class="btn ghost" data-close>Bekor qilish</button><button class="btn ok" id="save">${ic("check")}To'lovni saqlash</button>`,
   });
   const am = m.$("#pam");
-  am.oninput = () => { const v = am.value.replace(/\D/g, ""); am.value = v ? num(v) : ""; };
-  if (!s) m.$("#pst").onchange = (e) => { const p = +e.target.selectedOptions[0]?.dataset.price; if (p) am.value = num(p); };
+  am.oninput = () => { const v = am.value.replace(/\D/g, ""); am.value = v ? num(v) : ""; am.dataset.touched = 1; };
+  // Tanlangan o'quvchi va oy bo'yicha: allaqachon qancha to'langan, egizak yozuvlar bormi
+  let info = null;
+  const showInfo = () => {
+    const box = m.$("#pinfo");
+    if (!info) { box.style.display = "none"; return; }
+    const mo = m.$("#pmo").value;
+    const price = info.student.price || 0;
+    const paid = info.payments.filter((p) => p.month === mo).reduce((a, p) => a + p.amount, 0);
+    const left = Math.max(0, price - paid);
+    let h = `<div style="background:var(--cloud);border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.5">
+      <b>${esc(info.student.name)}</b> · ${esc(info.student.grp || "guruhsiz")}<br>
+      ${fmtMonth(mo)} uchun to'langan: <b>${paid ? money(paid) : "—"}</b>${price ? ` · oylik ${money(price)} · qoldiq <b style="color:${left ? "var(--bad)" : "var(--ok)"}">${money(left)}</b>` : ""}</div>`;
+    if (price && paid >= price) h += `<div style="margin-top:8px;background:#FFF4E5;color:#8A5300;border-radius:12px;padding:10px 14px;font-size:13.5px">⚠️ Bu oy uchun to'lov to'liq kiritilgan. Ikkinchi marta kiritmayotganingizga ishonch hosil qiling.</div>`;
+    if (info.twins && info.twins.length) h += `<div style="margin-top:8px;background:#FFF4E5;color:#8A5300;border-radius:12px;padding:10px 14px;font-size:13.5px">⚠️ Shu ism yoki telefon bilan yana ${info.twins.length} ta yozuv bor: ${info.twins.map((t) => `<b>${esc(t.name)}</b> (${esc(t.grp || "guruhsiz")})`).join(", ")}. To'lov qaysi guruh uchun ekanini tekshiring.</div>`;
+    box.innerHTML = h; box.style.display = "";
+    if (!am.dataset.touched && price) am.value = left ? num(left) : "";
+  };
+  const loadInfo = async (sid) => {
+    info = null; showInfo();
+    if (!sid) return;
+    try { const d = await api("students/" + sid); info = d; showInfo(); } catch (e) {}
+  };
+  m.$("#pmo").onchange = showInfo;
+  if (s) loadInfo(s.id);
+  else m.$("#pst").onchange = (e) => { am.dataset.touched = ""; const p = +e.target.selectedOptions[0]?.dataset.price; if (p) am.value = num(p); loadInfo(e.target.value); };
   m.$("#save").onclick = () => submitBtn(m.$("#save"), async () => {
     try { await api("payments", { method: "POST", body: formData(m.$("#pf")) }); m.close(); toast("To'lov saqlandi"); done && done(); } catch (e) { m.err(e.message); }
   });
@@ -1288,7 +1313,7 @@ async function pPayments() {
   setHead("To'lovlar", "", `<button class="btn" id="newPay">${ic("plus")}To'lov qabul qilish</button>`);
   $("#newPay").onclick = () => payForm(null, st.month, draw);
   async function draw() {
-    const [all, pays] = await Promise.all([api(`students?status=active&month=${st.month}`), api(`payments?month=${st.month}`)]);
+    const [all, pays, chk] = await Promise.all([api(`students?status=active&month=${st.month}`), api(`payments?month=${st.month}`), api("payments/check").catch(() => ({ issues: [] }))]);
     const items = all.items;
     const expected = items.reduce((a, s) => a + (s.price || 0), 0);
     const income = pays.items.reduce((a, p) => a + p.amount, 0);
@@ -1311,7 +1336,7 @@ async function pPayments() {
         <div class="stat hero"><div class="ic">${ic("check")}</div><div><div class="v">${paidN} / ${items.length}</div><div class="l">To'liq to'laganlar</div></div></div>
         <div class="stat"><div class="ic r">${ic("alert")}</div><div><div class="v">${debt.length}</div><div class="l">To'lamagan yoki qisman to'lagan</div></div></div>
       </div>`}
-      <div class="tabs"><button data-t="debt" class="${st.tab === "debt" ? "on" : ""}">To'lamaganlar (${debt.length})</button><button data-t="hist" class="${st.tab === "hist" ? "on" : ""}">To'lovlar tarixi (${pays.items.length})</button></div>
+      <div class="tabs"><button data-t="debt" class="${st.tab === "debt" ? "on" : ""}">To'lamaganlar (${debt.length})</button><button data-t="hist" class="${st.tab === "hist" ? "on" : ""}">To'lovlar tarixi (${pays.items.length})</button><button data-t="check" class="${st.tab === "check" ? "on" : ""}">Tekshirish${chk.issues.length ? ` (${chk.issues.length})` : ""}</button></div>
       <div id="payBody"></div>`;
     $("#mPrev").onclick = () => { st.month = addMonth(st.month, -1); pagerState("debt").page = pagerState("hist").page = 1; draw(); };
     $("#mNext").onclick = () => { st.month = addMonth(st.month, 1); pagerState("debt").page = pagerState("hist").page = 1; draw(); };
@@ -1322,9 +1347,17 @@ async function pPayments() {
         </tbody></table></div>${pagerHtml(debt.length, pagerState("debt"))}` : `<div class="card empty">${ic("check")}<div>Bu oy uchun barcha o'quvchilar to'lagan 🎉</div></div>`;
       bindPager($("#payBody"), pagerState("debt"), draw);
       $$("[data-pay]").forEach((b) => (b.onclick = () => { const s = debt.find((x) => x.id == b.dataset.pay); payForm({ ...s, price: s.price - (s.paid || 0) }, st.month, draw); }));
+    } else if (st.tab === "check") {
+      const TY = { twin: "Bir o'quvchi — bir necha yozuv", bulk: "Bir martada kiritilgan to'lovlar", early: "Kelishidan oldingi oy", over: "Oylikdan ko'p", orphan: "O'chirilgan o'quvchi" };
+      $("#payBody").innerHTML = chk.issues.length ? `<div class="card" style="margin-bottom:12px;font-size:14px;line-height:1.55">Bu ro'yxat faqat <b>shubhali</b> yozuvlarni ko'rsatadi, hech narsani o'zgartirmaydi. Har birini tekshirib, xato bo'lsa o'quvchi kartasidan tuzating yoki o'chiring.</div>` +
+        chk.issues.map((x) => `<div class="card" style="margin-bottom:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="badge b-warn">${esc(TY[x.type] || x.type)}</span><b>${esc(x.title)}</b></div>
+          <div class="muted" style="margin:6px 0 8px;font-size:13.5px">${esc(x.text)}</div>
+          ${x.rows.map((r) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px"><div>${r.id ? `<a href="javascript:void 0" data-sc="${r.id}"><b>${esc(r.name)}</b></a>` : `<b>${esc(r.name)}</b>`} <span class="muted">${esc(r.grp || "")}</span></div><div class="muted">${r.pays.length ? r.pays.map(esc).join(" · ") : "to'lov yo'q"}</div></div>`).join("")}</div>`).join("")
+        : `<div class="card empty">${ic("check")}<div>Shubhali to'lov topilmadi 👍</div></div>`;
+      $$("[data-sc]").forEach((a) => (a.onclick = () => studentCard(+a.dataset.sc, draw)));
     } else {
       $("#payBody").innerHTML = pays.items.length ? `<div class="tbl-wrap"><table><thead><tr><th>Sana</th><th>O'quvchi</th><th>Kurs</th><th>Summa</th><th>Usul</th><th>Izoh</th><th></th></tr></thead><tbody>
-        ${pageSlice(pays.items, pagerState("hist")).rows.map((p) => `<tr><td>${fmtDate(p.paid_at)}</td><td><b>${esc(p.student)}</b></td><td>${esc(p.course || "")} <span class="muted">${esc(p.grp || "")}</span></td><td class="money"><b>${money(p.amount)}</b></td><td><span class="chip">${esc(p.method)}</span></td><td class="muted">${esc(p.note || "")}</td><td><div class="row-acts"><button class="icon-btn del" data-dp="${p.id}">${ic("trash")}</button></div></td></tr>`).join("")}
+        ${pageSlice(pays.items, pagerState("hist")).rows.map((p) => `<tr><td>${fmtDate(p.paid_at)}</td><td><b>${esc(p.student)}</b></td><td>${esc(p.course || "")} <span class="muted">${esc(p.grp || "")}</span></td><td class="money"><b>${money(p.amount)}</b></td><td><span class="chip">${esc(p.method)}</span></td><td class="muted">${esc(p.note || "")}${p.by_name ? `<div style="font-size:11.5px">Kiritdi: ${esc(p.by_name)} · ${esc((p.created_at || "").slice(0, 16))}</div>` : ""}</td><td><div class="row-acts"><button class="icon-btn del" data-dp="${p.id}">${ic("trash")}</button></div></td></tr>`).join("")}
         </tbody></table></div>${pagerHtml(pays.items.length, pagerState("hist"))}` : `<div class="card empty">${ic("wallet")}<div>Bu oyda hali to'lov yo'q</div></div>`;
       bindPager($("#payBody"), pagerState("hist"), draw);
       $$("[data-dp]").forEach((b) => (b.onclick = async () => {

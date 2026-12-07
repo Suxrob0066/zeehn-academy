@@ -356,7 +356,14 @@ async function students(req, env, id, me, url) {
       .prepare("SELECT a.date,a.status FROM attendance a WHERE a.student_id=? ORDER BY a.date DESC LIMIT 12")
       .bind(id)
       .all();
-    return json({ ok: true, student: s, payments: p.results, attendance: a.results, lastAttendance: last.results });
+    const tw = await db
+      .prepare(
+        `SELECT s.id,s.name,s.phone,s.status,g.name grp FROM students s LEFT JOIN groups g ON g.id=s.group_id
+         WHERE s.id<>? AND s.status<>'left' AND (${NAME_KEY("s.name")}=? OR (?<>'' AND REPLACE(REPLACE(s.phone,' ',''),'+','')=?))`
+      )
+      .bind(id, nameKey(s.name), phoneKey(s.phone), phoneKey(s.phone))
+      .all();
+    return json({ ok: true, student: s, payments: p.results, attendance: a.results, lastAttendance: last.results, twins: tw.results });
   }
   if (req.method === "GET") {
     const p = url.searchParams;
@@ -439,11 +446,12 @@ async function students(req, env, id, me, url) {
 async function payments(req, env, id, me, url) {
   if (me.role !== "admin") return err("Ruxsat yo'q", 403);
   const db = env.DB;
+  if (req.method === "GET" && url.pathname.endsWith("/payments/check")) return json(await payCheck(db));
   if (req.method === "GET") {
     const month = isMonth(url.searchParams.get("month") || "") ? url.searchParams.get("month") : thisMonth();
     const r = await db
       .prepare(
-        `SELECT p.*,s.name student,c.name course,g.name grp FROM payments p JOIN students s ON s.id=p.student_id
+        `SELECT p.*,s.name student,c.name course,g.name grp,u.name by_name FROM payments p JOIN students s ON s.id=p.student_id LEFT JOIN users u ON u.id=p.created_by
          LEFT JOIN groups g ON g.id=s.group_id LEFT JOIN courses c ON c.id=g.course_id WHERE p.month=? ORDER BY p.paid_at DESC,p.id DESC`
       )
       .bind(month)
@@ -456,6 +464,8 @@ async function payments(req, env, id, me, url) {
   }
   const b = await body(req);
   const sid = I(b.student_id);
+  const st = sid ? await db.prepare("SELECT id,status FROM students WHERE id=?").bind(sid).first() : null;
+  if (sid && !st) return err("O'quvchi topilmadi. Sahifani yangilab, qaytadan tanlang");
   const month = S(b.month, 7);
   if (!sid) return err("O'quvchini tanlang");
   if (!isMonth(month)) return err("Oyni tanlang");
@@ -463,11 +473,64 @@ async function payments(req, env, id, me, url) {
   if (!amount) return err("Summani kiriting");
   const method = ["naqd", "karta", "click", "payme", "boshqa"].includes(b.method) ? b.method : "naqd";
   const paidAt = isDate(S(b.paid_at, 10)) ? S(b.paid_at, 10) : today();
+  // Ikki marta bosilsa yoki internet sekin bo'lsa — bir xil to'lov qayta yozilmasin
+  const dup = await db
+    .prepare("SELECT id FROM payments WHERE student_id=? AND month=? AND amount=? AND created_at>=datetime('now','-3 minutes')")
+    .bind(sid, month, amount)
+    .first();
+  if (dup) return err("Bu to'lov hozirgina saqlangan. Qayta kiritish shart emas");
   const r = await db
     .prepare("INSERT INTO payments(student_id,month,amount,method,paid_at,note,created_by) VALUES(?,?,?,?,?,?,?)")
     .bind(sid, month, amount, method, paidAt, S(b.note, 300), me.id)
     .run();
   return json({ ok: true, id: r.meta.last_row_id });
+}
+
+// Ism/telefonni solishtirish uchun bir xil ko'rinishga keltirish (o', g', katta-kichik harf, bo'shliq)
+const nameKey = (v) => String(v || "").toLowerCase().replace(/[ʻʼ'`’‘]/g, "").replace(/\s+/g, " ").trim();
+const phoneKey = (v) => String(v || "").replace(/\D/g, "").slice(-9);
+const NAME_KEY = (col) => `TRIM(LOWER(REPLACE(REPLACE(REPLACE(REPLACE(${col},'''',''),'ʻ',''),'’',''),'ʼ','')))`;
+
+// To'lovlarni tekshirish: shubhali yozuvlarni topadi (hech narsani o'zgartirmaydi)
+async function payCheck(db) {
+  const [st, pay] = await db.batch([
+    db.prepare(`SELECT s.id,s.name,s.phone,s.status,s.joined_at,s.created_at,g.name grp,c.price FROM students s LEFT JOIN groups g ON g.id=s.group_id LEFT JOIN courses c ON c.id=g.course_id`),
+    db.prepare(`SELECT p.id,p.student_id,p.month,p.amount,p.paid_at,p.method,p.created_at FROM payments p`),
+  ]);
+  const S_ = st.results, P = pay.results;
+  const byId = Object.fromEntries(S_.map((x) => [x.id, x]));
+  const issues = [];
+  // 1) Bir bola ikki (yoki undan ko'p) yozuvda — to'lov bittasiga tushib, ikkinchisi "to'lamagan" bo'lib qoladi
+  const groups = {};
+  for (const x of S_) if (x.status !== "left") (groups[nameKey(x.name)] ||= []).push(x);
+  for (const k in groups) {
+    const g = groups[k];
+    if (g.length < 2) continue;
+    issues.push({ type: "twin", title: `${g[0].name} — ${g.length} ta alohida yozuv`, text: "Bir o'quvchi har bir guruh uchun alohida kiritilgan. To'lov qaysi guruh uchun ekanini tekshiring.",
+      rows: g.map((x) => ({ id: x.id, name: x.name, grp: x.grp, pays: P.filter((p) => p.student_id === x.id).map((p) => `${p.month}: ${p.amount}`) })) });
+  }
+  // 2) Bir soniyada ko'p to'lov qo'shilgan (import/sinov ma'lumotlari)
+  const sec = {};
+  for (const p of P) (sec[p.created_at] ||= []).push(p);
+  for (const t in sec) if (sec[t].length >= 3)
+    issues.push({ type: "bulk", title: `${sec[t].length} ta to'lov bir vaqtda yozilgan (${t})`, text: "Bu to'lovlar qo'lda emas, bir martada (import yoki sinov) kiritilgan. Haqiqiy ekanini tekshiring.",
+      rows: sec[t].map((p) => ({ pid: p.id, id: p.student_id, name: byId[p.student_id]?.name || "O'chirilgan o'quvchi", grp: byId[p.student_id]?.grp, pays: [`${p.month}: ${p.amount}`] })) });
+  // 3) O'quvchi kelishidan oldingi oy uchun to'lov, o'chirilgan o'quvchiga to'lov, oylikdan ortiq to'lov
+  const sum = {};
+  for (const p of P) {
+    const s = byId[p.student_id];
+    if (!s) { issues.push({ type: "orphan", title: "O'chirilgan o'quvchiga tegishli to'lov", text: `${p.month} · ${p.amount} so'm`, rows: [{ pid: p.id, name: "—", pays: [`${p.month}: ${p.amount}`] }] }); continue; }
+    if (s.joined_at && p.month < s.joined_at.slice(0, 7))
+      issues.push({ type: "early", title: `${s.name}: kelishidan oldingi oy uchun to'lov`, text: `Qo'shilgan sana ${s.joined_at}, to'lov esa ${p.month} oyi uchun yozilgan.`, rows: [{ pid: p.id, id: s.id, name: s.name, grp: s.grp, pays: [`${p.month}: ${p.amount}`] }] });
+    const k = p.student_id + "|" + p.month;
+    sum[k] = (sum[k] || 0) + p.amount;
+  }
+  for (const k in sum) {
+    const [sid, m] = k.split("|"); const s = byId[sid];
+    if (s && s.price && sum[k] > s.price)
+      issues.push({ type: "over", title: `${s.name}: ${m} oyi uchun oylikdan ko'p to'langan`, text: `Oylik ${s.price} so'm, kiritilgan jami ${sum[k]} so'm. Ikki marta kiritilmaganini tekshiring.`, rows: [{ id: s.id, name: s.name, grp: s.grp, pays: P.filter((p) => p.student_id == sid && p.month === m).map((p) => `${p.month}: ${p.amount}`) }] });
+  }
+  return { ok: true, issues };
 }
 
 // ---- Ustozlar ----
