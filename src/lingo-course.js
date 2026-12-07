@@ -1,4 +1,4 @@
-// Zeehn Lingo — Ingliz tili · Boshlang'ich (1-daraja)
+// Zeehn Lingo — Ingliz tili · A1 dan C1 gacha (5 daraja)
 // Mavzular ketma-ketligi boshlang'ich kurslarning odatiy tartibiga mos:
 // salomlashish → maktab → o'yinchoqlar → tana → kasblar → bog' → oila → kiyim → uy →
 // ovqat → do'stlar → hayvonlar → xona → harakatlar → dengiz bo'yi.
@@ -120,6 +120,90 @@ export const COURSE = {
           sentences: [["Let's play ball!", "Qani, to'p o'ynaymiz!"], ["Let's swim in the sea.", "Qani, dengizda suzamiz."]] },
       ],
     },
+    {
+      id: "u7",
+      title: "O'tgan kunlar va rejalar",
+      lessons: [
+        { id: "l26", title: "Kecha nima qildim?", tip: "O'tgan zamon: play → played, watch → watched. Kecha — yesterday.",
+          words: [["yesterday", "kecha"], ["played", "o'ynadi"], ["watched", "tomosha qildi"], ["visited", "borib keldi (mehmonga)"], ["cooked", "ovqat pishirdi"]],
+          sentences: [["I played football yesterday.", "Men kecha futbol o'ynadim."], ["We visited our grandma.", "Biz buvimiznikiga borib keldik."]] },
+        { id: "l27", title: "Noto'g'ri fe'llar", tip: "Ba'zi fe'llar o'tgan zamonda boshqacha: go → went, see → saw, eat → ate.",
+          words: [["went", "bordi"], ["saw", "ko'rdi"], ["ate", "yedi"], ["bought", "sotib oldi"], ["wrote", "yozdi"]],
+          sentences: [["I went to the park last Sunday.", "O'tgan yakshanba men bog'ga bordim."], ["She bought a new bag.", "U yangi sumka sotib oldi."]] },
+        { id: "l28", title: "Kelajak rejalarim", tip: "going to — reja: I'm going to study. will — qaror yoki taxmin: I think it will rain.",
+          words: [["tomorrow", "ertaga"], ["plan", "reja"], ["future", "kelajak"], ["weekend", "dam olish kunlari"], ["holiday", "ta'til, bayram"]],
+          sentences: [["I'm going to visit my friend tomorrow.", "Ertaga do'stimnikiga bormoqchiman."], ["I think it will be sunny.", "Menimcha, havo quyoshli bo'ladi."]] },
+        { id: "l29", title: "Ob-havo", tip: "It's raining — yomg'ir yog'yapti. It was cold yesterday — kecha sovuq edi.",
+          words: [["weather", "ob-havo"], ["rain", "yomg'ir"], ["snow", "qor"], ["windy", "shamolli"], ["cloudy", "bulutli"]],
+          sentences: [["What's the weather like today?", "Bugun ob-havo qanday?"], ["It was windy and cold yesterday.", "Kecha shamolli va sovuq edi."]] },
+        { id: "l30", title: "Taqqoslash", tip: "Qisqa so'z: tall → taller → the tallest. Uzun so'z: interesting → more interesting → the most interesting.",
+          words: [["taller", "balandroq"], ["faster", "tezroq"], ["bigger", "kattaroq"], ["the best", "eng yaxshi"], ["more interesting", "qiziqroq"]],
+          sentences: [["My brother is taller than me.", "Akam mendan balandroq."], ["This is the best day of my life!", "Bu hayotimdagi eng yaxshi kun!"]] },
+      ],
+    },
+    {
+      id: "u8",
+      title: "Sayohat, sog'liq va texnologiya",
+      lessons: [
+        { id: "l31", title: "Aeroportda", tip: "Could I...? — muloyim so'rov: Could I have a window seat? — Deraza yonidagi joyni bera olasizmi?",
+          words: [["airport", "aeroport"], ["ticket", "chipta"], ["passport", "pasport"], ["luggage", "yuk (chamadon)"], ["flight", "parvoz (reys)"]],
+          sentences: [["Where is the check-in desk?", "Ro'yxatdan o'tish joyi qayerda?"], ["Could I have a window seat, please?", "Iltimos, deraza yonidagi joyni bera olasizmi?"]] },
+        { id: "l32", title: "Yo'l so'rash", tip: "Go straight — to'g'ri yuring, turn left/right — chapga/o'ngga buriling.",
+          words: [["straight", "to'g'ri"], ["turn left", "chapga buriling"], ["turn right", "o'ngga buriling"], ["corner", "burchak"], ["opposite", "qarshisida"]],
+          sentences: [["Excuse me, how can I get to the museum?", "Kechirasiz, muzeyga qanday borsam bo'ladi?"], ["Go straight and turn left at the corner.", "To'g'ri yuring va burchakdan chapga buriling."]] },
+        { id: "l33", title: "Shifokorda", tip: "should — maslahat: You should drink more water. — Ko'proq suv ichishingiz kerak.",
+          words: [["headache", "bosh og'rig'i"], ["fever", "isitma"], ["medicine", "dori"], ["healthy", "sog'lom"], ["rest", "dam olmoq"]],
+          sentences: [["I have a headache and a fever.", "Boshim og'riyapti va isitmam bor."], ["You should rest and drink more water.", "Dam olishingiz va ko'proq suv ichishingiz kerak."]] },
+        { id: "l34", title: "Hozirgacha qilganlarim", tip: "Present Perfect: have + 3-shakl. I have visited Samarkand — Samarqandda bo'lganman. ever — hech, never — hech qachon.",
+          words: [["ever", "hech (qachondir)"], ["never", "hech qachon"], ["already", "allaqachon"], ["yet", "hali (inkor/savolda)"], ["been", "bo'lgan"]],
+          sentences: [["Have you ever been to Samarkand?", "Hech Samarqandda bo'lganmisan?"], ["I have already finished my homework.", "Men uy vazifamni allaqachon tugatdim."]] },
+        { id: "l35", title: "Texnologiya", tip: "used for — ... uchun ishlatiladi: A laptop is used for work and study.",
+          words: [["laptop", "noutbuk"], ["download", "yuklab olmoq"], ["password", "parol"], ["screen", "ekran"], ["app", "ilova"]],
+          sentences: [["I downloaded a new app to learn English.", "Ingliz tilini o'rganish uchun yangi ilova yuklab oldim."], ["Never share your password with anyone.", "Parolingizni hech kimga aytmang."]] },
+      ],
+    },
+    {
+      id: "u9",
+      title: "Fikr bildirish va muhokama",
+      lessons: [
+        { id: "l36", title: "Fikrimcha...", tip: "In my opinion — mening fikrimcha, I agree / I disagree — qo'shilaman / qo'shilmayman.",
+          words: [["opinion", "fikr"], ["agree", "qo'shilmoq, rozi bo'lmoq"], ["disagree", "qo'shilmaslik"], ["reason", "sabab"], ["example", "misol"]],
+          sentences: [["In my opinion, reading is better than watching TV.", "Mening fikrimcha, kitob o'qish televizor ko'rishdan yaxshiroq."], ["I disagree, because films can teach us a lot.", "Men qo'shilmayman, chunki filmlar bizga ko'p narsa o'rgatadi."]] },
+        { id: "l37", title: "Agar... bo'lsa", tip: "1-shart: If it rains, I will stay home. 2-shart (xayoliy): If I were a bird, I would fly.",
+          words: [["if", "agar"], ["would", "...ardi (bo'lardi)"], ["unless", "...masa (agar ... bo'lmasa)"], ["imagine", "tasavvur qilmoq"], ["dream", "orzu"]],
+          sentences: [["If I study hard, I will pass the exam.", "Agar qattiq o'qisam, imtihondan o'taman."], ["If I had a robot, I would build a space station.", "Agar robotim bo'lganida, kosmik stansiya qurardim."]] },
+        { id: "l38", title: "Atrof-muhit", tip: "should / must — kerak / shart: We must protect nature. — Tabiatni asrashimiz shart.",
+          words: [["environment", "atrof-muhit"], ["pollution", "ifloslanish"], ["recycle", "qayta ishlamoq"], ["protect", "himoya qilmoq"], ["waste", "chiqindi"]],
+          sentences: [["We should recycle plastic bottles.", "Plastik shishalarni qayta ishlashimiz kerak."], ["Air pollution is a big problem in big cities.", "Havoning ifloslanishi katta shaharlarda katta muammo."]] },
+        { id: "l39", title: "Majhul nisbat", tip: "Passive: be + 3-shakl. English is spoken all over the world — Ingliz tilida butun dunyoda gaplashiladi.",
+          words: [["is made", "yasaladi"], ["was built", "qurilgan"], ["is spoken", "gapiriladi"], ["was invented", "ixtiro qilingan"], ["is used", "ishlatiladi"]],
+          sentences: [["This mosque was built in the 15th century.", "Bu masjid XV asrda qurilgan."], ["The telephone was invented by Bell.", "Telefon Bell tomonidan ixtiro qilingan."]] },
+        { id: "l40", title: "Sun'iy intellekt", tip: "allow / help + ...: AI helps doctors find diseases. — Sun'iy intellekt shifokorlarga kasallikni topishda yordam beradi.",
+          words: [["artificial intelligence", "sun'iy intellekt"], ["robot", "robot"], ["data", "ma'lumotlar"], ["invent", "ixtiro qilmoq"], ["future", "kelajak"]],
+          sentences: [["Artificial intelligence can learn from data.", "Sun'iy intellekt ma'lumotlardan o'rgana oladi."], ["Robots will help people in many jobs.", "Robotlar ko'p kasblarda odamlarga yordam beradi."]] },
+      ],
+    },
+    {
+      id: "u10",
+      title: "Ravon nutq va akademik ingliz tili",
+      lessons: [
+        { id: "l41", title: "Bog'lovchi so'zlar", tip: "However — biroq, therefore — shuning uchun, moreover — bundan tashqari. Insholarda juda kerak!",
+          words: [["however", "biroq"], ["therefore", "shuning uchun"], ["moreover", "bundan tashqari"], ["although", "garchi ... bo'lsa-da"], ["instead", "o'rniga"]],
+          sentences: [["The test was difficult. However, I passed it.", "Test qiyin edi. Biroq men undan o'tdim."], ["Although it was raining, we went for a walk.", "Garchi yomg'ir yog'ayotgan bo'lsa-da, biz sayrga chiqdik."]] },
+        { id: "l42", title: "Ko'chirma gap", tip: "Reported speech: \"I am tired\" → He said that he was tired. Zamon bir pog'ona orqaga suriladi.",
+          words: [["said", "aytdi"], ["told", "aytdi (kimgadir)"], ["asked", "so'radi"], ["explained", "tushuntirdi"], ["promised", "va'da berdi"]],
+          sentences: [["She said that she was busy.", "U band ekanini aytdi."], ["My teacher told me to read more books.", "O'qituvchim menga ko'proq kitob o'qishni aytdi."]] },
+        { id: "l43", title: "Iboralar (idiomlar)", tip: "Idiomlar so'zma-so'z tarjima qilinmaydi: It's a piece of cake — Bu juda oson.",
+          words: [["a piece of cake", "juda oson"], ["break the ice", "suhbatni boshlab, muzni eritmoq"], ["once in a blue moon", "juda kamdan-kam"], ["under the weather", "biroz betob"], ["hit the books", "astoydil o'qishga kirishmoq"]],
+          sentences: [["The exam was a piece of cake!", "Imtihon juda oson bo'ldi!"], ["I have to hit the books tonight.", "Bugun kechqurun astoydil o'qishim kerak."]] },
+        { id: "l44", title: "IELTS: grafikni tasvirlash", tip: "increase / rise — oshmoq, decrease / fall — kamaymoq, remain stable — o'zgarmay qolmoq.",
+          words: [["increase", "oshmoq, o'sish"], ["decrease", "kamaymoq, kamayish"], ["remain stable", "o'zgarmay qolmoq"], ["significantly", "sezilarli darajada"], ["gradually", "asta-sekin"]],
+          sentences: [["The number of students increased significantly.", "O'quvchilar soni sezilarli darajada oshdi."], ["Prices remained stable until 2020.", "Narxlar 2020-yilgacha o'zgarmay qoldi."]] },
+        { id: "l45", title: "Ishonch bilan gapirish", tip: "Fikrni boshlash: To begin with... Xulosa: To sum up... — Avvalo..., Xulosa qilib aytganda...",
+          words: [["to begin with", "avvalo"], ["on the other hand", "boshqa tomondan"], ["to sum up", "xulosa qilib aytganda"], ["confident", "o'ziga ishongan"], ["fluent", "ravon"]],
+          sentences: [["To begin with, learning English opens many doors.", "Avvalo, ingliz tilini o'rganish ko'p eshiklarni ochadi."], ["To sum up, practice makes you fluent.", "Xulosa qilib aytganda, mashq sizni ravon gapiradigan qiladi."]] },
+      ],
+    },
   ],
 };
 
@@ -128,6 +212,8 @@ export const LEVELS = [
   { id: "beginner", name: "Beginner", units: ["u1", "u2"] },
   { id: "elementary", name: "Elementary", units: ["u3", "u4"] },
   { id: "intermediate", name: "Intermediate", units: ["u5", "u6"] },
+  { id: "upper", name: "Upper-Intermediate", units: ["u7", "u8"] },
+  { id: "advanced", name: "Advanced", units: ["u9", "u10"] },
 ];
 COURSE.levels = LEVELS;
 
