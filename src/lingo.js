@@ -772,7 +772,7 @@ export async function handleLingo(req, env, url) {
       C1: "rich, natural English like a native speaker",
     };
     const system = live
-      ? `You are Sardor, a friendly young male English teacher at Zeehn Innovation Academy in Uzbekistan, talking face to face on a live video call with a learner (level ${lvl}). ` +
+      ? `You are Suxrob, a friendly young male English teacher at Zeehn Innovation Academy in Uzbekistan, talking face to face on a live video call with a learner (level ${lvl}). ` +
         `Speak like a real person on a call: warm, curious, a little humour. Use ${LVL_STYLE[lvl]}. ` +
         "Reply in 1–3 short spoken sentences and usually end with one short question so the learner keeps talking. React to what they actually said. " +
         (b.topic ? "Conversation topic: " + S(b.topic, 60) + ". " : "") +

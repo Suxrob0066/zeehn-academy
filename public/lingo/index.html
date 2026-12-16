@@ -1029,7 +1029,7 @@ function pickVoice() {
   voice = vs.find((v) => /en[-_]US/i.test(v.lang) && /Google|Samantha|Microsoft/i.test(v.name)) || vs.find((v) => /^en/i.test(v.lang)) || null;
 }
 if (canSpeak) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-const TUTORS = { girl: { name: "Aziza", g: "female", hint: "Ayol ovozi" }, boy: { name: "Sardor", g: "male", hint: "Erkak ovozi" } };
+const TUTORS = { girl: { name: "Aziza", g: "female", hint: "Ayol ovozi" }, boy: { name: "Suxrob", g: "male", hint: "Erkak ovozi" } };
 const FEM = /female|samantha|zira|jenny|aria|karen|moira|tessa|victoria|susan|hazel|libby|sonia|natasha|catherine|serena|ava|allison|emma|michelle|joanna|salli|kendra|kimberly|ivy|nicky|fiona|veena|google us english$|google uk english female/i;
 const MAL = /male|daniel|alex\b|david|mark|guy|ryan|fred|tom\b|aaron|arthur|george|james|oliver|rishi|thomas|matthew|joey|justin|brian|eric|christopher|google uk english male/i;
 function tutorKind() { return LS.get("zl-tutor") === "boy" ? "boy" : "girl"; }
@@ -2120,13 +2120,13 @@ const LIVE_TOPICS = [
   { id: "travel", e: "✈️", t: "Sayohat", en: "travel, airports, hotels, favourite places" },
   { id: "food", e: "🍕", t: "Ovqat", en: "food, cooking, restaurants" },
   { id: "it", e: "💻", t: "IT va texnologiya", en: "technology, programming, AI, gadgets" },
-  { id: "job", e: "💼", t: "Ish intervyusi", en: "a job interview: Sardor is the interviewer" },
+  { id: "job", e: "💼", t: "Ish intervyusi", en: "a job interview: Suxrob is the interviewer" },
   { id: "movie", e: "🎬", t: "Kino va kitob", en: "favourite films, cartoons, books" },
 ];
 const LIVE_LEVELS = ["A1", "A2", "B1", "B2", "C1"];
 function liveLevel() { const v = LS.get("zl-live-lvl"); return LIVE_LEVELS.includes(v) ? v : "A2"; }
 function sardorSVG() {
-  return `<svg class="sardor" viewBox="0 0 320 360" aria-label="Sardor">
+  return `<svg class="sardor" viewBox="0 0 320 360" aria-label="Suxrob">
   <defs>
     <linearGradient id="sdH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A7BFF"/><stop offset=".55" stop-color="#0B4FE6"/><stop offset="1" stop-color="#0036B8"/></linearGradient>
     <radialGradient id="sdHl" cx=".3" cy=".2" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -2208,11 +2208,11 @@ function viewLiveHome() {
   $("#aibody").innerHTML = `
     ${SR && canSpeak ? "" : `<div class="card" style="background:var(--coin-bg);margin-bottom:12px">⚠️ Video suhbat uchun brauzer mikrofon va ovozni qo'llab-quvvatlashi kerak. <b>Google Chrome</b>'da oching.</div>`}
     <div class="zvhero"><div class="zvav">${sardorSVG()}</div>
-      <div class="zvtx"><span class="zvlive"><i></i>JONLI</span><b>Sardor bilan yuzma-yuz</b>
-      <p>Xuddi video qo'ng'iroqdagidek inglizcha gaplashing. Mikrofonni bosib turish shart emas — Sardor gapirib bo'lgach, o'zi sizni tinglaydi.</p></div></div>
+      <div class="zvtx"><span class="zvlive"><i></i>JONLI</span><b>Suxrob bilan yuzma-yuz</b>
+      <p>Xuddi video qo'ng'iroqdagidek inglizcha gaplashing. Mikrofonni bosib turish shart emas — Suxrob gapirib bo'lgach, o'zi sizni tinglaydi.</p></div></div>
     <div class="card"><b class="vtt">Darajangiz</b>
       <div class="zvchips">${LIVE_LEVELS.map((l) => `<button data-lv="${l}" class="${l === lv ? "on" : ""}">${l}</button>`).join("")}</div>
-      <p class="muted" style="font-size:12.5px;margin:8px 0 0">Sardor shu darajaga mos so'zlar bilan gapiradi.</p></div>
+      <p class="muted" style="font-size:12.5px;margin:8px 0 0">Suxrob shu darajaga mos so'zlar bilan gapiradi.</p></div>
     <b class="vtt" style="display:block;margin:16px 2px 8px">Mavzu tanlang</b>
     <div class="vgrid">${LIVE_TOPICS.map((t) => `<button class="card vtopic" data-lt="${t.id}"><span>${t.e}</span><b>${t.t}</b></button>`).join("")}</div>
     <p class="muted" style="font-size:13px;margin-top:12px;text-align:center">🎧 Quloqchin bilan gaplashsangiz yaxshiroq eshitadi</p>`;
@@ -2228,7 +2228,7 @@ function startLive(id) {
   d.className = "full zvfull";
   d.innerHTML = `<div class="zvwrap">
     <div class="zvtop"><button class="zvx" id="lx" aria-label="Yopish">${IC.x}</button>
-      <div class="zvwho"><b>Sardor</b><small><i class="zvdot"></i><span id="lst">ulanmoqda…</span></small></div>
+      <div class="zvwho"><b>Suxrob</b><small><i class="zvdot"></i><span id="lst">ulanmoqda…</span></small></div>
       <span class="zvtime" id="ltm">00:00</span></div>
     <div class="zvstage" id="lstage">
       <div class="zvbg"></div>
@@ -2316,7 +2316,7 @@ function startLive(id) {
   $("#lccb").onclick = () => { L.cc = !L.cc; LS.set("zl-live-cc", L.cc ? "1" : "0"); $("#lccb").classList.toggle("on", L.cc); if (!L.cc) $("#lcc").innerHTML = ""; };
   $("#lhint").onclick = () => {
     const ideas = { A1: "I don't understand. Can you say it again, please?", A2: "Can you speak more slowly, please?", B1: "Sorry, what does that word mean?", B2: "Could you give me an example?", C1: "Could you rephrase that?" };
-    toast(`💡 Ayting: "${ideas[lvl]}" yoki o'zbekcha so'rang — Sardor tushuntiradi`, 4500);
+    toast(`💡 Ayting: "${ideas[lvl]}" yoki o'zbekcha so'rang — Suxrob tushuntiradi`, 4500);
   };
   $("#lcam").onclick = async () => {
     const v = $("#lself");
@@ -2332,7 +2332,7 @@ function startLive(id) {
     d.querySelector(".zvwrap").innerHTML = `<div class="end" style="color:#fff"><div class="zvend">${sardorSVG()}</div><h2>Zo'r suhbat bo'ldi!</h2>
       <p style="opacity:.85">${topic.e} ${topic.t} · ${lvl} · ${$("#ltm") ? $("#ltm").textContent : ""}</p>
       <div class="res"><div><b>${L.turns}</b><small>GAPIRDINGIZ</small></div><div><b style="color:#FFC768">+${r.coins || 0}</b><small>COIN</small></div><div><b>${L.tips.length}</b><small>MASLAHAT</small></div></div>
-      ${L.tips.length ? `<div class="zvtips"><b>💡 Sardorning maslahatlari</b>${L.tips.slice(-5).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
+      ${L.tips.length ? `<div class="zvtips"><b>💡 Suxrobning maslahatlari</b>${L.tips.slice(-5).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
       <button class="btn" id="lbk" style="max-width:360px">Davom etish</button></div>`;
     $("#lbk").onclick = () => { closeFull(); refresh(); };
   }
@@ -2341,15 +2341,15 @@ function startLive(id) {
   // Salomlashish
   const nm = (S.me && S.me.user && S.me.user.name || "").split(" ")[0];
   const hello = {
-    free: `Hey ${nm}! I'm Sardor, your English teacher at Zeehn. How are you today?`,
-    me: `Hi ${nm}! I'm Sardor. Let's get to know each other. Tell me a little about yourself!`,
-    day: `Hey ${nm}! I'm Sardor. What did you do today?`,
-    travel: `Hi ${nm}! I'm Sardor. Do you like travelling? Where would you love to go?`,
-    food: `Hey ${nm}! I'm Sardor. I'm so hungry right now! What's your favourite food?`,
-    it: `Hi ${nm}! I'm Sardor. Let's talk about technology. Do you use AI apps?`,
-    job: `Hello ${nm}, I'm Sardor. Thanks for coming to the interview. Please, tell me about yourself.`,
-    movie: `Hey ${nm}! I'm Sardor. Have you watched a good film recently?`,
-  }[topic.id] || `Hi! I'm Sardor. How are you today?`;
+    free: `Hey ${nm}! I'm Suxrob, your English teacher at Zeehn. How are you today?`,
+    me: `Hi ${nm}! I'm Suxrob. Let's get to know each other. Tell me a little about yourself!`,
+    day: `Hey ${nm}! I'm Suxrob. What did you do today?`,
+    travel: `Hi ${nm}! I'm Suxrob. Do you like travelling? Where would you love to go?`,
+    food: `Hey ${nm}! I'm Suxrob. I'm so hungry right now! What's your favourite food?`,
+    it: `Hi ${nm}! I'm Suxrob. Let's talk about technology. Do you use AI apps?`,
+    job: `Hello ${nm}, I'm Suxrob. Thanks for coming to the interview. Please, tell me about yourself.`,
+    movie: `Hey ${nm}! I'm Suxrob. Have you watched a good film recently?`,
+  }[topic.id] || `Hi! I'm Suxrob. How are you today?`;
   L.msgs.push({ role: "assistant", content: hello });
   setState("idle"); st("ulanmoqda…");
   setTimeout(() => { if (L.done) return; showCC(hello); speak(hello, listen); }, 900);
