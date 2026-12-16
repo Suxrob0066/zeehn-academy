@@ -9,6 +9,7 @@
     "run_worker_first": ["/api/*", "/ustoz", "/ustoz/", "/admin", "/admin/", "/oquvchi", "/oquvchi/"]
   },
   "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
   "keep_vars": true,
   "d1_databases": [
     { "binding": "DB", "database_name": "zeehn-platforma", "database_id": "0ea5d779-9c18-4c42-9ea3-2c8661ad577d", "migrations_dir": "migrations" }

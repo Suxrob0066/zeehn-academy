@@ -884,6 +884,73 @@ input,select,textarea{font-size:16px}
 [data-theme=dark] .lgz.up{color:#4FD17F}[data-theme=dark] .lgz.down{color:#FF8A8F}
 .nbrand img,.lg img,.mver img{width:auto!important;object-fit:contain}
 [data-theme=dark] .brand img,[data-theme=dark] .nbrand img,[data-theme=dark] .lg img,[data-theme=dark] .mver img{content:url(/lingo/icons/mark-light.svg)}
+.zvhero{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#0046E0,#2F7BFF);color:#fff;border-radius:22px;padding:14px 16px;margin-bottom:12px;overflow:hidden}
+.zvav{width:108px;height:120px;flex:none;background:rgba(255,255,255,.14);border-radius:18px;overflow:hidden;display:flex;align-items:flex-end}
+.zvav svg{width:100%;height:auto;display:block}
+.zvtx b{display:block;font-size:18px;margin:6px 0 4px}.zvtx p{margin:0;font-size:13px;line-height:1.4;opacity:.92}
+.zvlive{display:inline-flex;align-items:center;gap:6px;background:#C6FF3D;color:#0B1B4D;font-weight:800;font-size:11px;letter-spacing:.1em;border-radius:20px;padding:3px 10px}
+.zvlive i{width:7px;height:7px;border-radius:50%;background:#E5484D;animation:zvpulse 1.2s infinite}
+.zvchips{display:flex;gap:8px;margin-top:10px}.zvchips button{flex:1;padding:10px 0;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800;color:var(--ink)}
+.zvchips button.on{border-color:var(--blue);background:var(--sky);color:var(--blue)}
+.zvfull{background:linear-gradient(170deg,#0B2C8F,#0046E0)}
+.zvwrap{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 8px)}
+.zvtop{display:flex;align-items:center;gap:10px;padding:2px 2px 10px}
+.zvx{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center}
+.zvwho{flex:1}.zvwho b{display:block;font-size:17px}.zvwho small{display:flex;align-items:center;gap:6px;font-size:12.5px;opacity:.85}
+.zvdot{width:8px;height:8px;border-radius:50%;background:#C6FF3D}
+.zvtime{font-variant-numeric:tabular-nums;font-weight:700;background:rgba(255,255,255,.14);padding:5px 10px;border-radius:20px;font-size:13px}
+.zvstage{position:relative;flex:1;min-height:0;border-radius:26px;overflow:hidden;background:#EAF1FF}
+.zvbg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 20%,#FFFFFF 0,#E4EDFF 55%,#C9DAFF 100%)}
+.zvbg::before{content:"";position:absolute;left:14%;right:14%;top:7%;height:22%;border-radius:18px;background:linear-gradient(180deg,#F7FAFF,#E6EEFF);box-shadow:inset 0 0 0 2px #D6E2FF}
+.zvbg::after{content:"ZEEHN";position:absolute;left:0;right:0;top:15%;text-align:center;font-weight:800;letter-spacing:.35em;color:#C4D5FF;font-size:20px}
+.zvchar{position:absolute;left:50%;bottom:0;height:82%;aspect-ratio:320/360;max-width:96%;transform:translateX(-50%)}
+.zvchar svg{width:100%;height:100%;display:block}
+.sardor .sd-mouth>*{display:none}
+.sardor .sd-mouth .m0{display:block}
+[data-m="1"] .sardor .sd-mouth .m0,[data-m="2"] .sardor .sd-mouth .m0,[data-m="3"] .sardor .sd-mouth .m0{display:none}
+[data-m="1"] .sardor .sd-mouth .m1,[data-m="2"] .sardor .sd-mouth .m2,[data-m="3"] .sardor .sd-mouth .m3{display:block}
+.sardor .sd-eyes{transform-origin:160px 156px;transition:transform .07s}
+.blink .sardor .sd-eyes{transform:scaleY(.08)}
+.sardor .sd-head{transform-origin:160px 240px;transition:transform .4s}
+.sardor .sd-pup,.sardor .sd-brows{transition:transform .35s}
+.sardor .sd-body,.sardor .sd-head{animation:zvbreath 4s ease-in-out infinite}
+.zvfull[data-s="talk"] .sd-head{animation:zvtalk 1.6s ease-in-out infinite}
+.zvfull[data-s="listen"] .sd-head{animation:zvnod 2.6s ease-in-out infinite}
+.zvfull[data-s="listen"] .sd-brows{transform:translateY(-3px)}
+.zvfull[data-s="think"] .sd-pup{transform:translate(5px,-5px)}
+.zvfull[data-s="think"] .sd-head{transform:rotate(-4deg)}
+.zvfull[data-s="think"] .sd-brows{transform:translateY(-5px)}
+@keyframes zvbreath{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+@keyframes zvtalk{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(1.6deg) translateY(-1px)}70%{transform:rotate(-1.4deg) translateY(1px)}}
+@keyframes zvnod{0%,60%,100%{transform:rotate(1.5deg) translateY(0)}72%{transform:rotate(1.5deg) translateY(5px)}84%{transform:rotate(1.5deg) translateY(0)}}
+@keyframes zvpulse{50%{opacity:.3}}
+.zvself{position:absolute;right:12px;top:12px;width:27%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,30,120,.3);transform:scaleX(-1);display:none;background:#0B1B4D}
+.zvfull.cam .zvself{display:block}
+.zvlvl{position:absolute;left:12px;top:12px;background:rgba(11,27,77,.55);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:20px}
+.zvcc{position:absolute;left:12px;right:12px;bottom:14px;text-align:center;pointer-events:none}
+.zvcc span{display:inline-block;background:rgba(11,27,77,.78);backdrop-filter:blur(6px);color:#fff;font-size:16px;line-height:1.4;font-weight:600;padding:8px 14px;border-radius:14px;max-width:100%}
+.zvcc span.me{background:rgba(255,255,255,.92);color:#0B1B4D}
+.zvcc small{display:block;margin-top:4px;font-size:13px;color:#0B1B4D}
+.zvtip{max-height:0;overflow:hidden;transition:max-height .4s,margin .4s;background:#FFF1D2;color:#8A5300;border-radius:16px;font-size:14px;line-height:1.4;padding:0 14px}
+.zvtip.on{max-height:140px;margin-top:10px;padding:10px 14px}.zvtip b{display:block;font-size:12.5px;margin-bottom:2px}
+.zvbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:14px 2px 4px}
+.zvb{width:56px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font-size:20px;font-weight:800}
+.zvb small{font-size:10.5px;font-weight:600;opacity:.85}
+.zvb{position:relative;background:none;line-height:1}
+.zvb.on{color:#C6FF3D}
+.zvb.end{color:#FF8A8E}
+.zvmic{width:84px;height:84px;border-radius:50%;background:#C6FF3D;color:#0B1B4D;font-size:34px;position:relative;box-shadow:0 0 0 10px rgba(198,255,61,.18);display:flex;align-items:center;justify-content:center}
+.zvwave{display:none;gap:4px;align-items:center;height:30px}
+.zvwave i{width:5px;border-radius:3px;background:#0B1B4D;height:10px;animation:zvw .8s ease-in-out infinite}
+.zvwave i:nth-child(2){animation-delay:.1s}.zvwave i:nth-child(3){animation-delay:.2s}.zvwave i:nth-child(4){animation-delay:.3s}.zvwave i:nth-child(5){animation-delay:.4s}
+@keyframes zvw{50%{height:28px}}
+.zvfull[data-s="listen"] .zvwave{display:flex}.zvfull[data-s="listen"] .zvmic b{display:none}
+.zvfull[data-s="listen"] .zvmic{animation:zvring 1.4s infinite}
+@keyframes zvring{0%{box-shadow:0 0 0 0 rgba(198,255,61,.55)}100%{box-shadow:0 0 0 22px rgba(198,255,61,0)}}
+.zvfull[data-s="think"] .zvmic{opacity:.55}
+.zvsub{text-align:center;font-size:12.5px;opacity:.8;min-height:18px;margin:4px 0 0}
+.zvend{width:150px;margin:0 auto 4px;background:rgba(255,255,255,.12);border-radius:24px;overflow:hidden}.zvend svg{width:100%;display:block}
+.zvtips{background:rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;margin:14px auto;max-width:420px;text-align:left;font-size:14px}.zvtips p{margin:6px 0 0;opacity:.92}
 </style>
 </head>
 <body>
@@ -1896,12 +1963,12 @@ function talkOk(texts, keys) {
   return texts.some((t) => { const n = " " + norm(t) + " "; return keys.some((k) => (k === "#num" ? NUMW.test(n) : n.includes(" " + k + " ") || n.includes(" " + k))); });
 }
 function viewAI() {
-  S.aimode = S.aimode || "text";
+  S.aimode = S.aimode || "live";
   $("#main").innerHTML = `<h2 class="t">AI ustoz</h2>
-    <div class="vseg"><button data-m="text" class="${S.aimode === "text" ? "on" : ""}">💬 Text Chat</button><button data-m="voice" class="${S.aimode === "voice" ? "on" : ""}">🎙 Voice Chat</button></div>
+    <div class="vseg"><button data-m="live" class="${S.aimode === "live" ? "on" : ""}">📹 Video</button><button data-m="voice" class="${S.aimode === "voice" ? "on" : ""}">🎙 Ovozli</button><button data-m="text" class="${S.aimode === "text" ? "on" : ""}">💬 Chat</button></div>
     <div id="aibody"></div>`;
   document.querySelectorAll(".vseg button").forEach((b) => (b.onclick = () => { S.aimode = b.dataset.m; viewAI(); }));
-  S.aimode === "text" ? viewTextChat() : viewVoiceHome();
+  S.aimode === "text" ? viewTextChat() : S.aimode === "voice" ? viewVoiceHome() : viewLiveHome();
 }
 function viewTextChat() {
   const quick = ["'Have' va 'has' farqi nima?", "Present Simple nima?", "Menga 5 ta oson savol ber", "'Good morning' qachon aytiladi?"];
@@ -2043,6 +2110,206 @@ function startTalk(id) {
     T.msgs.push({ role: "assistant", content: hello });
     log("ai", hello, `<span class="vuz">Salom! Bugun nima haqida gaplashamiz?</span>`); speak(hello);
   } else setTimeout(aiLine, 400);
+}
+
+/* ---------- Video suhbat (jonli ustoz) ---------- */
+const LIVE_TOPICS = [
+  { id: "free", e: "🗣", t: "Erkin suhbat", en: "" },
+  { id: "me", e: "👋", t: "O'zim haqimda", en: "getting to know each other: name, family, hobbies" },
+  { id: "day", e: "☀️", t: "Kundalik hayot", en: "daily routine, school, free time" },
+  { id: "travel", e: "✈️", t: "Sayohat", en: "travel, airports, hotels, favourite places" },
+  { id: "food", e: "🍕", t: "Ovqat", en: "food, cooking, restaurants" },
+  { id: "it", e: "💻", t: "IT va texnologiya", en: "technology, programming, AI, gadgets" },
+  { id: "job", e: "💼", t: "Ish intervyusi", en: "a job interview: Sardor is the interviewer" },
+  { id: "movie", e: "🎬", t: "Kino va kitob", en: "favourite films, cartoons, books" },
+];
+const LIVE_LEVELS = ["A1", "A2", "B1", "B2", "C1"];
+function liveLevel() { const v = LS.get("zl-live-lvl"); return LIVE_LEVELS.includes(v) ? v : "A2"; }
+function sardorSVG() {
+  return `<svg class="sardor" viewBox="0 0 320 360" aria-label="Sardor">
+  <defs>
+    <linearGradient id="sdH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#0046E0"/></linearGradient>
+    <linearGradient id="sdS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6CFA6"/><stop offset="1" stop-color="#E9B88A"/></linearGradient>
+    <radialGradient id="sdC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F29C8A" stop-opacity=".45"/><stop offset="1" stop-color="#F29C8A" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g class="sd-body">
+    <path d="M40 360c4-62 46-96 120-96s116 34 120 96z" fill="url(#sdH)"/>
+    <path d="M108 272c14 20 32 30 52 30s38-10 52-30" fill="none" stroke="#0034A8" stroke-width="10" stroke-linecap="round"/>
+    <path d="M128 276l-6 56M192 276l6 56" stroke="#C6FF3D" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="122" cy="336" r="6" fill="#C6FF3D"/><circle cx="198" cy="336" r="6" fill="#C6FF3D"/>
+    <g transform="translate(226 300)"><rect x="-16" y="-16" width="32" height="32" rx="7" fill="#fff"/><path d="M-8-8h16l-16 16h16" fill="none" stroke="#0046E0" stroke-width="4" stroke-linejoin="round"/></g>
+    <path d="M140 236h40v34c0 10-40 10-40 0z" fill="#E2AE80"/>
+  </g>
+  <g class="sd-head">
+    <ellipse cx="88" cy="168" rx="14" ry="20" fill="#E9B88A"/><ellipse cx="232" cy="168" rx="14" ry="20" fill="#E9B88A"/>
+    <path d="M90 150c0-56 30-88 70-88s70 32 70 88c0 54-28 96-70 96s-70-42-70-96z" fill="url(#sdS)"/>
+    <ellipse cx="112" cy="190" rx="18" ry="11" fill="url(#sdC)"/><ellipse cx="208" cy="190" rx="18" ry="11" fill="url(#sdC)"/>
+    <path d="M84 150c-6-62 30-102 80-100 46 2 80 36 74 98-6-26-18-40-30-46-26 10-66 12-104-4-10 14-16 32-20 52z" fill="#1E1B1F"/>
+    <path d="M118 72c22-20 70-24 98 2-30-8-62-6-98-2z" fill="#2C272C"/>
+    <g class="sd-brows"><path d="M114 132q16-10 32-2" fill="none" stroke="#1E1B1F" stroke-width="6" stroke-linecap="round"/><path d="M174 130q16-8 32 2" fill="none" stroke="#1E1B1F" stroke-width="6" stroke-linecap="round"/></g>
+    <g class="sd-eyes">
+      <ellipse cx="130" cy="156" rx="13" ry="11" fill="#fff"/><ellipse cx="190" cy="156" rx="13" ry="11" fill="#fff"/>
+      <g class="sd-pup"><circle cx="131" cy="157" r="7" fill="#3A2A20"/><circle cx="191" cy="157" r="7" fill="#3A2A20"/><circle cx="133" cy="154" r="2.4" fill="#fff"/><circle cx="193" cy="154" r="2.4" fill="#fff"/></g>
+    </g>
+    <path d="M160 160c-4 12-8 22-4 26 3 2 8 2 11 0" fill="none" stroke="#D29A6E" stroke-width="4" stroke-linecap="round"/>
+    <g class="sd-mouth">
+      <path class="m0" d="M138 206q22 16 44 0" fill="none" stroke="#9A4B3A" stroke-width="5" stroke-linecap="round"/>
+      <path class="m1" d="M140 203q20 4 40 0q-4 14-20 14t-20-14z" fill="#7A2E2A"/>
+      <g class="m2"><path d="M138 200q22 4 44 0q-4 24-22 24t-22-24z" fill="#6A2422"/><path d="M144 202q16 3 32 0v5q-16 3-32 0z" fill="#fff"/><ellipse cx="160" cy="217" rx="10" ry="4" fill="#E0726A"/></g>
+      <g class="m3"><ellipse cx="160" cy="210" rx="12" ry="11" fill="#6A2422"/><ellipse cx="160" cy="216" rx="7" ry="3.5" fill="#E0726A"/></g>
+    </g>
+  </g></svg>`;
+}
+function viewLiveHome() {
+  const lv = liveLevel();
+  $("#aibody").innerHTML = `
+    ${SR && canSpeak ? "" : `<div class="card" style="background:var(--coin-bg);margin-bottom:12px">⚠️ Video suhbat uchun brauzer mikrofon va ovozni qo'llab-quvvatlashi kerak. <b>Google Chrome</b>'da oching.</div>`}
+    <div class="zvhero"><div class="zvav">${sardorSVG()}</div>
+      <div class="zvtx"><span class="zvlive"><i></i>JONLI</span><b>Sardor bilan yuzma-yuz</b>
+      <p>Xuddi video qo'ng'iroqdagidek inglizcha gaplashing. Mikrofonni bosib turish shart emas — Sardor gapirib bo'lgach, o'zi sizni tinglaydi.</p></div></div>
+    <div class="card"><b class="vtt">Darajangiz</b>
+      <div class="zvchips">${LIVE_LEVELS.map((l) => `<button data-lv="${l}" class="${l === lv ? "on" : ""}">${l}</button>`).join("")}</div>
+      <p class="muted" style="font-size:12.5px;margin:8px 0 0">Sardor shu darajaga mos so'zlar bilan gapiradi.</p></div>
+    <b class="vtt" style="display:block;margin:16px 2px 8px">Mavzu tanlang</b>
+    <div class="vgrid">${LIVE_TOPICS.map((t) => `<button class="card vtopic" data-lt="${t.id}"><span>${t.e}</span><b>${t.t}</b></button>`).join("")}</div>
+    <p class="muted" style="font-size:13px;margin-top:12px;text-align:center">🎧 Quloqchin bilan gaplashsangiz yaxshiroq eshitadi</p>`;
+  document.querySelectorAll(".zvchips button").forEach((b) => (b.onclick = () => { LS.set("zl-live-lvl", b.dataset.lv); viewLiveHome(); }));
+  document.querySelectorAll("[data-lt]").forEach((b) => (b.onclick = () => startLive(b.dataset.lt)));
+}
+function startLive(id) {
+  if (!SR) { toast("Brauzeringiz ovozni tanimaydi. Chrome'da oching", 3000); return; }
+  const topic = LIVE_TOPICS.find((t) => t.id === id) || LIVE_TOPICS[0];
+  const lvl = liveLevel();
+  const L = { msgs: [], turns: 0, tips: [], start: Date.now(), state: "idle", misses: 0, cc: LS.get("zl-live-cc") !== "0", cam: null, done: false };
+  const d = document.createElement("div");
+  d.className = "full zvfull";
+  d.innerHTML = `<div class="zvwrap">
+    <div class="zvtop"><button class="zvx" id="lx" aria-label="Yopish">${IC.x}</button>
+      <div class="zvwho"><b>Sardor</b><small><i class="zvdot"></i><span id="lst">ulanmoqda…</span></small></div>
+      <span class="zvtime" id="ltm">00:00</span></div>
+    <div class="zvstage" id="lstage">
+      <div class="zvbg"></div>
+      <div class="zvchar" id="lchar">${sardorSVG()}</div>
+      <video class="zvself" id="lself" playsinline muted autoplay></video>
+      <span class="zvlvl">${topic.e} ${topic.t} · ${lvl}</span>
+      <div class="zvcc" id="lcc"></div>
+    </div>
+    <div class="zvtip" id="ltip"></div>
+    <div class="zvbar">
+      <button class="zvb" id="lcam" aria-label="Kamera">📷<small>Kamera</small></button>
+      <button class="zvb" id="lccb" aria-label="Subtitr">CC<small>Subtitr</small></button>
+      <button class="zvmic" id="lmic" aria-label="Gapirish"><span class="zvwave"><i></i><i></i><i></i><i></i><i></i></span><b>🎙</b></button>
+      <button class="zvb" id="lhint" aria-label="Yordam">💡<small>Yordam</small></button>
+      <button class="zvb end" id="lend" aria-label="Tugatish">📞<small>Tugatish</small></button>
+    </div>
+    <p class="zvsub" id="lsub"></p></div>`;
+  document.body.appendChild(d); document.body.style.overflow = "hidden";
+  const ch = $("#lchar"), st = (t) => ($("#lst").textContent = t), sub = (t) => ($("#lsub").textContent = t);
+  const setState = (s) => { L.state = s; d.dataset.s = s; };
+  const timer = setInterval(() => { const s = Math.floor((Date.now() - L.start) / 1000); $("#ltm").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }, 1000);
+  // Og'iz harakati
+  let mouthT = null, mouthEnd = 0;
+  const mouth = (n) => { ch.dataset.m = n; };
+  const talkStart = () => { clearInterval(mouthT); mouthT = setInterval(() => { mouth(Date.now() < mouthEnd || Math.random() < 0.82 ? [1, 2, 3, 2, 1][Math.floor(Math.random() * 5)] : 0); }, 110); };
+  const talkStop = () => { clearInterval(mouthT); mouth(0); };
+  // Ko'zni pirpiratish
+  const blinkT = setInterval(() => { ch.classList.add("blink"); setTimeout(() => ch.classList.remove("blink"), 150); }, 3600);
+  const showCC = (en, uz) => { $("#lcc").innerHTML = L.cc && en ? `<span>${esc(en)}</span>${uz ? `<small>${esc(uz)}</small>` : ""}` : ""; };
+  const showMe = (t) => { if (L.cc) $("#lcc").innerHTML = `<span class="me">${esc(t)}</span>`; };
+  const speak = (text, after) => {
+    setState("talk"); st("gapirmoqda"); sub("Gapini bo'lish uchun mikrofonni bosing");
+    if (!canSpeak) { setState("idle"); after && after(); return; }
+    speechSynthesis.cancel();
+    const tv = tutorVoice("boy");
+    const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; if (tv.voice) u.voice = tv.voice; u.pitch = tv.pitch; u.rate = lvl === "A1" ? 0.82 : lvl === "A2" ? 0.88 : 0.95;
+    let fin = false;
+    const done = () => { if (fin) return; fin = true; clearTimeout(guard); talkStop(); if (L.state === "talk") { setState("idle"); after && after(); } };
+    u.onboundary = () => { mouthEnd = Date.now() + 160; };
+    u.onstart = talkStart; u.onend = u.onerror = done;
+    const guard = setTimeout(done, 2500 + text.split(/\s+/).length * 520);
+    talkStart();
+    speechSynthesis.speak(u);
+  };
+  const listen = () => {
+    if (L.done) return;
+    setState("listen"); st("tinglamoqda"); sub("Inglizcha gapiring…"); talkStop();
+    let heard = false;
+    L.rec = listenOnce("en-US", (text) => {
+      heard = true; L.misses = 0;
+      showMe(text);
+      reply(text);
+    }, $("#lmic"), (t) => { heard = true; showMe(t); });
+    if (!L.rec) return;
+    const prevEnd = L.rec.onend;
+    L.rec.onend = (e) => {
+      prevEnd && prevEnd(e);
+      if (L.done || heard || L.state !== "listen") return;
+      L.misses++;
+      if (L.misses <= 2) setTimeout(() => L.state === "listen" && !L.done && listen(), 300);
+      else { setState("idle"); st("kutmoqda"); sub("Gapirish uchun mikrofonni bosing"); }
+    };
+  };
+  async function reply(text) {
+    setState("think"); st("o'ylamoqda"); sub("");
+    L.msgs.push({ role: "user", content: text }); L.turns++;
+    const r = await api("ai", { messages: L.msgs, mode: "video", level: lvl, topic: topic.en });
+    if (L.done) return;
+    if (!r.ok) { L.msgs.pop(); setState("idle"); st("kutmoqda"); showCC(r.error || "AI javob bermadi"); sub("Qayta urinish uchun mikrofonni bosing"); return; }
+    const parts = r.text.split(/\n+/).map((x) => x.trim()).filter(Boolean);
+    const tip = parts.filter((x) => /^tip:/i.test(x)).join(" ").replace(/^tip:\s*/i, "");
+    const main = parts.filter((x) => !/^tip:/i.test(x)).join(" ").trim() || "Sorry, could you say that again?";
+    L.msgs.push({ role: "assistant", content: r.text });
+    if (tip) { L.tips.push(tip); $("#ltip").innerHTML = `<b>💡 Maslahat</b>${esc(tip)}`; $("#ltip").classList.add("on"); setTimeout(() => $("#ltip") && $("#ltip").classList.remove("on"), 9000); }
+    showCC(main);
+    speak(main, listen);
+  }
+  const stopAll = () => { if (canSpeak) speechSynthesis.cancel(); if (L.rec) try { L.rec.abort(); } catch {} talkStop(); };
+  $("#lmic").onclick = () => {
+    if (L.state === "think") return;
+    if (L.state === "listen") { if (L.rec) try { L.rec.stop(); } catch {} return; }
+    stopAll(); L.misses = 0; setState("idle"); listen();
+  };
+  $("#lccb").classList.toggle("on", L.cc);
+  $("#lccb").onclick = () => { L.cc = !L.cc; LS.set("zl-live-cc", L.cc ? "1" : "0"); $("#lccb").classList.toggle("on", L.cc); if (!L.cc) $("#lcc").innerHTML = ""; };
+  $("#lhint").onclick = () => {
+    const ideas = { A1: "I don't understand. Can you say it again, please?", A2: "Can you speak more slowly, please?", B1: "Sorry, what does that word mean?", B2: "Could you give me an example?", C1: "Could you rephrase that?" };
+    toast(`💡 Ayting: "${ideas[lvl]}" yoki o'zbekcha so'rang — Sardor tushuntiradi`, 4500);
+  };
+  $("#lcam").onclick = async () => {
+    const v = $("#lself");
+    if (L.cam) { L.cam.getTracks().forEach((t) => t.stop()); L.cam = null; v.srcObject = null; d.classList.remove("cam"); $("#lcam").classList.remove("on"); return; }
+    try { L.cam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 360, height: 480 }, audio: false }); v.srcObject = L.cam; d.classList.add("cam"); $("#lcam").classList.add("on"); }
+    catch { toast("Kameraga ruxsat berilmadi", 2500); }
+  };
+  const close = () => { L.done = true; clearInterval(timer); clearInterval(blinkT); stopAll(); if (L.cam) L.cam.getTracks().forEach((t) => t.stop()); closeFull(); };
+  async function finish() {
+    if (L.done) return; L.done = true; clearInterval(timer); clearInterval(blinkT); stopAll(); if (L.cam) L.cam.getTracks().forEach((t) => t.stop());
+    const total = Math.max(1, L.turns), correct = Math.min(10, L.turns);
+    const r = L.turns ? await api("practice", { correct, total }) : { coins: 0 };
+    d.querySelector(".zvwrap").innerHTML = `<div class="end" style="color:#fff"><div class="zvend">${sardorSVG()}</div><h2>Zo'r suhbat bo'ldi!</h2>
+      <p style="opacity:.85">${topic.e} ${topic.t} · ${lvl} · ${$("#ltm") ? $("#ltm").textContent : ""}</p>
+      <div class="res"><div><b>${L.turns}</b><small>GAPIRDINGIZ</small></div><div><b style="color:#FFC768">+${r.coins || 0}</b><small>COIN</small></div><div><b>${L.tips.length}</b><small>MASLAHAT</small></div></div>
+      ${L.tips.length ? `<div class="zvtips"><b>💡 Sardorning maslahatlari</b>${L.tips.slice(-5).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
+      <button class="btn" id="lbk" style="max-width:360px">Davom etish</button></div>`;
+    $("#lbk").onclick = () => { closeFull(); refresh(); };
+  }
+  $("#lx").onclick = () => (L.turns ? finish() : close());
+  $("#lend").onclick = () => (L.turns ? finish() : close());
+  // Salomlashish
+  const nm = (S.me && S.me.user && S.me.user.name || "").split(" ")[0];
+  const hello = {
+    free: `Hey ${nm}! I'm Sardor, your English teacher at Zeehn. How are you today?`,
+    me: `Hi ${nm}! I'm Sardor. Let's get to know each other. Tell me a little about yourself!`,
+    day: `Hey ${nm}! I'm Sardor. What did you do today?`,
+    travel: `Hi ${nm}! I'm Sardor. Do you like travelling? Where would you love to go?`,
+    food: `Hey ${nm}! I'm Sardor. I'm so hungry right now! What's your favourite food?`,
+    it: `Hi ${nm}! I'm Sardor. Let's talk about technology. Do you use AI apps?`,
+    job: `Hello ${nm}, I'm Sardor. Thanks for coming to the interview. Please, tell me about yourself.`,
+    movie: `Hey ${nm}! I'm Sardor. Have you watched a good film recently?`,
+  }[topic.id] || `Hi! I'm Sardor. How are you today?`;
+  L.msgs.push({ role: "assistant", content: hello });
+  setState("idle"); st("ulanmoqda…");
+  setTimeout(() => { if (L.done) return; showCC(hello); speak(hello, listen); }, 900);
 }
 
 /* ---------- Reyting ---------- */

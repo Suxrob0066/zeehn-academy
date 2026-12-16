@@ -9,6 +9,7 @@ const SESSION_DAYS = 60;
 const BOX_DAYS = [0, 1, 3, 7, 14, 30]; // takrorlash oraliqlari (kun)
 const LEARNED_BOX = 5;
 const AI_DAILY = 30;
+const AI_DAILY_LIVE = 80; // video suhbat: har bir gap alohida so'rov
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -749,39 +750,68 @@ export async function handleLingo(req, env, url) {
 
   // AI yordamchi
   if (path === "ai" && m === "POST") {
-    if (!env.ANTHROPIC_API_KEY) return json({ ok: false, error: "AI yordamchi hali ulanmagan. Tez orada ishga tushadi!" }, 503);
+    if (!env.ANTHROPIC_API_KEY && !env.AI) return json({ ok: false, error: "AI yordamchi hali ulanmagan. Tez orada ishga tushadi!" }, 503);
     const t = today();
-    const used = await env.DB.prepare("SELECT n FROM lingo_ai WHERE user_id=? AND day=?").bind(user.id, t).first();
-    if ((used?.n || 0) >= AI_DAILY) return err(`Bugungi limit tugadi (${AI_DAILY} ta savol). Ertaga yana so'rang!`, 429);
     const b = await readBody(req);
+    const live = b.mode === "video";
+    const cap = live ? AI_DAILY_LIVE : AI_DAILY;
+    const used = await env.DB.prepare("SELECT n FROM lingo_ai WHERE user_id=? AND day=?").bind(user.id, t).first();
+    if ((used?.n || 0) >= cap) return err(`Bugungi limit tugadi (${cap} ta). Ertaga yana gaplashamiz!`, 429);
     const msgs = (Array.isArray(b.messages) ? b.messages : [])
-      .slice(-10)
+      .slice(live ? -14 : -10)
       .map((x) => ({ role: x.role === "assistant" ? "assistant" : "user", content: S(x.content, 1000) }))
       .filter((x) => x.content);
     if (!msgs.length || msgs[msgs.length - 1].role !== "user") return err("Savol yozing");
     while (msgs.length && msgs[0].role !== "user") msgs.shift();
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({
-        model: env.AI_MODEL || "claude-haiku-5-5",
-        max_tokens: 500,
-        system: b.mode === "voice"
-          ? "You are a friendly English conversation partner on the Zeehn Lingo app for A1–A2 learners from Uzbekistan. " +
-            "Reply in simple, natural English: 1–2 short sentences, then ask a short question to keep the conversation going. " +
-            (b.topic ? "Conversation topic: " + S(b.topic, 60) + ". " : "") +
-            "If the learner's last sentence had a grammar or word mistake, add one final line starting with 'Tip:' that explains the correction briefly in Uzbek (Latin script). No markdown, no emojis."
-          : "Sen Zeehn Lingo platformasidagi ingliz tili o'qituvchisisan. O'quvchilar o'zbek tilida so'zlashadi va A1–A2 darajada. " +
-          "Har doim o'zbek tilida (lotin yozuvida), qisqa va sodda javob ber: qoida, 1–2 misol (inglizcha + o'zbekcha tarjima). " +
-          "So'ralsa, kichik mashq ber va javobni tekshir. Ingliz tili va o'qishdan boshqa mavzularda muloyimlik bilan darsga qaytar.",
-        messages: msgs,
-      }),
-    }).catch(() => null);
-    if (!r || !r.ok) return err("AI hozir javob bera olmadi. Birozdan keyin urinib ko'ring", 502);
-    const data = await r.json();
-    const text = (data.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
+    const lvl = ["A1", "A2", "B1", "B2", "C1"].includes(b.level) ? b.level : "A2";
+    const LVL_STYLE = {
+      A1: "very simple words and present tense only, max 8 words per sentence",
+      A2: "simple everyday words, short sentences",
+      B1: "natural everyday English, some phrasal verbs",
+      B2: "natural fluent English with idioms now and then",
+      C1: "rich, natural English like a native speaker",
+    };
+    const system = live
+      ? `You are Sardor, a friendly young male English teacher at Zeehn Innovation Academy in Uzbekistan, talking face to face on a live video call with a learner (level ${lvl}). ` +
+        `Speak like a real person on a call: warm, curious, a little humour. Use ${LVL_STYLE[lvl]}. ` +
+        "Reply in 1–3 short spoken sentences and usually end with one short question so the learner keeps talking. React to what they actually said. " +
+        (b.topic ? "Conversation topic: " + S(b.topic, 60) + ". " : "") +
+        "If the learner's last message had a clear grammar or word mistake, add one final line starting with 'Tip:' that gives the corrected sentence and a very short explanation in Uzbek (Latin script). Never more than one Tip. " +
+        "If the learner writes in Uzbek or says they don't understand, explain briefly in Uzbek, then continue in English. No markdown, no emojis, no lists."
+      : b.mode === "voice"
+      ? "You are a friendly English conversation partner on the Zeehn Lingo app for A1–A2 learners from Uzbekistan. " +
+        "Reply in simple, natural English: 1–2 short sentences, then ask a short question to keep the conversation going. " +
+        (b.topic ? "Conversation topic: " + S(b.topic, 60) + ". " : "") +
+        "If the learner's last sentence had a grammar or word mistake, add one final line starting with 'Tip:' that explains the correction briefly in Uzbek (Latin script). No markdown, no emojis."
+      : "Sen Zeehn Lingo platformasidagi ingliz tili o'qituvchisisan. O'quvchilar o'zbek tilida so'zlashadi va A1–A2 darajada. " +
+        "Har doim o'zbek tilida (lotin yozuvida), qisqa va sodda javob ber: qoida, 1–2 misol (inglizcha + o'zbekcha tarjima). " +
+        "So'ralsa, kichik mashq ber va javobni tekshir. Ingliz tili va o'qishdan boshqa mavzularda muloyimlik bilan darsga qaytar.";
+    let text = "";
+    if (env.ANTHROPIC_API_KEY) {
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
+        body: JSON.stringify({ model: env.AI_MODEL || "claude-haiku-5-5", max_tokens: live ? 300 : 500, system, messages: msgs }),
+      }).catch(() => null);
+      if (r && r.ok) {
+        const data = await r.json();
+        text = (data.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
+      }
+    }
+    // Kalit bo'lmasa yoki javob kelmasa — Cloudflare Workers AI
+    if (!text && env.AI) {
+      try {
+        const out = await env.AI.run(env.CF_AI_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
+          messages: [{ role: "system", content: system }, ...msgs],
+          max_tokens: live ? 260 : 500,
+          temperature: 0.7,
+        });
+        text = String(out?.response || "").replace(/\*\*/g, "").trim();
+      } catch {}
+    }
+    if (!text) return err("AI hozir javob bera olmadi. Birozdan keyin urinib ko'ring", 502);
     await env.DB.prepare("INSERT INTO lingo_ai (user_id,day,n) VALUES (?,?,1) ON CONFLICT(user_id,day) DO UPDATE SET n=n+1").bind(user.id, t).run();
-    return json({ ok: true, text, left: AI_DAILY - (used?.n || 0) - 1 });
+    return json({ ok: true, text, left: cap - (used?.n || 0) - 1 });
   }
 
   // Statistika
