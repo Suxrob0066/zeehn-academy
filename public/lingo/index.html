@@ -951,6 +951,132 @@ input,select,textarea{font-size:16px}
 .zvsub{text-align:center;font-size:12.5px;opacity:.8;min-height:18px;margin:4px 0 0}
 .zvend{width:150px;margin:0 auto 4px;background:rgba(255,255,255,.12);border-radius:24px;overflow:hidden}.zvend svg{width:100%;display:block}
 .zvtips{background:rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;margin:14px auto;max-width:420px;text-align:left;font-size:14px}.zvtips p{margin:6px 0 0;opacity:.92}
+/* ===== PRO dizayn qatlami ===== */
+.uini{font-style:normal;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--sky);color:var(--blue);font-weight:700;letter-spacing:.02em;flex:none}
+:root{--r:16px;--bg:#F5F7FB;--line:#E6EBF5;--muted:#6B7794;--off:#EEF1F7;--sky:#EEF3FF}
+[data-theme=dark]{--line:#222B4D;--off:#232D52;--sky:#1A2350}
+body{background:var(--bg)}
+.ei{display:inline-flex;align-items:center;justify-content:center;vertical-align:-0.18em}
+.ei svg{width:1.05em;height:1.05em}
+body .card,body .mc{border:1px solid var(--line);box-shadow:none;border-radius:16px}
+body .mc{padding:16px}
+body .btn{box-shadow:none;border-radius:12px;padding:14px;font-size:15px;font-weight:600}
+body .btn:active{transform:scale(.985)}
+body .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+body .chip{border-radius:8px}
+body .st{border-radius:10px;padding:6px 10px;font-weight:600}
+body .st svg{width:16px;height:16px}
+body .top{background:var(--topbg);border-bottom:1px solid var(--line)}
+body h2.t,body .t{letter-spacing:-.01em}
+/* pastki menyu */
+body .mbar{border-radius:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:none;border-top:1px solid var(--line);background:var(--card)}
+body .mnav{padding:0!important}
+body .mbar button{border-radius:10px;font-size:11px;gap:3px;padding:6px 0}
+body .mbar button svg{width:22px;height:22px}
+body .mbar button.on,[data-theme=dark] body .mbar button.on{background:none;box-shadow:none;color:var(--blue)}
+body .mfab,body .mgap{display:none}
+/* ikonka kvadratlari */
+body .pe,body .qt>span:first-child,body .mti,body .mne,body .bde,body .bpe,body .ise,body .daily .ic,body .vtopic>span:first-child,body .oksteps span,body .mempty>span:first-child{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;background:var(--sky);color:var(--blue);font-size:20px;flex:none}
+body .pe svg,body .qt>span svg,body .mti svg,body .mne svg,body .bde svg,body .bpe svg,body .ise svg,body .daily .ic svg,body .vtopic>span svg,body .oksteps span svg,body .mempty>span svg{width:21px;height:21px}
+body .bdg:not(.on) .bde{background:var(--off);color:#9AA6C4}
+body .end .em{font-size:0;width:84px;height:84px;border-radius:50%;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto}
+body .end .em svg{width:40px;height:40px}
+body .vfull .end .em,body .okfull .end .em{background:rgba(255,255,255,.14);color:#fff}
+body .tipc{display:flex;gap:8px;align-items:flex-start;border-radius:12px}
+body .tipc .ei svg{color:#B86A00}
+/* Xarita */
+body .unit .path,body .path{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px 2px 2px;position:relative;background:none;border:0;border-radius:0;margin-top:6px;overflow:visible}
+body .path .node{gap:14px}
+body .path::before{content:"";position:absolute;left:28px;top:36px;bottom:36px;width:2px;background:var(--line)}
+body .node,[data-theme=dark] body .node{width:auto;height:auto;border-radius:14px;background:none!important;box-shadow:none!important;animation:none;display:flex;align-items:center;gap:14px;padding:8px 0;text-align:left;font-size:inherit;transform:none!important;color:inherit}
+body .node .nd{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;position:relative;z-index:1}
+body .node .nd svg{width:22px;height:22px}
+body .node.done .nd{background:var(--blue);color:#fff}
+body .node.cur .nd{background:var(--card);color:var(--blue);box-shadow:0 0 0 3px var(--blue),0 0 0 9px rgba(0,70,224,.12)}
+body .node.lock .nd{background:var(--off);color:#9AA6C4}
+body .node.chest .nd{background:#FFF4DC;color:#B98100;border-radius:50%}
+[data-theme=dark] body .node.chest .nd{background:#3A2D12;color:#FFC768}
+body .node.chest.got .nd{background:var(--green-bg);color:#147A3D}
+body .node .nt{flex:1;min-width:0;display:flex;flex-direction:column}
+body .node .nt b{font-size:15px;font-weight:600;color:var(--ink)}
+body .node .nt small{font-size:12.5px;color:var(--muted)}
+body .node.lock .nt b{color:var(--muted)}
+body .node .ngo{background:var(--blue);color:#fff;font-weight:600;font-size:13px;border-radius:10px;padding:9px 14px}
+body .node .nlabel,body .walker,body .road,body .stk{display:none}
+body .ub{border-left:1px solid var(--line);border-radius:16px;padding:14px 16px;gap:12px}
+body .ube{width:36px;height:36px;border-radius:10px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
+body .unit{margin-top:18px}
+body .ubt{flex:1;min-width:0}
+body .lvb{border-radius:16px}
+body .lvgate{border-radius:12px}
+/* yangi bosh sahifa */
+.phd{margin:6px 2px 14px}.phd small{font-size:13px;color:var(--muted)}.phd h1{font-size:23px;font-weight:700;letter-spacing:-.01em;margin:2px 0 0;line-height:1.25}
+.phero{background:var(--blue);color:#fff;border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.phero::after{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.phk{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.78;font-weight:600}
+.phero b{display:block;font-size:18px;font-weight:700;margin:5px 0 2px;line-height:1.3}.phero p{font-size:13px;opacity:.82;margin:0}
+.pbar{height:6px;border-radius:4px;background:rgba(255,255,255,.22);margin:14px 0 0;overflow:hidden}.pbar i{display:block;height:100%;border-radius:4px;background:var(--volt)}
+.pbar.s{background:var(--off);margin-top:8px;height:5px}.pbar.s i{background:var(--blue)}
+.phf{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.phf span{font-size:12.5px;opacity:.82}
+.pbtn{display:flex;align-items:center;gap:6px;background:#fff;color:#0046E0;font-weight:600;font-size:14px;border-radius:11px;padding:10px 15px}.pbtn svg{width:15px;height:15px}
+.psh{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 10px}.psh h3{font-size:16px;font-weight:700;margin:0}.psh>span{font-size:13px;color:var(--blue);font-weight:600}
+.plink{display:flex;align-items:center;gap:2px;font-size:13px;color:var(--blue);font-weight:600}.plink svg{width:15px;height:15px}
+.pcard{display:flex;width:100%;text-align:left;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;color:var(--ink)}
+.pcard b{display:block;font-size:14.5px;font-weight:600}.pcard small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.pring{width:46px;height:46px;flex:none}
+.ptag{display:flex;align-items:center;gap:4px;font-weight:600;font-size:13px;color:#D9531E;background:#FFF0E8;border-radius:8px;padding:5px 9px}.ptag svg{width:15px;height:15px}
+[data-theme=dark] .ptag{background:#3A2216;color:#FF9A6B}
+.pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--ink);display:flex;flex-direction:column}
+.pt b{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;margin-top:12px}.pt small{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+.pti{width:40px;height:40px;border-radius:11px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}.pti svg{width:21px;height:21px}
+.pcnt{font-style:normal;font-size:11px;font-weight:700;background:#FFE9EA;color:#D23B40;border-radius:6px;padding:1px 6px}
+.prc{color:#A6B0C8;display:flex}.prc svg{width:18px;height:18px}
+.prow:active,.pt:active,.pc2:active{transform:scale(.99)}
+/* mashqlar */
+.plbl{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:14px 2px 10px}
+.pc2{align-items:flex-start;padding:16px;gap:14px}.pc2.off{opacity:.55}
+.pci{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}.pci svg{width:22px;height:22px}
+.pci.c1{background:var(--sky);color:var(--blue)}.pci.c2{background:#FFF4E0;color:#C07A00}.pci.c3{background:#E9F8EF;color:#16884A}.pci.c4{background:#F3EEFF;color:#6B46D9}
+[data-theme=dark] .pci.c2{background:#3A2D12;color:#FFC768}[data-theme=dark] .pci.c3{background:#123322;color:#5FD38E}[data-theme=dark] .pci.c4{background:#2A2150;color:#B49CFF}
+.pct{flex:1;min-width:0}.pct b{font-size:15px}
+.pmeta{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.pmeta em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--off);border-radius:7px;padding:3px 8px}
+.pnote{display:flex;gap:10px;align-items:center;background:var(--sky);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:6px}.pnote svg{width:18px;height:18px;color:var(--blue);flex:none}
+/* reyting raqamlari */
+body .ri .p.top{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+body .ri .p.t1{background:#FFF1C9;color:#9A6B00}body .ri .p.t2{background:#EEF1F7;color:#5B6A8F}body .ri .p.t3{background:#FCE6D8;color:#A2521D}
+/* segment */
+body .vseg{border-radius:12px;background:var(--off)}body .vseg button{border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px}body .vseg button .ei svg{width:16px;height:16px}
+/* boshqa sahifalardagi 3D bezaklar */
+body .mart,body .mplane,body .abub{display:none}
+body .mpc{box-shadow:none}
+body .btn,
+body .btn.ghost,
+body .btn.green,
+body .btn.red,
+body .btn:disabled,
+body .gfb,
+body .okops .opt,
+body .okplay,
+body .opt,
+body .opt.bad,
+body .opt.ok,
+body .opt.sel,
+body .spk,
+body .tgb,
+body .tile,
+[data-theme=dark] body .btn,
+[data-theme=dark] body .btn.ghost,
+[data-theme=dark] body .btn.green,
+[data-theme=dark] body .btn.red,
+[data-theme=dark] body .btn:disabled,
+[data-theme=dark] body .opt.bad,
+[data-theme=dark] body .opt.ok,
+[data-theme=dark] body .opt.sel,
+[data-theme=dark] body .spk{box-shadow:none!important}
+
+body .okplay{box-shadow:none!important;border-radius:14px}
+body .okfr{border-radius:14px}
 </style>
 </head>
 <body>
@@ -979,6 +1105,71 @@ const PREF = (k, d) => { try { const v = localStorage.getItem("zl-p-" + k); retu
 const setPref = (k, v) => { try { localStorage.setItem("zl-p-" + k, v ? "1" : "0"); } catch {} };
 function haptic(ok) { if (!PREF("vib", true) || !navigator.vibrate) return; try { navigator.vibrate(ok ? 18 : [50, 40, 50]); } catch {} }
 const IC = {
+  repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>',
+  zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  headphones: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',
+  blocks: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="15" width="7" height="5" rx="1.5"/><path d="M14 17.5h7"/></svg>',
+  bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>',
+  medal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 3h4l2 5M15.5 10 18 3h-4l-2 5"/><path d="m12 12.5.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 6 5.5 6 11a6 6 0 0 1-12 0c0-3.5 2.5-5 2.5-8 2 1.2 3 2.8 3 5 0-3 .5-5.5.5-8z"/></svg>',
+  sparkles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+  cap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg>',
+  bookO: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  msg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+  plane: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 2 10.5l7 2.5M22 3l-7 18-3-8M22 3 9 13"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  checkC: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
+  lockO: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  xC: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>',
+  equal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14"/></svg>',
+  bot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 17h5"/></svg>',
+  smile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>',
+  trend: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg>',
+  inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>',
+  phoneX: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 13.3a13 13 0 0 0 2.6 2l1.6-1.6a1.5 1.5 0 0 1 1.6-.3 9 9 0 0 0 2.9.7 1.5 1.5 0 0 1 1.3 1.5V19a1.5 1.5 0 0 1-1.6 1.5A17 17 0 0 1 3.5 4.6 1.5 1.5 0 0 1 5 3h3.4a1.5 1.5 0 0 1 1.5 1.3 9 9 0 0 0 .7 2.9 1.5 1.5 0 0 1-.3 1.6L8.7 10.4"/><path d="m22 2-6 6M16 2l6 6"/></svg>',
+  cc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10.5a2 2 0 1 0 0 3M16 10.5a2 2 0 1 0 0 3"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></svg>',
+  volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  turtle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-4 3.6-7 8-7s8 3 8 7z"/><path d="M20 13h1.5a1.5 1.5 0 0 0 0-3H20M6 15l-1 3M18 15l1 3M9 15l-.5 3M15 15l.5 3"/></svg>',
+  gem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg>',
+  hand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7l-2.6-4a1.5 1.5 0 0 1 2.5-1.6L7 15"/></svg>',
+  thumb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H3V10zM7 10l4-7a2.5 2.5 0 0 1 3 3l-1 4h6a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 21H7"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 3.5C20 15.4 12 20 12 20z"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',
+  party: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 9 7l8 8z"/><path d="M14 4v2M19 9h2M17.5 5.5 19 4M12.5 8.5c1-1 1-3 3-3M15.5 11.5c1-1 3-1 3-3"/></svg>',
+  ruler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg>',
+  bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H6.5"/></svg>',
+  food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 2-3 6s1 5 3 5v7"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  laptop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>',
+  brief: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
+  film: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',
+  home2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  family: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 20a4 4 0 0 1 7.5-2"/></svg>',
+  cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18z"/></svg>',
+  dumbbell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>',
+  qmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.01"/></svg>',
+  radar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 5"/></svg>',
+  crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
+  eyeO: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+  tap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6l4.5.9a2 2 0 0 1 1.6 2.3L18 20H10l-4-5a1.8 1.8 0 0 1 2.8-2.2L9 13"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',
   game: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M15 11h.01M18 14h.01"/></svg>',
   chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
@@ -1008,6 +1199,9 @@ const IC = {
   send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>',
   chest: '<svg viewBox="0 0 48 48"><rect x="6" y="16" width="36" height="24" rx="5" fill="#E19A00"/><path d="M6 21a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v3H6z" fill="#FFB020"/><rect x="6" y="23" width="36" height="4" fill="#B87300"/><rect x="20" y="21" width="8" height="10" rx="2" fill="#fff"/></svg>',
 };
+
+const EMO = {"⚡": "zap", "🎧": "headphones", "🧩": "blocks", "💡": "bulb", "👥": "users", "🏅": "medal", "🌍": "globe", "🔍": "search", "🔎": "search", "🎙": "mic", "🎯": "target", "🔥": "flame", "✨": "sparkles", "🎓": "cap", "📘": "bookO", "📚": "bookO", "📅": "calendar", "💬": "msg", "ℹ️": "info", "⚙️": "gear", "🔔": "bell", "✏️": "pen", "🔗": "link", "📋": "copy", "✈️": "plane", "📨": "mail", "✅": "checkC", "✓": "checkC", "🔒": "lockO", "🤝": "equal", "🤖": "bot", "😊": "smile", "🚀": "trend", "📭": "inbox", "🕑": "clock", "📍": "pin", "📹": "video", "📞": "phoneX", "⚠️": "warn", "🔊": "volume", "🐢": "turtle", "💎": "gem", "👋": "hand", "👍": "thumb", "📱": "phone", "🎉": "party", "🎁": "gift", "🏆": "trophy", "⚔️": "swords", "🃏": "repeat", "🗺️": "map", "⭐": "star", "🌟": "star", "💪": "trend", "🧠": "sparkles", "🥊": "swords", "💰": "coin", "👀": "eyeO", "📝": "note", "👆": "tap", "🗣": "msg", "🍽": "food", "🛒": "cart", "☀️": "sun", "🍕": "food", "💻": "laptop", "💼": "brief", "🎬": "film", "🎒": "bag", "👨‍👩‍👧": "family", "🍎": "food", "🏠": "home2", "🌤️": "cloud", "❓": "qmark", "📷": "camera", "🔢": "blocks", "📳": "phone", "😕": "xC", "🌈": "sparkles", "🙂": "smile"};
+const ei = (e, c = "ei") => { const k = EMO[e]; return k && IC[k] ? `<span class="${c}">${IC[k]}</span>` : ""; };
 
 /* ---------- API ---------- */
 async function api(path, data) {
@@ -1100,7 +1294,7 @@ function checkBadges() {
 function badgePop(id) {
   const [e, n] = BADGE_UI[id] || ["🏅", "Yangi nishon"];
   const d = document.createElement("div");
-  d.className = "bpop"; d.innerHTML = `<span class="bpe">${e}</span><div><small>Yangi nishon!</small><b>${esc(n)}</b></div>`;
+  d.className = "bpop"; d.innerHTML = `<span class="bpe">${ei(e)}</span><div><small>Yangi nishon!</small><b>${esc(n)}</b></div>`;
   document.body.appendChild(d); setTimeout(() => d.remove(), 2400);
 }
 async function checkDuel() {
@@ -1113,9 +1307,9 @@ async function checkDuel() {
   const d = document.createElement("div");
   d.className = "dim";
   d.innerHTML = `<div class="sheet chm"><div class="chav">${userPic(r.from, 84)}</div>
-    <h2 class="t" style="margin:10px 0 4px;text-align:center">${esc(r.from.name)} sizni bellashuvga chaqirdi! ⚔️</h2>
+    <h2 class="t" style="margin:10px 0 4px;text-align:center">${esc(r.from.name)} sizni bellashuvga chaqirdi!</h2>
     <p class="muted" style="text-align:center;font-size:14px">Uning natijasi: <b style="color:var(--blue)">${r.score} ball</b>. Xuddi shu 10 ta savolga javob bering — kim ko'proq ball olsa, o'sha g'olib.</p>
-    <button class="btn" id="cha" style="margin-top:16px">⚔️ Qabul qilish</button>
+    <button class="btn" id="cha" style="margin-top:16px">Qabul qilish</button>
     <button class="btn ghost" id="chl" style="margin-top:10px">Keyinroq</button></div>`;
   document.body.appendChild(d);
   $("#chl", d).onclick = () => { d.remove(); LS.set("zl-duel", tk); toast("Havolani qayta ochsangiz, chaqiruv shu yerda bo'ladi", 3000); };
@@ -1166,7 +1360,7 @@ function heroSVG(kind) {
     </g></svg>`;
 }
 const AV = () => (S.me && S.me.user.avatar) || "boy";
-const userPic = (u, size) => u && u.photo ? `<img class="uph" src="${esc(u.photo)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px">` : faceIcon((u && u.avatar) === "girl" ? "girl" : "boy", size);
+const userPic = (u, size) => u && u.photo ? `<img class="uph" src="${esc(u.photo)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px">` : `<i class="uini" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.38)}px">${esc(String((u && u.name) || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase() || "?")}</i>`;
 function pickPhoto(onDone) {
   const inp = document.createElement("input");
   inp.type = "file"; inp.accept = "image/*";
@@ -1205,16 +1399,16 @@ function renderAuth(mode = "reg") {
           <circle cx="220" cy="140" r="30" fill="#fff"/><path d="M212 128l20 12-20 12z" fill="#0046E0"/>
           <circle cx="420" cy="60" r="26" fill="rgba(255,255,255,.3)"/><rect x="410" y="58" width="20" height="15" rx="3" fill="#fff"/><path d="M414 58v-5a6 6 0 0 1 12 0v5" stroke="#fff" stroke-width="3.5" fill="none"/></svg>
         <span class="aboy">${heroSVG("boy")}</span><span class="agirl">${heroSVG("girl")}</span>
-        <span class="abub b1">🔥 7 kun</span><span class="abub b2">+15 coin</span><span class="abub b3">🏆 1-o'rin</span>
+        <span class="abub b1">7 kun</span><span class="abub b2">+15 coin</span><span class="abub b3">1-o'rin</span>
       </div>
     </div>
-    <div class="aperks"><div><i>🗺️</i>Xarita</div><div><i>🃏</i>Lug'at</div><div><i>🤖</i>AI ustoz</div><div><i>🏆</i>Reyting</div></div>
+    <div class="aperks"><div><i>${ei("🗺️")}</i>Xarita</div><div><i>${ei("🃏")}</i>Lug'at</div><div><i>${ei("🤖")}</i>AI ustoz</div><div><i>${ei("🏆")}</i>Reyting</div></div>
   </aside>
   <div class="auth">
     <div class="lg"><img src="/lingo/icons/mark-blue.svg" alt="">Zeehn Lingo<span id="ath" style="margin-left:auto;width:150px;flex:none">${themeHTML()}</span></div>
     <h1>Ingliz tilini <span>o'yin kabi</span> o'rganing</h1>
     <p class="muted">Har kuni 10 daqiqa — o'zbek tilida, qadam-baqadam.</p>
-    ${LS.get("zl-duel") ? `<div class="invb" id="invb">⚔️ Do'stingiz sizni Oktagon bellashuviga chaqirdi! Kiring yoki ro'yxatdan o'ting.</div>` : LS.get("zl-ref") ? `<div class="invb">🎁 Do'stingiz sizni taklif qildi! Birinchi darsni tugatsangiz, ikkalangizga <b>+100 coin</b>.</div>` : ""}
+    ${LS.get("zl-duel") ? `<div class="invb" id="invb">Do'stingiz sizni Oktagon bellashuviga chaqirdi! Kiring yoki ro'yxatdan o'ting.</div>` : LS.get("zl-ref") ? `<div class="invb">Do'stingiz sizni taklif qildi! Birinchi darsni tugatsangiz, ikkalangizga <b>+100 coin</b>.</div>` : ""}
     <div class="tabs"><button data-m="reg" class="${mode === "reg" ? "on" : ""}">Ro'yxatdan o'tish</button><button data-m="login" class="${mode === "login" ? "on" : ""}">Kirish</button></div>
     <form id="af">
       ${mode === "reg" ? `<label class="fld"><span>Ismingiz</span><input name="name" autocomplete="given-name" placeholder="Masalan: Aziz" required></label>` : ""}
@@ -1224,9 +1418,9 @@ function renderAuth(mode = "reg") {
       <button class="btn" type="submit">${mode === "reg" ? "Boshlash" : "Kirish"}</button>
     </form>
     <div class="perks">
-      <div><i>🗺️</i>Darslar xaritasi — qayerdaligingiz doim ko'rinadi</div>
-      <div><i>🃏</i>So'zlarni unutmasdan yodlash</div>
-      <div><i>🏆</i>Coin, daraja va haftalik reyting</div>
+      <div><i>${ei("🗺️")}</i>Darslar xaritasi — qayerdaligingiz doim ko'rinadi</div>
+      <div><i>${ei("🃏")}</i>So'zlarni unutmasdan yodlash</div>
+      <div><i>${ei("🏆")}</i>Coin, daraja va haftalik reyting</div>
     </div>
   </div>
   </div>`;
@@ -1251,7 +1445,7 @@ function renderAuth(mode = "reg") {
     await loadMe(); S.tab = "home"; renderApp(); checkDuel();
   };
   const dt = LS.get("zl-duel");
-  if (dt) api(`oktagon/challenge?t=${dt}`).then((r) => { const b = $("#invb"); if (r.ok && b) b.innerHTML = `⚔️ <b>${esc(r.from.name)}</b> sizni Oktagon bellashuviga chaqirdi (${r.score} ball). Kiring yoki ro'yxatdan o'ting — bellashuv darhol boshlanadi.`; });
+  if (dt) api(`oktagon/challenge?t=${dt}`).then((r) => { const b = $("#invb"); if (r.ok && b) b.innerHTML = `<b>${esc(r.from.name)}</b> sizni Oktagon bellashuviga chaqirdi (${r.score} ball). Kiring yoki ro'yxatdan o'ting — bellashuv darhol boshlanadi.`; });
 }
 
 /* ---------- Ilova qobig'i ---------- */
@@ -1307,16 +1501,15 @@ function renderApp() {
       <button data-t="more" class="nv mob">${IC.more}<span>Ko'proq</span></button>
       <div class="navfoot">
         ${themeHTML()}
-        <button class="pcard" data-t="me"><span class="pav">${userPic(m.user, 42)}</span><span><b>${esc(m.user.name)}</b><small>⭐ ${esc(m.tier.name)}</small></span></button>
+        <button class="pcard" data-t="me"><span class="pav">${userPic(m.user, 42)}</span><span><b>${esc(m.user.name)}</b><small>${ei("⭐")} ${esc(m.tier.name)}</small></span></button>
         <button class="lout">${IC.logout}Chiqish</button>
       </div>
     </nav>
     <nav class="mnav" aria-label="Asosiy menyu"><div class="mbar">
-      ${[["home", IC.home, "Bosh"], ["map", IC.map, "Xarita"], null, ["rating", IC.trophy, "Reyting"], ["me", IC.user, "Profil"]].map((x) => x ? `<button data-t="${x[0]}" class="${S.tab === x[0] ? "on" : ""}">${x[1]}<span>${x[2]}</span></button>` : `<span class="mgap"></span>`).join("")}
-    </div><button class="mfab" id="mfab" aria-label="Darsni davom ettirish">${IC.play}</button></nav>
+      ${[["home", IC.home2, "Bosh"], ["map", IC.map, "Xarita"], ["practice", IC.dumbbell, "Mashqlar"], ["rating", IC.trophy, "Reyting"], ["me", IC.user, "Profil"]].map((x) => `<button data-t="${x[0]}" class="${S.tab === x[0] ? "on" : ""}">${x[1]}<span>${x[2]}</span></button>`).join("")}
+    </div></nav>
   </div>`;
   document.querySelectorAll(".nav [data-t], .mnav [data-t]").forEach((b) => (b.onclick = () => go(b.dataset.t)));
-  $("#mfab").onclick = fabAction;
   $("#tSearch").onclick = () => { S.vtab = "dict"; go("words"); };
   $(".lout").onclick = logout;
   bindTheme($(".navfoot"));
@@ -1331,14 +1524,14 @@ function heroHTML() {
   const m = S.me, all = lessons(), curIdx = all.findIndex((l) => !m.done[l.id]), doneN = Object.keys(m.done).length;
   return `<section class="hero">
     <div class="hi">Xush kelibsiz,</div>
-    <h1>${esc(m.user.name)}! 👋</h1>
+    <h1>${esc(m.user.name)}!</h1>
     ${tierTrack()}
-    <div class="nx"><span>Daraja: <b>${esc(m.tier.name)}</b></span><span>${m.tier.next ? `${esc(m.tier.next.name)} gacha <b>${m.tier.left} dars</b>` : m.tier.left ? `Daraja yakunigacha <b>${m.tier.left} dars</b>` : "Barcha darajalar tugatildi! 🏆"}</span></div>
+    <div class="nx"><span>Daraja: <b>${esc(m.tier.name)}</b></span><span>${m.tier.next ? `${esc(m.tier.next.name)} gacha <b>${m.tier.left} dars</b>` : m.tier.left ? `Daraja yakunigacha <b>${m.tier.left} dars</b>` : "Barcha darajalar tugatildi!"}</span></div>
   </section>
   <div class="card daily">
-    <div class="ic">${m.words.due ? "🃏" : "🎯"}</div>
+    <div class="ic">${ei(m.words.due ? "🃏" : "🎯")}</div>
     <div style="flex:1"><b>${m.words.due ? `Takrorlash: ${m.words.due} ta so'z` : `${doneN} / ${all.length} dars tugatildi`}</b>
-    <div class="muted" style="font-size:13px">${m.words.due ? "So'zlarni unutishdan oldin takrorlang" : curIdx >= 0 ? "Keyingi dars sizni kutmoqda" : "Barcha darslar tugatildi! 🎉"}</div></div>
+    <div class="muted" style="font-size:13px">${m.words.due ? "So'zlarni unutishdan oldin takrorlang" : curIdx >= 0 ? "Keyingi dars sizni kutmoqda" : "Barcha darslar tugatildi!"}</div></div>
     ${m.words.due ? `<button class="chip goRev">Boshlash</button>` : ""}
   </div>`;
 }
@@ -1349,8 +1542,8 @@ function renderSide() {
   side.innerHTML = heroHTML() + `
   <div class="card sidecard"><h4>Bu hafta</h4>
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted">Yig'ilgan coin</span><b style="font-size:22px;color:var(--blue)">${m.weekXp}</b></div>
-    <button class="btn ghost" id="toRating" style="margin-top:12px;padding:11px">🏆 Reytingni ko'rish</button></div>
-  <button class="card sidecard invside" id="toInv"><span class="ise">🎁</span><span><b>Do'stingizni taklif qiling</b><small>Ikkalangizga +100 coin</small></span><span class="isa">›</span></button>
+    <button class="btn ghost" id="toRating" style="margin-top:12px;padding:11px">Reytingni ko'rish</button></div>
+  <button class="card sidecard invside" id="toInv"><span class="ise">${ei("🎁")}</span><span><b>Do'stingizni taklif qiling</b><small>Ikkalangizga +100 coin</small></span><span class="isa">›</span></button>
   <div class="card sidecard"><h4>Lug'atim</h4>
     <div class="tiles3" style="margin:0">
       <div style="background:var(--green-bg)"><b style="color:#147A3D;font-size:20px">${m.words.learned}</b><small>o'rganildi</small></div>
@@ -1386,10 +1579,10 @@ function viewMap() {
     html += `<div class="mph" style="margin-bottom:12px"><h1>Mening xaritam</h1></div>
     <section class="mc mmap">
       <div class="mmr"><svg viewBox="0 0 60 60" class="mring" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="none" style="stroke:var(--off)" stroke-width="6"/><circle cx="30" cy="30" r="24" fill="none" stroke="#0046E0" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(pct / 100) * 151} 151" transform="rotate(-90 30 30)"/><text x="30" y="35" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--ink)">${pct}%</text></svg>
-        <div><small class="muted">${doneN} / ${all.length} dars · ${esc(m.tier.name)}</small><b>${next ? esc(next.title) : "Barcha darslar tugadi! 🎉"}</b><small class="muted">${next ? `${curIdx + 1}-dars · ${esc(next.unit.title)}` : "Takrorlash bilan mustahkamlang"}</small></div></div>
+        <div><small class="muted">${doneN} / ${all.length} dars · ${esc(m.tier.name)}</small><b>${next ? esc(next.title) : "Barcha darslar tugadi!"}</b><small class="muted">${next ? `${curIdx + 1}-dars · ${esc(next.unit.title)}` : "Takrorlash bilan mustahkamlang"}</small></div></div>
       ${next ? `<button class="btn" id="mmGo">▶ ${doneN ? "Davom etish" : "Boshlash"}</button>` : ""}
     </section>
-    <div class="mlv"><button class="mlvb info" id="mlvInfo"><span>ℹ️</span>CEFR · IELTS</button>${LV.map((lv, i) => { const st = i < m.tier.index ? "done" : i === m.tier.index ? "cur" : "lock"; return `<button class="mlvb ${st}" data-lv="${i}"><span>${st === "done" ? "✓" : st === "lock" ? "🔒" : i + 1}</span>${esc(lv.name)}</button>`; }).join("")}</div>`;
+    <div class="mlv"><button class="mlvb info" id="mlvInfo"><span>${ei("ℹ️")}</span>CEFR · IELTS</button>${LV.map((lv, i) => { const st = i < m.tier.index ? "done" : i === m.tier.index ? "cur" : "lock"; return `<button class="mlvb ${st}" data-lv="${i}"><span>${st === "done" ? "✓" : st === "lock" ? "🔒" : i + 1}</span>${esc(lv.name)}</button>`; }).join("")}</div>`;
   }
   S.course.units.forEach((u, ui) => {
     const ids = u.lessons.map((l) => l.id);
@@ -1399,23 +1592,24 @@ function viewMap() {
       const st = li0 < m.tier.index ? "done" : li0 === m.tier.index ? "cur" : "lock";
       const lvIds = S.course.units.filter((x) => LV[li0].units.includes(x.id)).flatMap((x) => x.lessons.map((l) => l.id));
       const lvDone = lvIds.filter((id) => m.done[id]).length;
-      if (li0 > 0) html += `<div class="lvgate ${st}">${st === "lock" ? `🔒 ${esc(LV[li0 - 1].name)} darajasini tugating` : `🏆 ${esc(LV[li0 - 1].name)} tugatildi — ${esc(LV[li0].name)} ochildi`}</div>`;
+      if (li0 > 0) html += `<div class="lvgate ${st}">${st === "lock" ? `${esc(LV[li0 - 1].name)} darajasini tugating` : `${esc(LV[li0 - 1].name)} tugatildi — ${esc(LV[li0].name)} ochildi`}</div>`;
       html += `<div class="lvb ${st}" id="lv${li0}"><span class="lvn">${li0 + 1}</span><div style="flex:1"><small>${li0 + 1}-DARAJA · ${cefrOf(LV[li0].name).c}</small><b>${esc(LV[li0].name)}</b></div>
-        <span class="lvs">${st === "done" ? "✓ Tugatildi" : st === "cur" ? `Hozirgi · ${lvDone}/${lvIds.length}` : "🔒 Ochilmagan"}</span></div>`;
+        <span class="lvs">${st === "done" ? "✓ Tugatildi" : st === "cur" ? `Hozirgi · ${lvDone}/${lvIds.length}` : "Ochilmagan"}</span></div>`;
     }
-    html += `<div class="unit z${(ui % 6) + 1}"><div class="ub"><span class="ube">${UNIT_E[ui % UNIT_E.length]}</span><div class="ubt"><small>${ui + 1}-BO'LIM</small><b>${esc(u.title)}</b><span class="ubar"><i style="width:${(dn / ids.length) * 100}%"></i></span></div><span class="pr">${dn}/${ids.length}</span></div><div class="path">`;
+    html += `<div class="unit z${(ui % 6) + 1}"><div class="ub"><span class="ube">${ui + 1}</span><div class="ubt"><small>${ui + 1}-BO'LIM</small><b>${esc(u.title)}</b><span class="ubar"><i style="width:${(dn / ids.length) * 100}%"></i></span></div><span class="pr">${dn}/${ids.length}</span></div><div class="path">`;
     u.lessons.forEach((l, li) => {
       const gi = all.findIndex((x) => x.id === l.id);
       const st = m.done[l.id] ? "done" : gi === curIdx ? "cur" : "lock";
-      html += `<button class="node ${st}" data-l="${l.id}" style="transform:translateX(${off[li % off.length] * k}px)" aria-label="${esc(l.title)}">
-        ${st === "done" ? IC.star : st === "cur" ? IC.play : IC.lock}
-        ${st === "cur" ? `<span class="walker ${off[li % off.length] > 0 ? "l" : "r"}"><span class="here">Siz shu yerdasiz</span>${heroSVG(AV())}</span>` : ""}
-        <span class="nlabel">${esc(l.title)}</span></button>`;
+      const dd = m.done[l.id];
+      html += `<button class="node ${st}" data-l="${l.id}" aria-label="${esc(l.title)}">
+        <span class="nd">${st === "done" ? IC.check : st === "cur" ? IC.play : IC.lockO}</span>
+        <span class="nt"><b>${esc(l.title)}</b><small>${st === "done" ? `${dd.best}% · ${dd.times} marta` : st === "cur" ? `${(l.words || []).length} ta yangi so'z` : "Qulflangan"}</small></span>
+        ${st === "cur" ? `<span class="ngo">${desk() ? "Boshlash" : "Boshlash"}</span>` : ""}</button>`;
     });
     const got = m.chests.includes(u.id);
     const open = dn === ids.length;
-    html += `<button class="node chest ${got ? "got" : open ? "open" : ""}" data-c="${u.id}" style="transform:translateX(${off[5] * k}px)" aria-label="Sandiq">${IC.chest}
-      <span class="nlabel">${got ? "Ochilgan" : "Sandiq"}</span></button></div></div>`;
+    html += `<button class="node chest ${got ? "got" : open ? "open" : ""}" data-c="${u.id}" aria-label="Bo'lim sovg'asi"><span class="nd">${IC.gift}</span>
+      <span class="nt"><b>${got ? "Sovg'a olindi" : "Bo'lim sovg'asi"}</b><small>${got ? "Coin hisobingizga qo'shilgan" : open ? "Ochish uchun bosing" : "Bo'limni tugatib oching"}</small></span></button></div></div>`;
   });
   $("#main").innerHTML = html;
   decorateMap();
@@ -1437,6 +1631,7 @@ const STK = [
   ["🛏️", "💡", "🔟", "🏃", "🏊", "🏖️", "🐚"],
 ];
 function decorateMap() {
+  return;
   document.querySelectorAll("#main .unit").forEach((unit, ui) => {
     const path = unit.querySelector(".path");
     if (!path) return;
@@ -1480,14 +1675,14 @@ addEventListener("resize", () => { clearTimeout(decoT); decoT = setTimeout(() =>
 function lessonSheet(id) {
   const all = lessons(), l = all.find((x) => x.id === id), i = all.indexOf(l);
   const done = S.me.done[id], cur = all.findIndex((x) => !S.me.done[x.id]) === i;
-  if (!done && !cur) { toast("🔒 Avval oldingi darsni tugating"); return; }
+  if (!done && !cur) { toast("Avval oldingi darsni tugating"); return; }
   const d = document.createElement("div");
   d.className = "dim";
   d.innerHTML = `<div class="sheet">
     <span class="chip">${i + 1}-dars · ${esc(l.unit.title)}</span>
     <h2 class="t" style="margin:10px 0 4px">${esc(l.title)}</h2>
     <p class="muted" style="margin-bottom:14px">${l.words.map((w) => esc(w[0])).join(" · ")}</p>
-    ${l.tip ? `<div class="tipc" style="margin-bottom:14px">💡 ${esc(l.tip)}</div>` : ""}
+    ${l.tip ? `<div class="tipc" style="margin-bottom:14px">${ei("💡")} ${esc(l.tip)}</div>` : ""}
     ${done ? `<p class="muted" style="margin-bottom:14px">Eng yaxshi natija: <b style="color:var(--ink)">${done.best}%</b> · ${done.times} marta o'tilgan</p>` : ""}
     <button class="btn" id="go">${done ? "Qayta o'tish · +4 coin" : "Boshlash · +15 coin"}</button>
     <button class="btn ghost" id="cl" style="margin-top:10px">Yopish</button></div>`;
@@ -1500,10 +1695,10 @@ async function openChest(unit) {
   const u = S.course.units.find((x) => x.id === unit);
   if (S.me.chests.includes(unit)) { toast("Bu sandiq allaqachon ochilgan"); return; }
   const dn = u.lessons.filter((l) => S.me.done[l.id]).length;
-  if (dn < u.lessons.length) { toast(`🔒 Sandiq ochilishi uchun bo'limdagi ${u.lessons.length - dn} ta dars qoldi`); return; }
+  if (dn < u.lessons.length) { toast(`Sandiq ochilishi uchun bo'limdagi ${u.lessons.length - dn} ta dars qoldi`); return; }
   const r = await api("chest", { unit });
   if (!r.ok) { toast(r.error); return; }
-  toast(`🎁 Sandiq ochildi: +${r.coins} coin`, 3000);
+  toast(`Sandiq ochildi: +${r.coins} coin`, 3000);
   refresh();
 }
 
@@ -1560,8 +1755,8 @@ function showEx(L) {
   const box = $("#ex");
   if (!e) return finishLesson(L);
   if (e.t === "intro") {
-    box.innerHTML = `<div class="q">Yangi so'zlar</div><p class="muted" style="margin-top:-8px">Bosing va tinglang 🔊</p>
-      ${L.l.tip ? `<div class="tipc">💡 <b>Qoida:</b> ${esc(L.l.tip)}</div>` : ""}
+    box.innerHTML = `<div class="q">Yangi so'zlar</div><p class="muted" style="margin-top:-8px">Bosing va tinglang</p>
+      ${L.l.tip ? `<div class="tipc">${ei("💡")} <b>Qoida:</b> ${esc(L.l.tip)}</div>` : ""}
       <div class="words">${L.l.words.map((w) => `<button class="wrow" data-s="${esc(w[0])}"><span class="spk">${IC.spk}</span><div style="text-align:left"><b>${esc(w[0])}</b><div class="muted">${esc(w[1])}</div></div></button>`).join("")}</div>`;
     box.querySelectorAll(".wrow").forEach((b) => (b.onclick = () => say(b.dataset.s)));
     footer(L, true, () => { L.i++; showEx(L); }, "Davom etish");
@@ -1571,7 +1766,7 @@ function showEx(L) {
   const check = () => grade(L, e, answer);
   if (e.t === "mcq" || e.t === "listen") {
     box.innerHTML = `<div class="q">${esc(e.q)}</div>
-      ${e.t === "listen" ? `<button class="spk big" id="sp">${IC.spk}</button><button class="chip" id="slow" style="align-self:center">🐢 Sekinroq</button>`
+      ${e.t === "listen" ? `<button class="spk big" id="sp">${IC.spk}</button><button class="chip" id="slow" style="align-self:center">Sekinroq</button>`
         : `<div class="w">${e.speak ? `<button class="spk" id="sp">${IC.spk}</button>` : ""}${esc(e.word)}</div>`}
       <div class="opts">${e.opts.map((o) => `<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
     if (e.speak) { setTimeout(() => say(e.speak), 250); $("#sp").onclick = () => say(e.speak); }
@@ -1639,7 +1834,7 @@ function grade(L, e, answer) {
   if (!ok && !e.retry && e.t !== "match") L.list.push({ ...e, retry: true });
   if (ok && (e.t === "build" || e.t === "type")) say(e.full || e.ans);
   if (e.t === "listen" && !ok) say(e.speak);
-  const praise = ["Barakalla! 🎉", "Zo'r! ⭐", "To'g'ri! 👏", "Ajoyib! 🔥"];
+  const praise = ["Barakalla!", "Zo'r!", "To'g'ri!", "Ajoyib!"];
   $("#lf").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}">
     <h3>${ok ? praise[Math.floor(Math.random() * praise.length)] : e.t === "match" ? "Yaxshi, lekin xatolar bor edi" : "Noto'g'ri"}</h3>
     ${!ok && right ? `<p>To'g'ri javob: <b>${esc(right)}</b>${e.word && e.t === "listen" ? ` (${esc(e.word)})` : ""}</p>` : `<p>${e.t === "build" && ok ? esc(e.full) : "&nbsp;"}</p>`}
@@ -1654,15 +1849,15 @@ async function finishLesson(L) {
   $("#ex").innerHTML = `<div class="end"><div class="dots"><span></span><span></span><span></span></div></div>`;
   $("#lf").innerHTML = "";
   const r = L.kind === "lesson" ? await api("lesson", { lesson: L.l.id, correct: L.firstOk, total: L.graded }) : await api("practice", { correct: L.firstOk, total: L.graded });
-  if (r.ok && r.refBonus) setTimeout(() => toast(`🎁 Do'stingiz taklifi uchun +${r.refBonus} coin! Do'stingiz ham +${r.refBonus} oldi`, 4000), 800);
-  if (!r.ok) { $("#ex").innerHTML = `<div class="end"><div class="em">😕</div><h2>${esc(r.error || "Saqlab bo'lmadi")}</h2></div>`; $("#lf").innerHTML = `<button class="btn" id="bk">Xaritaga qaytish</button>`; $("#bk").onclick = () => { closeFull(); refresh(); }; return; }
+  if (r.ok && r.refBonus) setTimeout(() => toast(`Do'stingiz taklifi uchun +${r.refBonus} coin! Do'stingiz ham +${r.refBonus} oldi`, 4000), 800);
+  if (!r.ok) { $("#ex").innerHTML = `<div class="end"><div class="em">${ei("😕")}</div><h2>${esc(r.error || "Saqlab bo'lmadi")}</h2></div>`; $("#lf").innerHTML = `<button class="btn" id="bk">Xaritaga qaytish</button>`; $("#bk").onclick = () => { closeFull(); refresh(); }; return; }
   $("#ex").innerHTML = `<div class="end">
-    <div class="em">${acc === 100 ? "🏆" : acc >= 70 ? "🎉" : "💪"}</div>
+    <div class="em">${ei(acc === 100 ? "🏆" : acc >= 70 ? "🎉" : "💪")}</div>
     <h2>${acc === 100 ? "Mukammal!" : L.kind === "lesson" ? "Dars tugadi!" : "Mashq tugadi!"}</h2>
     <p class="muted">${L.kind === "lesson" ? `${esc(L.l.title)} · ${r.first ? "yangi dars" : "takrorlash"}` : esc(L.title)}</p>
     <div class="res res2"><div><b style="color:#C98200">+${r.coins}</b><small>COIN</small></div><div><b style="color:var(--green)">${acc}%</b><small>ANIQLIK</small></div></div>
-    ${r.streak ? `<span class="chip" style="background:#FFE9DA;color:#C2410C">🔥 ${r.streak} kun ketma-ket</span>` : ""}
-    ${r.newWords ? `<p class="muted">📚 ${r.newWords} ta so'z lug'atingizga qo'shildi — ertaga takrorlaymiz</p>` : ""}
+    ${r.streak ? `<span class="chip" style="background:#FFE9DA;color:#C2410C">${ei("🔥")} ${r.streak} kun ketma-ket</span>` : ""}
+    ${r.newWords ? `<p class="muted">${ei("📚")} ${r.newWords} ta so'z lug'atingizga qo'shildi — ertaga takrorlaymiz</p>` : ""}
   </div>`;
   $("#lf").innerHTML = `<button class="btn" id="bk">Davom etish</button>`;
   $("#bk").onclick = () => { closeFull(); if (L.kind === "lesson") { S.tab = "map"; S.scrolled = 0; } refresh(); };
@@ -1693,17 +1888,23 @@ function buildPractice(kind) {
 function viewPractice() {
   const m = S.me, has = Object.keys(m.done).length > 0;
   const cards = [
-    ["review", "🃏", "So'z takrorlash", m.words.due ? `${m.words.due} ta so'z takrorlashga tayyor` : "Bugun takrorlash yo'q", m.words.due > 0],
-    ["quiz", "⚡", "Tezkor test", "O'rgangan so'zlaringizdan 10 ta savol · +5 coin gacha", has],
-    ["listen", "🎧", "Eshitish mashqi", "Inglizcha so'zni eshitib, ma'nosini toping", has],
-    ["build", "🧩", "Gap tuzish", "So'zlardan to'g'ri gap yig'ing", has],
+    ["quiz", IC.zap, "c2", "Tezkor test", "O'rgangan so'zlaringizdan 10 ta savol", ["10 savol", "+5 coin"], has],
+    ["listen", IC.headphones, "c3", "Eshitish mashqi", "Inglizcha so'zni eshitib, ma'nosini toping", ["Audio", "+5 coin"], has],
+    ["build", IC.blocks, "c4", "Gap tuzish", "So'zlardan to'g'ri gap yig'ing", ["Grammatika", "+5 coin"], has],
   ];
-  $("#main").innerHTML = `<h2 class="t">Mashqlar</h2>
-    ${has ? "" : '<div class="card muted" style="margin-bottom:12px">Mashqlar ochilishi uchun avval xaritadagi 1-darsni tugating 🗺️</div>'}
-    <div class="pgrid">${cards.map(([k, e, t, d, on]) => `<button class="card pc ${on ? "" : "off"}" data-k="${k}"><span class="pe">${e}</span><b>${t}</b><span class="muted">${d}</span></button>`).join("")}</div>`;
-  document.querySelectorAll(".pc").forEach((b) => (b.onclick = () => {
+  const card = ([k, ic, c, t, d, meta, on]) => `<button class="pcard pc2 ${on ? "" : "off"}" data-k="${k}"><span class="pci ${c}">${ic}</span><span class="pct"><b>${t}</b><small>${d}</small><span class="pmeta">${meta.map((x) => `<em>${x}</em>`).join("")}</span></span></button>`;
+  $("#main").innerHTML = `<div class="phd"><h1>Mashqlar</h1></div>
+    ${has ? "" : `<div class="pnote">${IC.info}<span>Mashqlar ochilishi uchun avval xaritadagi 1-darsni tugating</span></div>`}
+    <p class="plbl">Tavsiya etiladi</p>
+    ${card(["review", IC.repeat, "c1", "So'z takrorlash", m.words.due ? "Unutilayotgan so'zlarni mustahkamlang" : "Bugun takrorlash uchun so'z yo'q", [m.words.due ? `${m.words.due} ta so'z` : "Bajarildi", "~3 daqiqa"], m.words.due > 0])}
+    <p class="plbl">Barcha mashqlar</p>
+    ${cards.map(card).join("")}
+    <p class="plbl">Suhbat</p>
+    ${card(["ai", IC.video, "c1", "AI ustoz bilan video suhbat", "Suxrob bilan inglizcha gaplashing", ["Jonli", "A1–C1"], true])}`;
+  document.querySelectorAll(".pc2").forEach((b) => (b.onclick = () => {
     const k = b.dataset.k;
-    if (k === "review") return m.words.due ? startReview() : toast("Bugun takrorlash uchun so'z yo'q 👍");
+    if (k === "ai") return go("ai");
+    if (k === "review") return m.words.due ? startReview() : toast("Bugun takrorlash uchun so'z yo'q");
     if (!has) return toast("Avval 1-darsni tugating");
     const titles = { quiz: "Tezkor test", listen: "Eshitish mashqi", build: "Gap tuzish" };
     startRun({ kind: "practice", title: titles[k], list: buildPractice(k) });
@@ -1721,15 +1922,15 @@ function viewHome() {
         <h2 class="t" style="margin:10px 0 2px">${esc(next.title)}</h2>
         <p class="muted" style="margin-bottom:14px">${next.words.map((w) => esc(w[0])).join(" · ")}</p>
         <button class="btn" id="cont">▶ ${Object.keys(m.done).length ? "Davom etish" : "Birinchi darsni boshlash"}</button>`
-      : `<h2 class="t">Barcha darslar tugadi! 🎉</h2><p class="muted">Mashqlar va takrorlash bilan bilimingizni mustahkamlang.</p>`}
+      : `<h2 class="t">Barcha darslar tugadi!</h2><p class="muted">Mashqlar va takrorlash bilan bilimingizni mustahkamlang.</p>`}
     </div>
     <div class="hgrid">
-      <div class="card goal">${ring}<div><b>Kunlik maqsad</b><p class="muted">${pct >= 100 ? "Bajarildi! Barakalla 🎉" : `Yana ${goal - m.todayXp} coin yig'ing`}</p><span class="chip" style="background:#FFE9DA;color:#C2410C;margin-top:6px">🔥 ${m.user.streak} kun ketma-ket</span></div></div>
+      <div class="card goal">${ring}<div><b>Kunlik maqsad</b><p class="muted">${pct >= 100 ? "Bajarildi! Barakalla" : `Yana ${goal - m.todayXp} coin yig'ing`}</p><span class="chip" style="background:#FFE9DA;color:#C2410C;margin-top:6px">${ei("🔥")} ${m.user.streak} kun ketma-ket</span></div></div>
       <div class="qgrid">
-        <button class="card qt" data-g="practice"><span>🃏</span><b>Takrorlash</b><small class="muted">${m.words.due ? `${m.words.due} ta so'z` : "Bugun yo'q"}</small></button>
-        <button class="card qt" data-g="quiz"><span>⚡</span><b>Tezkor test</b><small class="muted">10 savol</small></button>
-        <button class="card qt" data-g="ai"><span>🤖</span><b>AI ustoz</b><small class="muted">Savol bering</small></button>
-        <button class="card qt" data-g="rating"><span>🏆</span><b>Reyting</b><small class="muted">Bu hafta ${m.weekXp} coin</small></button>
+        <button class="card qt" data-g="practice"><span>${ei("🃏")}</span><b>Takrorlash</b><small class="muted">${m.words.due ? `${m.words.due} ta so'z` : "Bugun yo'q"}</small></button>
+        <button class="card qt" data-g="quiz"><span>${ei("⚡")}</span><b>Tezkor test</b><small class="muted">10 savol</small></button>
+        <button class="card qt" data-g="ai"><span>${ei("🤖")}</span><b>AI ustoz</b><small class="muted">Savol bering</small></button>
+        <button class="card qt" data-g="rating"><span>${ei("🏆")}</span><b>Reyting</b><small class="muted">Bu hafta ${m.weekXp} coin</small></button>
       </div>
     </div>`;
   const curId = next ? next.id : null;
@@ -1761,7 +1962,7 @@ async function viewStats() {
   const week = r.series.slice(-7).reduce((a, d) => a + d.xp, 0);
   $("#sx").innerHTML = `<div class="sgrid">
       <div class="card"><b style="color:#C98200">${S.me.user.xp}</b><small>Jami coin</small></div>
-      <div class="card"><b style="color:#F2600C">${S.me.user.streak} 🔥</b><small>Ketma-ket kun</small></div>
+      <div class="card"><b style="color:#F2600C">${S.me.user.streak}</b><small>Ketma-ket kun</small></div>
       <div class="card"><b>${r.lessons} / ${lessons().length}</b><small>Tugatilgan dars</small></div>
       <div class="card"><b style="color:var(--green)">${r.acc}%</b><small>O'rtacha aniqlik</small></div>
       <div class="card"><b>${r.seen}</b><small>Ko'rilgan so'z</small></div>
@@ -1777,7 +1978,7 @@ async function viewStats() {
 async function startReview() {
   const r = await api("review");
   if (!r.ok) return toast(r.error);
-  if (!r.cards.length) return toast("Bugun takrorlash uchun so'z yo'q 👍");
+  if (!r.cards.length) return toast("Bugun takrorlash uchun so'z yo'q");
   const R = { cards: shuffle(r.cards), i: 0, res: [] };
   const d = document.createElement("div");
   d.className = "full";
@@ -1807,7 +2008,7 @@ async function sendReview(R, silent) {
   const r = await api("review", { results: R.res });
   if (silent) { refresh(); return; }
   const good = R.res.filter((x) => x.ok).length;
-  $("#ex").innerHTML = `<div class="end"><div class="em">🧠</div><h2>Takrorlash tugadi!</h2>
+  $("#ex").innerHTML = `<div class="end"><div class="em">${ei("🧠")}</div><h2>Takrorlash tugadi!</h2>
     <div class="res"><div><b style="color:var(--green)">${good}</b><small>BILDINGIZ</small></div><div><b style="color:var(--red)">${R.res.length - good}</b><small>QAYTA</small></div><div><b style="color:#C98200">+${r.coins || 0}</b><small>COIN</small></div></div>
     <p class="muted">Bilmagan so'zlaringiz ertaga yana chiqadi.</p></div>`;
   $("#lf").innerHTML = `<button class="btn" id="bk">Davom etish</button>`;
@@ -1822,7 +2023,7 @@ function playWord(w, audio) {
 function viewWords() {
   S.vtab = S.vtab || "dict";
   $("#main").innerHTML = `<h2 class="t">Lug'at</h2>
-    <div class="vseg"><button data-v="dict" class="${S.vtab === "dict" ? "on" : ""}">🔍 Lug'at izlash</button><button data-v="my" class="${S.vtab === "my" ? "on" : ""}">📚 Mening lug'atim</button></div>
+    <div class="vseg"><button data-v="dict" class="${S.vtab === "dict" ? "on" : ""}">Lug'at izlash</button><button data-v="my" class="${S.vtab === "my" ? "on" : ""}">Mening lug'atim</button></div>
     <div id="vbody"></div>`;
   document.querySelectorAll(".vseg button").forEach((b) => (b.onclick = () => { S.vtab = b.dataset.v; viewWords(); }));
   S.vtab === "my" ? viewMyVocab() : viewDict();
@@ -1830,7 +2031,7 @@ function viewWords() {
 async function viewMyVocab() {
   const m = S.me;
   $("#vbody").innerHTML = `<div class="fcwrap" id="fcw"><div class="mc" style="text-align:center"><div class="dots"><span></span><span></span><span></span></div></div></div>
-    <h3 class="okh" style="margin-top:18px">📚 Barcha so'zlarim</h3>
+    <h3 class="okh" style="margin-top:18px">Barcha so'zlarim</h3>
     <div class="vfil"><input class="search" id="q" placeholder="Lug'atimdan qidirish…"><select id="fl" class="search" style="width:auto"><option value="">Hammasi</option><option value="due">Takrorlash</option><option value="l">Yodlandi</option><option value="c">Saqlanganlar</option></select></div>
     <div class="wl" id="wl"><div class="dots" style="text-align:center;padding:20px"><span></span><span></span><span></span></div></div>`;
   loadCards();
@@ -1845,7 +2046,7 @@ async function viewMyVocab() {
       <div class="tx"><b>${esc(w.en)}</b><span>${esc(w.uz)}</span></div>
       ${w.custom ? '<span class="lvl" style="background:var(--sky);color:var(--blue)">Saqlangan</span>' : ""}
       <span class="lvl ${w.box >= r.learnedBox ? "l" : w.due ? "d" : "r"}">${w.box >= r.learnedBox ? "Yodlandi" : w.due ? "Takrorlash" : `${w.box}/${r.learnedBox}`}</span></div>`).join("")
-      : `<div class="card muted" style="text-align:center">${list.length ? "Topilmadi" : "Hali so'z yo'q. Dars o'ting yoki Dictionary'dan so'z qo'shing 📚"}</div>`;
+      : `<div class="card muted" style="text-align:center">${list.length ? "Topilmadi" : "Hali so'z yo'q. Dars o'ting yoki Dictionary'dan so'z qo'shing"}</div>`;
     $("#wl").querySelectorAll(".sb").forEach((b) => (b.onclick = () => say(b.dataset.s)));
   };
   draw();
@@ -1857,8 +2058,8 @@ function viewDict() {
   S.ddir = S.ddir || "en-uz";
   $("#vbody").innerHTML = `<div class="card dsearch">
       <div class="ddir"><button id="dd">${S.ddir === "en-uz" ? "🇬🇧 Inglizcha → 🇺🇿 O'zbekcha" : "🇺🇿 O'zbekcha → 🇬🇧 Inglizcha"}</button><span class="muted" style="font-size:12px">⇄ almashtirish</span></div>
-      <div class="dbox"><span>🔍</span><input id="dq" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${S.ddir === "en-uz" ? "Istalgan inglizcha so'z…" : "Istalgan o'zbekcha so'z…"}" maxlength="40">
-      ${SR ? `<button id="dmic" aria-label="Ovoz bilan qidirish">🎙</button>` : ""}<button id="dgo" class="dgo">Qidirish</button></div>
+      <div class="dbox"><span>${ei("🔍")}</span><input id="dq" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${S.ddir === "en-uz" ? "Istalgan inglizcha so'z…" : "Istalgan o'zbekcha so'z…"}" maxlength="40">
+      ${SR ? `<button id="dmic" aria-label="Ovoz bilan qidirish">${ei("🎙")}</button>` : ""}<button id="dgo" class="dgo">Qidirish</button></div>
       <div id="dsug" class="dsug"></div>
     </div>
     <div id="dres"></div>`;
@@ -1871,7 +2072,7 @@ function viewDict() {
   const mic = $("#dmic");
   if (mic) mic.onclick = () => listenOnce(S.ddir === "en-uz" ? "en-US" : "uz-UZ", (txt) => { inp.value = txt; lookup(txt); }, mic);
   const rec = recentGet();
-  $("#dres").innerHTML = S.dlast ? "" : `<div class="card" style="margin-top:12px">${rec.length ? `<p class="muted" style="font-size:13px;margin-bottom:8px">Oxirgi qidiruvlar</p><div class="chips">${rec.map((w) => `<button class="chipb">${esc(w)}</button>`).join("")}</div>` : `<p style="font-weight:700;margin-bottom:6px">💡 Istalgan so'zni qidiring</p><p class="muted" style="font-size:14px">Kursdagi so'zlar ham, kursda yo'q so'zlar ham tarjima qilinadi. Natijani bir tugma bilan lug'atingizga qo'shib, takrorlab borasiz.</p>`}</div>`;
+  $("#dres").innerHTML = S.dlast ? "" : `<div class="card" style="margin-top:12px">${rec.length ? `<p class="muted" style="font-size:13px;margin-bottom:8px">Oxirgi qidiruvlar</p><div class="chips">${rec.map((w) => `<button class="chipb">${esc(w)}</button>`).join("")}</div>` : `<p style="font-weight:700;margin-bottom:6px">Istalgan so'zni qidiring</p><p class="muted" style="font-size:14px">Kursdagi so'zlar ham, kursda yo'q so'zlar ham tarjima qilinadi. Natijani bir tugma bilan lug'atingizga qo'shib, takrorlab borasiz.</p>`}</div>`;
   $("#dres").querySelectorAll(".chipb").forEach((b) => (b.onclick = () => { inp.value = b.textContent; lookup(b.textContent); }));
   if (S.dlast) renderResult(S.dlast);
   async function suggest(q) {
@@ -1909,7 +2110,7 @@ function viewDict() {
       const r = await api("dict/save", { word: x.en, remove: x.saved });
       if (!r.ok) return toast(r.error);
       x.saved = r.saved; renderResult(x);
-      toast(r.saved ? "📚 Lug'atingizga qo'shildi — ertaga takrorlaymiz" : "Lug'atdan olib tashlandi");
+      toast(r.saved ? "Lug'atingizga qo'shildi — ertaga takrorlaymiz" : "Lug'atdan olib tashlandi");
       loadMe();
     };
   }
@@ -1931,7 +2132,7 @@ function listenOnce(lang, onText, btn, onInterim) {
     final = txt;
     if (onInterim) onInterim(txt);
   };
-  r.onerror = (e) => { if (btn) btn.classList.remove("rec"); if (e.error === "not-allowed") toast("Mikrofonga ruxsat bering 🎙", 3000); else if (e.error === "no-speech") toast("Ovoz eshitilmadi, qayta urinib ko'ring"); };
+  r.onerror = (e) => { if (btn) btn.classList.remove("rec"); if (e.error === "not-allowed") toast("Mikrofonga ruxsat bering", 3000); else if (e.error === "no-speech") toast("Ovoz eshitilmadi, qayta urinib ko'ring"); };
   r.onend = () => { if (btn) btn.classList.remove("rec"); if (final.trim()) onText(final.trim(), alts); };
   try { r.start(); } catch {}
   return r;
@@ -1965,7 +2166,7 @@ function talkOk(texts, keys) {
 function viewAI() {
   S.aimode = S.aimode || "live";
   $("#main").innerHTML = `<h2 class="t">AI ustoz</h2>
-    <div class="vseg"><button data-m="live" class="${S.aimode === "live" ? "on" : ""}">📹 Video</button><button data-m="voice" class="${S.aimode === "voice" ? "on" : ""}">🎙 Ovozli</button><button data-m="text" class="${S.aimode === "text" ? "on" : ""}">💬 Chat</button></div>
+    <div class="vseg"><button data-m="live" class="${S.aimode === "live" ? "on" : ""}">Video</button><button data-m="voice" class="${S.aimode === "voice" ? "on" : ""}">Ovozli</button><button data-m="text" class="${S.aimode === "text" ? "on" : ""}">Chat</button></div>
     <div id="aibody"></div>`;
   document.querySelectorAll(".vseg button").forEach((b) => (b.onclick = () => { S.aimode = b.dataset.m; viewAI(); }));
   S.aimode === "text" ? viewTextChat() : S.aimode === "voice" ? viewVoiceHome() : viewLiveHome();
@@ -1973,10 +2174,10 @@ function viewAI() {
 function viewTextChat() {
   const quick = ["'Have' va 'has' farqi nima?", "Present Simple nima?", "Menga 5 ta oson savol ber", "'Good morning' qachon aytiladi?"];
   $("#aibody").innerHTML = `<div class="chat" id="ch"></div>
-    <div class="cin"><input id="ci" placeholder="Savolingizni yozing…" maxlength="500">${SR ? `<button id="cm" class="cmic" aria-label="Ovoz bilan yozish">🎙</button>` : ""}<button id="cs" aria-label="Yuborish">${IC.send}</button></div>`;
+    <div class="cin"><input id="ci" placeholder="Savolingizni yozing…" maxlength="500">${SR ? `<button id="cm" class="cmic" aria-label="Ovoz bilan yozish">${ei("🎙")}</button>` : ""}<button id="cs" aria-label="Yuborish">${IC.send}</button></div>`;
   const ch = $("#ch");
   const draw = () => {
-    ch.innerHTML = `<div class="bub ai">Salom, ${esc(S.me.user.name)}! 👋 Men ingliz tili bo'yicha yordamchingizman. Tushunmagan qoida, so'z yoki gap bo'lsa — o'zbek tilida so'rang.</div>
+    ch.innerHTML = `<div class="bub ai">Salom, ${esc(S.me.user.name)}! Men ingliz tili bo'yicha yordamchingizman. Tushunmagan qoida, so'z yoki gap bo'lsa — o'zbek tilida so'rang.</div>
       ${S.chat.length ? "" : `<div class="qs">${quick.map((q) => `<button>${esc(q)}</button>`).join("")}</div>`}
       ${S.chat.map((m) => `<div class="bub ${m.role === "user" ? "me" : m.role === "sys" ? "sys" : "ai"}">${esc(m.content)}</div>`).join("")}
       ${S.typing ? '<div class="bub ai dots"><span></span><span></span><span></span></div>' : ""}`;
@@ -1998,13 +2199,13 @@ function viewTextChat() {
 }
 function viewVoiceHome() {
   $("#aibody").innerHTML = `
-    ${SR && canSpeak ? "" : `<div class="card" style="background:var(--coin-bg);margin-bottom:12px">⚠️ Ovozli suhbat uchun brauzer mikrofon va ovozni qo'llab-quvvatlashi kerak. <b>Google Chrome</b>'da oching.</div>`}
+    ${SR && canSpeak ? "" : `<div class="card" style="background:var(--coin-bg);margin-bottom:12px">Ovozli suhbat uchun brauzer mikrofon va ovozni qo'llab-quvvatlashi kerak. <b>Google Chrome</b>'da oching.</div>`}
     <div class="card vtut"><b class="vtt">Kim bilan gaplashasiz?</b>
-      <div class="vtg">${["girl", "boy"].map((k) => `<button class="vtc ${tutorKind() === k ? "on" : ""}" data-tut="${k}">${tutorSVG(k, 72)}<b>${TUTORS[k].name}</b><small>${TUTORS[k].hint}</small><span class="vtp" data-hear="${k}" role="button" aria-label="Ovozini eshitish">🔊 Eshitish</span></button>`).join("")}</div>
+      <div class="vtg">${["girl", "boy"].map((k) => `<button class="vtc ${tutorKind() === k ? "on" : ""}" data-tut="${k}">${tutorSVG(k, 72)}<b>${TUTORS[k].name}</b><small>${TUTORS[k].hint}</small><span class="vtp" data-hear="${k}" role="button" aria-label="Ovozini eshitish">Eshitish</span></button>`).join("")}</div>
       <p class="muted" style="font-size:13px;margin-top:10px">Mavzuni tanlang, mikrofonni bosib inglizcha gapiring — ${TUTORS[tutorKind()].name} ovozda javob beradi.</p></div>
-    <div class="vgrid">${TALKS.map((t) => `<button class="card vtopic" data-t="${t.id}"><span>${t.e}</span><b>${t.t}</b><small class="muted">${t.lines.length} ta savol-javob</small></button>`).join("")}
-      <button class="card vtopic free" data-t="free"><span>🗣</span><b>Erkin suhbat</b><small class="muted">AI bilan istalgan mavzuda</small></button></div>
-    <p class="muted" style="font-size:13px;margin-top:12px;text-align:center">🎙 Mikrofonga ruxsat so'raladi · gaplaringiz matn ko'rinishida ham chiqadi</p>`;
+    <div class="vgrid">${TALKS.map((t) => `<button class="card vtopic" data-t="${t.id}"><span>${ei(t.e)}</span><b>${t.t}</b><small class="muted">${t.lines.length} ta savol-javob</small></button>`).join("")}
+      <button class="card vtopic free" data-t="free"><span>${ei("🗣")}</span><b>Erkin suhbat</b><small class="muted">AI bilan istalgan mavzuda</small></button></div>
+    <p class="muted" style="font-size:13px;margin-top:12px;text-align:center">Mikrofonga ruxsat so'raladi · gaplaringiz matn ko'rinishida ham chiqadi</p>`;
   document.querySelectorAll(".vtopic").forEach((b) => (b.onclick = () => startTalk(b.dataset.t)));
   document.querySelectorAll(".vtc").forEach((b) => (b.onclick = (e) => {
     const k = b.dataset.tut;
@@ -2021,11 +2222,11 @@ function startTalk(id) {
   const d = document.createElement("div");
   d.className = "full vfull";
   d.innerHTML = `<div class="in">
-    <div class="lh" style="color:#fff"><button class="x" id="vx" style="color:#fff">${IC.x}</button><b style="flex:1">${topic ? topic.e + " " + topic.t : "🗣 Erkin suhbat"}</b><span class="vtime" id="vt">00:00</span></div>
+    <div class="lh" style="color:#fff"><button class="x" id="vx" style="color:#fff">${IC.x}</button><b style="flex:1">${topic ? topic.t : "Erkin suhbat"}</b><span class="vtime" id="vt">00:00</span></div>
     <div class="vavb" id="vav">${tutorSVG(TK, 110)}</div><div class="vname">${TUTORS[TK].name}</div>
     <div class="vlog" id="vlog"></div>
     <div class="vint" id="vint"></div>
-    <div class="vbar"><button class="vbtn" id="vhint">💡</button><button class="vmic" id="vmic" aria-label="Gapirish">🎙</button><button class="vbtn" id="vskip">⏭</button></div>
+    <div class="vbar"><button class="vbtn" id="vhint">${ei("💡")}</button><button class="vmic" id="vmic" aria-label="Gapirish">${ei("🎙")}</button><button class="vbtn" id="vskip">${ei("⏭")}</button></div>
     <p class="vsub" id="vsub">${TUTORS[TK].name} gapirmoqda…</p></div>`;
   document.body.appendChild(d); document.body.style.overflow = "hidden";
   const timer = setInterval(() => { const s = Math.floor((Date.now() - T.start) / 1000); $("#vt").textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }, 1000);
@@ -2054,7 +2255,7 @@ function startTalk(id) {
   $("#vhint").onclick = () => {
     if (T.free) return toast("Masalan: \"Tell me about your day\" yoki \"Let's talk about food\"", 3500);
     const L = topic.lines[Math.min(T.i, topic.lines.length - 1)];
-    toast(`💡 Masalan: "${L[3]}"`, 3500); say(L[3], true);
+    toast(`Masalan: "${L[3]}"`, 3500); say(L[3], true);
   };
   $("#vskip").onclick = () => { if (T.free) return; if (T.busy) return; log("tip", `O'tkazib yuborildi. Namuna: "${topic.lines[T.i][3]}"`); next(); };
   $("#vmic").onclick = () => {
@@ -2070,11 +2271,11 @@ function startTalk(id) {
       const L = topic.lines[T.i];
       if (talkOk([text, ...(alts || [])], L[2])) {
         T.ok += T.tries === 0 ? 1 : 0.5;
-        log("good", ["👍 Zo'r!", "🎉 Barakalla!", "✅ To'g'ri!", "🔥 Ajoyib!"][T.i % 4]);
+        log("good", ["Zo'r!", "Barakalla!", "To'g'ri!", "Ajoyib!"][T.i % 4]);
         next();
       } else {
         T.tries++;
-        log("tip", T.tries >= 2 ? `Hechqisi yo'q! Shunday desa bo'ladi: "${L[3]}"` : `🤔 Tushunmadim. Yana urinib ko'ring. Masalan: "${L[3]}"`);
+        log("tip", T.tries >= 2 ? `Hechqisi yo'q! Shunday desa bo'ladi: "${L[3]}"` : `Tushunmadim. Yana urinib ko'ring. Masalan: "${L[3]}"`);
         if (T.tries >= 2) next(); else say(L[3], true);
       }
     }, $("#vmic"), (t) => { $("#vint").textContent = t; });
@@ -2090,7 +2291,7 @@ function startTalk(id) {
     const main = parts.filter((x) => !/^tip:/i.test(x.trim())).join(" ").trim();
     T.msgs.push({ role: "assistant", content: r.text });
     log("ai", main);
-    if (tip) log("tip", "💡 " + tip.replace(/^tip:\s*/i, ""));
+    if (tip) log("tip", tip.replace(/^tip:\s*/i, ""));
     T.ok = Math.min(10, T.ok + 1);
     speak(main);
   }
@@ -2099,8 +2300,8 @@ function startTalk(id) {
     const total = T.free ? Math.max(1, T.msgs.filter((m) => m.role === "user").length) : topic.lines.length;
     const correct = Math.round(T.ok);
     const r = await api("practice", { correct, total });
-    d.querySelector(".in").innerHTML = `<div class="end" style="color:#fff"><div class="em">🎙</div><h2>Suhbat tugadi!</h2>
-      <p style="opacity:.85">${topic ? topic.e + " " + topic.t : "Erkin suhbat"} · ${$("#vt") ? $("#vt").textContent : ""}</p>
+    d.querySelector(".in").innerHTML = `<div class="end" style="color:#fff"><div class="em">${ei("🎙")}</div><h2>Suhbat tugadi!</h2>
+      <p style="opacity:.85">${topic ? topic.t : "Erkin suhbat"} · ${$("#vt") ? $("#vt").textContent : ""}</p>
       <div class="res"><div><b>${T.free ? total : `${correct}/${total}`}</b><small>${T.free ? "GAP" : "TO'G'RI"}</small></div><div><b style="color:#FFC768">+${r.coins || 0}</b><small>COIN</small></div><div><b>${T.log.filter((x) => x.who === "me").length}</b><small>GAPIRDINGIZ</small></div></div>
       <button class="btn" id="vbk" style="max-width:360px">Davom etish</button></div>`;
     $("#vbk").onclick = () => { close(); refresh(); };
@@ -2206,7 +2407,7 @@ function sardorSVG() {
 function viewLiveHome() {
   const lv = liveLevel();
   $("#aibody").innerHTML = `
-    ${SR && canSpeak ? "" : `<div class="card" style="background:var(--coin-bg);margin-bottom:12px">⚠️ Video suhbat uchun brauzer mikrofon va ovozni qo'llab-quvvatlashi kerak. <b>Google Chrome</b>'da oching.</div>`}
+    ${SR && canSpeak ? "" : `<div class="card" style="background:var(--coin-bg);margin-bottom:12px">Video suhbat uchun brauzer mikrofon va ovozni qo'llab-quvvatlashi kerak. <b>Google Chrome</b>'da oching.</div>`}
     <div class="zvhero"><div class="zvav">${sardorSVG()}</div>
       <div class="zvtx"><span class="zvlive"><i></i>JONLI</span><b>Suxrob bilan yuzma-yuz</b>
       <p>Xuddi video qo'ng'iroqdagidek inglizcha gaplashing. Mikrofonni bosib turish shart emas — Suxrob gapirib bo'lgach, o'zi sizni tinglaydi.</p></div></div>
@@ -2214,8 +2415,8 @@ function viewLiveHome() {
       <div class="zvchips">${LIVE_LEVELS.map((l) => `<button data-lv="${l}" class="${l === lv ? "on" : ""}">${l}</button>`).join("")}</div>
       <p class="muted" style="font-size:12.5px;margin:8px 0 0">Suxrob shu darajaga mos so'zlar bilan gapiradi.</p></div>
     <b class="vtt" style="display:block;margin:16px 2px 8px">Mavzu tanlang</b>
-    <div class="vgrid">${LIVE_TOPICS.map((t) => `<button class="card vtopic" data-lt="${t.id}"><span>${t.e}</span><b>${t.t}</b></button>`).join("")}</div>
-    <p class="muted" style="font-size:13px;margin-top:12px;text-align:center">🎧 Quloqchin bilan gaplashsangiz yaxshiroq eshitadi</p>`;
+    <div class="vgrid">${LIVE_TOPICS.map((t) => `<button class="card vtopic" data-lt="${t.id}"><span>${ei(t.e)}</span><b>${t.t}</b></button>`).join("")}</div>
+    <p class="muted" style="font-size:13px;margin-top:12px;text-align:center">Quloqchin bilan gaplashsangiz yaxshiroq eshitadi</p>`;
   document.querySelectorAll(".zvchips button").forEach((b) => (b.onclick = () => { LS.set("zl-live-lvl", b.dataset.lv); viewLiveHome(); }));
   document.querySelectorAll("[data-lt]").forEach((b) => (b.onclick = () => startLive(b.dataset.lt)));
 }
@@ -2234,16 +2435,16 @@ function startLive(id) {
       <div class="zvbg"></div>
       <div class="zvchar" id="lchar">${sardorSVG()}</div>
       <video class="zvself" id="lself" playsinline muted autoplay></video>
-      <span class="zvlvl">${topic.e} ${topic.t} · ${lvl}</span>
+      <span class="zvlvl">${topic.t} · ${lvl}</span>
       <div class="zvcc" id="lcc"></div>
     </div>
     <div class="zvtip" id="ltip"></div>
     <div class="zvbar">
-      <button class="zvb" id="lcam" aria-label="Kamera">📷<small>Kamera</small></button>
+      <button class="zvb" id="lcam" aria-label="Kamera">${ei("📷")}<small>Kamera</small></button>
       <button class="zvb" id="lccb" aria-label="Subtitr">CC<small>Subtitr</small></button>
-      <button class="zvmic" id="lmic" aria-label="Gapirish"><span class="zvwave"><i></i><i></i><i></i><i></i><i></i></span><b>🎙</b></button>
-      <button class="zvb" id="lhint" aria-label="Yordam">💡<small>Yordam</small></button>
-      <button class="zvb end" id="lend" aria-label="Tugatish">📞<small>Tugatish</small></button>
+      <button class="zvmic" id="lmic" aria-label="Gapirish"><span class="zvwave"><i></i><i></i><i></i><i></i><i></i></span><b>${ei("🎙")}</b></button>
+      <button class="zvb" id="lhint" aria-label="Yordam">${ei("💡")}<small>Yordam</small></button>
+      <button class="zvb end" id="lend" aria-label="Tugatish">${ei("📞")}<small>Tugatish</small></button>
     </div>
     <p class="zvsub" id="lsub"></p></div>`;
   document.body.appendChild(d); document.body.style.overflow = "hidden";
@@ -2302,7 +2503,7 @@ function startLive(id) {
     const tip = parts.filter((x) => /^tip:/i.test(x)).join(" ").replace(/^tip:\s*/i, "");
     const main = parts.filter((x) => !/^tip:/i.test(x)).join(" ").trim() || "Sorry, could you say that again?";
     L.msgs.push({ role: "assistant", content: r.text });
-    if (tip) { L.tips.push(tip); $("#ltip").innerHTML = `<b>💡 Maslahat</b>${esc(tip)}`; $("#ltip").classList.add("on"); setTimeout(() => $("#ltip") && $("#ltip").classList.remove("on"), 9000); }
+    if (tip) { L.tips.push(tip); $("#ltip").innerHTML = `<b>Maslahat</b>${esc(tip)}`; $("#ltip").classList.add("on"); setTimeout(() => $("#ltip") && $("#ltip").classList.remove("on"), 9000); }
     showCC(main);
     speak(main, listen);
   }
@@ -2316,7 +2517,7 @@ function startLive(id) {
   $("#lccb").onclick = () => { L.cc = !L.cc; LS.set("zl-live-cc", L.cc ? "1" : "0"); $("#lccb").classList.toggle("on", L.cc); if (!L.cc) $("#lcc").innerHTML = ""; };
   $("#lhint").onclick = () => {
     const ideas = { A1: "I don't understand. Can you say it again, please?", A2: "Can you speak more slowly, please?", B1: "Sorry, what does that word mean?", B2: "Could you give me an example?", C1: "Could you rephrase that?" };
-    toast(`💡 Ayting: "${ideas[lvl]}" yoki o'zbekcha so'rang — Suxrob tushuntiradi`, 4500);
+    toast(`Ayting: "${ideas[lvl]}" yoki o'zbekcha so'rang — Suxrob tushuntiradi`, 4500);
   };
   $("#lcam").onclick = async () => {
     const v = $("#lself");
@@ -2330,9 +2531,9 @@ function startLive(id) {
     const total = Math.max(1, L.turns), correct = Math.min(10, L.turns);
     const r = L.turns ? await api("practice", { correct, total }) : { coins: 0 };
     d.querySelector(".zvwrap").innerHTML = `<div class="end" style="color:#fff"><div class="zvend">${sardorSVG()}</div><h2>Zo'r suhbat bo'ldi!</h2>
-      <p style="opacity:.85">${topic.e} ${topic.t} · ${lvl} · ${$("#ltm") ? $("#ltm").textContent : ""}</p>
+      <p style="opacity:.85">${topic.t} · ${lvl} · ${$("#ltm") ? $("#ltm").textContent : ""}</p>
       <div class="res"><div><b>${L.turns}</b><small>GAPIRDINGIZ</small></div><div><b style="color:#FFC768">+${r.coins || 0}</b><small>COIN</small></div><div><b>${L.tips.length}</b><small>MASLAHAT</small></div></div>
-      ${L.tips.length ? `<div class="zvtips"><b>💡 Suxrobning maslahatlari</b>${L.tips.slice(-5).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
+      ${L.tips.length ? `<div class="zvtips"><b>Suxrobning maslahatlari</b>${L.tips.slice(-5).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
       <button class="btn" id="lbk" style="max-width:360px">Davom etish</button></div>`;
     $("#lbk").onclick = () => { closeFull(); refresh(); };
   }
@@ -2360,7 +2561,7 @@ const AVC = ["#FFB020", "#7C9CFF", "#F08A8A", "#36C28A", "#B58CF2", "#4CC3E8", "
 async function viewRating() {
   S.rtab = S.rtab || "league";
   $("#main").innerHTML = `<h2 class="t">${S.rtab === "league" ? "Haftalik liga" : "Umumiy reyting"}</h2>
-    <div class="vseg"><button data-r="league" class="${S.rtab === "league" ? "on" : ""}">🏅 Liga</button><button data-r="all" class="${S.rtab === "all" ? "on" : ""}">🌍 Umumiy reyting</button></div><div id="rt"></div>`;
+    <div class="vseg"><button data-r="league" class="${S.rtab === "league" ? "on" : ""}">Liga</button><button data-r="all" class="${S.rtab === "all" ? "on" : ""}">Umumiy reyting</button></div><div id="rt"></div>`;
   document.querySelectorAll(".vseg [data-r]").forEach((b) => (b.onclick = () => { S.rtab = b.dataset.r; viewRating(); }));
   if (S.rtab === "league") return viewLeague($("#rt"));
   $("#rt").innerHTML = `<div class="dots" style="text-align:center;padding:30px"><span></span><span></span><span></span></div>`;
@@ -2369,11 +2570,11 @@ async function viewRating() {
   const medal = ["🥇", "🥈", "🥉"];
   $("#rt").innerHTML = `<div class="rme"><div><div style="font-size:13px;opacity:.85">Sizning o'rningiz</div><b>${r.me.place}-o'rin</b></div>
       <div style="text-align:right"><div style="font-size:13px;opacity:.85">Bu hafta</div><b>${r.me.xp} coin</b></div></div>
-    <p class="muted" style="font-size:13px;margin-bottom:10px">⏳ Hafta tugashiga ${r.daysLeft} kun · barcha o'quvchilar orasida</p>
-    <div class="rl">${r.list.length ? r.list.map((x, i) => `<div class="ri ${x.me ? "me" : ""}"><span class="p">${medal[i] || x.place}</span>
+    <p class="muted" style="font-size:13px;margin-bottom:10px">Hafta tugashiga ${r.daysLeft} kun · barcha o'quvchilar orasida</p>
+    <div class="rl">${r.list.length ? r.list.map((x, i) => `<div class="ri ${x.me ? "me" : ""}"><span class="p ${i < 3 ? "top t" + (i + 1) : ""}">${x.place}</span>
       <span class="av" style="background:${AVC[i % AVC.length]}">${userPic(x, 38)}</span>
       <span class="nm">${esc(x.name)}${x.me ? " (siz)" : ""}</span><span class="xp">${x.xp} coin</span></div>`).join("")
-      : '<div class="card muted" style="text-align:center">Bu hafta hali hech kim coin yig\'madi. Birinchi bo\'ling! 🚀</div>'}</div>`;
+      : '<div class="card muted" style="text-align:center">Bu hafta hali hech kim coin yig\'madi. Birinchi bo\'ling!</div>'}</div>`;
 }
 
 
@@ -2385,25 +2586,25 @@ async function viewOktagon() {
   const medal = ["🥇", "🥈", "🥉"], w = r.week, left = Math.max(0, r.today.coinGames - r.today.played);
   const res = { win: ["G'alaba", "w"], lose: ["Mag'lubiyat", "l"], draw: ["Durrang", "d"] };
   $("#ok").innerHTML = `<div class="okhero">
-      <div class="okt">⚔️</div><h3>Bilim bellashuvi</h3>
+      <div class="okt">${ei("⚔️")}</div><h3>Bilim bellashuvi</h3>
       <p>Raqib bilan bir xil ${r.questions} ta savol. Kim to'g'ri va tezroq javob bersa — g'olib!</p>
       <div class="oks"><div><b>${w.coins}</b><small>Haftalik coin</small></div><div><b>${w.wins}/${w.games}</b><small>G'alabalar</small></div><div><b>${w.place ? "#" + w.place : "—"}</b><small>O'rin</small></div></div>
-      <button class="okplay" id="okp">⚡ O'YNASH</button>
-      <button class="okfr" id="okf">👥 Do'stni chaqirish</button>
+      <button class="okplay" id="okp">O'YNASH</button>
+      <button class="okfr" id="okf">Do'stni chaqirish</button>
       <p class="okn">${left ? `Bugun yana <b>${left}</b> ta o'yinga coin beriladi: g'alaba +${r.prize.win}, durrang +${r.prize.draw}, mag'lubiyat +${r.prize.lose}` : "Bugungi coinli o'yinlar tugadi — mashq uchun o'ynashingiz mumkin"}</p>
     </div>
-    <div class="oksteps">${[["🔎", "Tizim raqib topadi"], ["❓", `${r.questions} ta savol, har biriga ${r.seconds} soniya`], ["⚡", "Tez javob — ko'proq ball"], ["🏆", "Haftalik top 5 ga unvon"]].map(([e, t]) => `<div><span>${e}</span>${t}</div>`).join("")}</div>
-    ${r.challenges.length ? `<h3 class="okh">👥 Do'stlarga chaqiruvlarim</h3><div class="rl" style="margin-bottom:6px">${r.challenges.map((c) => c.result === "wait"
+    <div class="oksteps">${[["🔎", "Tizim raqib topadi"], ["❓", `${r.questions} ta savol, har biriga ${r.seconds} soniya`], ["⚡", "Tez javob — ko'proq ball"], ["🏆", "Haftalik top 5 ga unvon"]].map(([e, t]) => `<div><span>${ei(e)}</span>${t}</div>`).join("")}</div>
+    ${r.challenges.length ? `<h3 class="okh">Do'stlarga chaqiruvlarim</h3><div class="rl" style="margin-bottom:6px">${r.challenges.map((c) => c.result === "wait"
       ? `<div class="ri okr"><span class="okres d">Kutilmoqda</span><span class="nm">Siz: ${c.score} ball</span><button class="chip okshr" data-u="${esc(c.url)}" data-s="${c.score}">Yuborish</button></div>`
       : `<div class="ri okr"><span class="okres ${res[c.result][1]}">${res[c.result][0]}</span><span class="nm">vs ${esc(c.opp_name || "Do'st")}</span><span class="xp">${c.score} : ${c.opp_score}</span></div>`).join("")}</div>` : ""}
     <div class="okcols"><div>
-      <h3 class="okh">🏆 Haftalik reyting <small class="muted">· ${r.daysLeft} kun qoldi</small></h3>
-      <div class="rl">${r.list.length ? r.list.map((x, i) => `<div class="ri ${x.me ? "me" : ""}"><span class="p">${medal[i] || x.place}</span>
+      <h3 class="okh">Haftalik reyting <small class="muted">· ${r.daysLeft} kun qoldi</small></h3>
+      <div class="rl">${r.list.length ? r.list.map((x, i) => `<div class="ri ${x.me ? "me" : ""}"><span class="p ${i < 3 ? "top t" + (i + 1) : ""}">${x.place}</span>
         <span class="av" style="background:${AVC[i % AVC.length]}">${userPic(x, 38)}</span>
         <span class="nm">${esc(x.name)}${x.me ? " (siz)" : ""}${x.title ? `<em class="ttl">${x.title}</em>` : ""}</span><span class="xp">${x.wins} g'alaba</span></div>`).join("")
-        : `<div class="card muted" style="text-align:center">Bu hafta hali hech kim o'ynamadi. Birinchi bo'ling! ⚔️</div>`}</div>
+        : `<div class="card muted" style="text-align:center">Bu hafta hali hech kim o'ynamadi. Birinchi bo'ling!</div>`}</div>
     </div><div>
-      <h3 class="okh">🕑 Oxirgi o'yinlarim</h3>
+      <h3 class="okh">Oxirgi o'yinlarim</h3>
       <div class="rl">${r.recent.length ? r.recent.map((x) => `<div class="ri okr"><span class="okres ${res[x.result][1]}">${res[x.result][0]}</span><span class="nm">vs ${esc(x.opp_name)}</span><span class="xp">${x.score} : ${x.opp_score}</span></div>`).join("")
         : `<div class="card muted" style="text-align:center">Hali o'yin yo'q</div>`}</div>
     </div></div>`;
@@ -2416,13 +2617,13 @@ function shareLink(url, text) {
   return { tg, copy: async () => { try { await navigator.clipboard.writeText(url); toast("Havola nusxalandi ✓"); } catch { prompt("Havolani nusxalang:", url); } } };
 }
 function shareDuel(url, score) {
-  const sh = shareLink(url, `⚔️ Men Zeehn Lingo Oktagonida ${score} ball oldim! Meni yuta olasanmi?`);
+  const sh = shareLink(url, `Men Zeehn Lingo Oktagonida ${score} ball oldim! Meni yuta olasanmi?`);
   const d = document.createElement("div");
   d.className = "dim";
   d.innerHTML = `<div class="sheet"><h2 class="t" style="margin-bottom:6px">Do'stingizga yuboring</h2><p class="muted" style="font-size:14px;margin-bottom:12px">Do'stingiz havolani ochib, xuddi shu savollarga javob beradi.</p>
     <div class="lnk">${esc(url)}</div>
-    <a class="btn tgb" href="${esc(sh.tg)}" target="_blank" rel="noopener">✈️ Telegram orqali yuborish</a>
-    <button class="btn ghost" id="cpy" style="margin-top:10px">📋 Havolani nusxalash</button>
+    <a class="btn tgb" href="${esc(sh.tg)}" target="_blank" rel="noopener">Telegram orqali yuborish</a>
+    <button class="btn ghost" id="cpy" style="margin-top:10px">Havolani nusxalash</button>
     <button class="btn ghost" id="shc" style="margin-top:10px">Yopish</button></div>`;
   document.body.appendChild(d);
   d.onclick = (e) => { if (e.target === d) d.remove(); };
@@ -2431,13 +2632,13 @@ function shareDuel(url, score) {
 async function startDuel(opts = {}) {
   const d = document.createElement("div");
   d.className = "full okfull";
-  d.innerHTML = `<div class="in"><div class="end" style="color:#fff"><div class="okradar"><span>⚔️</span></div><h2>${opts.challenge ? "Savollar tayyorlanmoqda…" : opts.token ? "Bellashuv boshlanmoqda…" : "Raqib qidirilmoqda…"}</h2><p style="opacity:.8">${opts.challenge ? "Avval siz o'ynaysiz, keyin do'stingizga yuborasiz" : opts.token ? "Do'stingiz bilan bir xil savollar" : "Siz darajasidagi o'quvchi topilmoqda"}</p></div></div>`;
+  d.innerHTML = `<div class="in"><div class="end" style="color:#fff"><div class="okradar"><span>${ei("⚔️")}</span></div><h2>${opts.challenge ? "Savollar tayyorlanmoqda…" : opts.token ? "Bellashuv boshlanmoqda…" : "Raqib qidirilmoqda…"}</h2><p style="opacity:.8">${opts.challenge ? "Avval siz o'ynaysiz, keyin do'stingizga yuborasiz" : opts.token ? "Do'stingiz bilan bir xil savollar" : "Siz darajasidagi o'quvchi topilmoqda"}</p></div></div>`;
   document.body.appendChild(d); document.body.style.overflow = "hidden";
   const [r] = await Promise.all([api("oktagon/start", opts), new Promise((ok) => setTimeout(ok, 1600))]);
   if (!r.ok) { closeFull(); toast(r.error || "Xatolik"); return; }
   const me = S.me.user, rv = r.rival, Q = r.questions, N = Q.length, LIM = r.seconds * 1000;
   const solo = !!rv.pending;
-  const pic = (u, sz) => (u.pending ? `<span class="okbot" style="width:${sz}px;height:${sz}px;font-size:${sz * 0.5}px">?</span>` : u.bot ? `<span class="okbot" style="width:${sz}px;height:${sz}px;font-size:${sz * 0.55}px">🤖</span>` : userPic(u, sz));
+  const pic = (u, sz) => (u.pending ? `<span class="okbot" style="width:${sz}px;height:${sz}px;font-size:${sz * 0.5}px">?</span>` : u.bot ? `<span class="okbot" style="width:${sz}px;height:${sz}px;font-size:${sz * 0.55}px">${ei("🤖")}</span>` : userPic(u, sz));
   d.querySelector(".in").innerHTML = `<div class="end okvs" style="color:#fff">
     <div class="okp1">${pic(me, 92)}<b>${esc(me.name)}</b><small>Siz</small></div>
     <div class="okvsb">VS</div>
@@ -2489,26 +2690,26 @@ async function startDuel(opts = {}) {
     const mmss = (ms) => { const x = Math.round(ms / 1000); return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`; };
     if (!f.ok) { closeFull(); toast(f.error || "Xatolik"); return; }
     if (f.challenge) {
-      const sh = shareLink(f.url, `⚔️ Men Zeehn Lingo Oktagonida ${f.score} ball oldim! Meni yuta olasanmi?`);
-      d.querySelector(".in").innerHTML = `<div class="end" style="color:#fff"><div class="em">📨</div><h2>Natijangiz: ${f.score} ball</h2>
-        <p style="opacity:.85">${f.correct}/${N} to'g'ri · ⏱ ${mmss(myT)}. Endi havolani do'stingizga yuboring — u xuddi shu savollarga javob beradi. Natija «Oktagon» bo'limida chiqadi.</p>
+      const sh = shareLink(f.url, `Men Zeehn Lingo Oktagonida ${f.score} ball oldim! Meni yuta olasanmi?`);
+      d.querySelector(".in").innerHTML = `<div class="end" style="color:#fff"><div class="em">${ei("📨")}</div><h2>Natijangiz: ${f.score} ball</h2>
+        <p style="opacity:.85">${f.correct}/${N} to'g'ri · ${mmss(myT)}. Endi havolani do'stingizga yuboring — u xuddi shu savollarga javob beradi. Natija «Oktagon» bo'limida chiqadi.</p>
         <div class="lnk" style="max-width:360px;width:100%;background:rgba(255,255,255,.12);color:#fff">${esc(f.url)}</div>
-        <a class="btn tgb" href="${esc(sh.tg)}" target="_blank" rel="noopener" style="max-width:360px">✈️ Telegram orqali yuborish</a>
-        <button class="btn ghost" id="okcp" style="max-width:360px;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">📋 Havolani nusxalash</button>
+        <a class="btn tgb" href="${esc(sh.tg)}" target="_blank" rel="noopener" style="max-width:360px">Telegram orqali yuborish</a>
+        <button class="btn ghost" id="okcp" style="max-width:360px;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">Havolani nusxalash</button>
         <button class="btn ghost" id="okc" style="max-width:360px;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">Yopish</button></div>`;
       $("#okcp").onclick = sh.copy; $("#okc").onclick = () => { closeFull(); refresh(); };
       return;
     }
     const big = { win: ["🏆", "G'alaba!", "Zo'r o'ynadingiz!"], lose: ["💪", "Mag'lubiyat", quit ? "Bellashuvni tark etdingiz" : "Keyingi safar albatta yutasiz!"], draw: ["🤝", "Durrang!", "Kuchlar teng keldi"] }[f.result];
-    d.querySelector(".in").innerHTML = `<div class="end" style="color:#fff"><div class="em">${big[0]}</div><h2>${big[1]}</h2><p style="opacity:.85">${big[2]}</p>
-      <div class="okfin"><div>${pic(me, 56)}<b>${f.score}</b><small>${f.correct}/${N} to'g'ri</small><small class="oktime">⏱ ${mmss(myT)}</small></div><span>:</span><div>${pic(rv, 56)}<b>${f.oppScore}</b><small>${f.oppCorrect}/${N} to'g'ri</small><small class="oktime">⏱ ${mmss(opT)}</small></div></div>
+    d.querySelector(".in").innerHTML = `<div class="end" style="color:#fff"><div class="em">${ei(big[0])}</div><h2>${big[1]}</h2><p style="opacity:.85">${big[2]}</p>
+      <div class="okfin"><div>${pic(me, 56)}<b>${f.score}</b><small>${f.correct}/${N} to'g'ri</small><small class="oktime">${ei("⏱")} ${mmss(myT)}</small></div><span>:</span><div>${pic(rv, 56)}<b>${f.oppScore}</b><small>${f.oppCorrect}/${N} to'g'ri</small><small class="oktime">${ei("⏱")} ${mmss(opT)}</small></div></div>
       <div class="res okres2"><div><b style="color:#FFC768">+${f.coins}</b><small>COIN</small></div><div><b>${mmss(myT)}</b><small>VAQTINGIZ</small></div><div><b>${(myT / N / 1000).toFixed(1)}s</b><small>O'RTACHA</small></div></div>
       ${f.coins ? "" : `<p style="opacity:.75;font-size:13px">Bugungi 10 ta coinli o'yin tugadi</p>`}
       ${r.friend ? `<p style="opacity:.85;font-size:13px">Natija ${esc(rv.name)}ga ham ko'rinadi va u ham coin oladi</p>` : ""}
-      <button class="btn" id="oka" style="max-width:360px;background:#C6FF3D;color:#0B1B4D;box-shadow:0 4px 0 #8DBF1F">⚡ Yana o'ynash</button>
+      <button class="btn" id="oka" style="max-width:360px;background:#C6FF3D;color:#0B1B4D;box-shadow:0 4px 0 #8DBF1F">Yana o'ynash</button>
       <button class="btn ghost" id="okc" style="max-width:360px;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">Yopish</button></div>`;
     $("#oka").onclick = () => { closeFull(); loadMe().then(() => { renderApp(); startDuel(r.friend ? { challenge: true } : {}); }); };
-    if (r.friend) $("#oka").textContent = "👥 Men ham do'stimni chaqiraman";
+    if (r.friend) $("#oka").textContent = "Men ham do'stimni chaqiraman";
     $("#okc").onclick = () => { closeFull(); refresh(); };
   }
   show();
@@ -2522,22 +2723,22 @@ async function viewGifts() {
   const st = { new: ["Kutilmoqda — akademiyadan oling", "n"], done: ["Berildi ✓", "d"], cancel: ["Bekor qilindi", "c"] };
   $("#gf").innerHTML = `<div class="gfhero"><div><small>Sizda</small><b>${IC.coin}${r.coins.toLocaleString("ru-RU")} coin</b></div>
       <p>Coin dars, so'z takrorlash, mashq, Oktagon va ketma-ket kunlar uchun yig'iladi. Coin yetgan sovg'a ochiladi.</p></div>
-    ${[[1, "🎁 Kundalik sovg'alar"], [2, "🎧 Gadjetlar"], [3, "💎 Katta sovg'alar"]].map(([t, h]) => { const gs = r.gifts.filter((g) => (g.tier || 1) === t); return gs.length ? `<h3 class="gfh">${h}</h3><div class="gfl">${gs.map((g) => {
+    ${[[1, "Kundalik sovg'alar"], [2, "Gadjetlar"], [3, "Katta sovg'alar"]].map(([t, h]) => { const gs = r.gifts.filter((g) => (g.tier || 1) === t); return gs.length ? `<h3 class="gfh">${h}</h3><div class="gfl">${gs.map((g) => {
       const can = r.coins >= g.cost, pct = Math.min(100, Math.floor((r.coins / g.cost) * 100));
       return `<div class="card gfi ${can ? "can" : ""} ${g.note ? "sup" : ""}"><span class="gfe"><img src="/lingo/gifts/${g.id}.jpg?v=4" alt="" loading="lazy"></span>
-        <div class="gft">${g.note ? `<em class="gfn">⭐ ${esc(g.note)}</em>` : ""}<b>${esc(g.name)}</b><small>${IC.coin}${g.cost.toLocaleString("ru-RU")} coin</small>
+        <div class="gft">${g.note ? `<em class="gfn">${ei("⭐")} ${esc(g.note)}</em>` : ""}<b>${esc(g.name)}</b><small>${IC.coin}${g.cost.toLocaleString("ru-RU")} coin</small>
           ${can ? "" : `<div class="gfp"><div style="width:${pct}%"></div></div><small class="muted">${pct}% · yana ${(g.cost - r.coins).toLocaleString("ru-RU")} coin</small>`}</div>
-        ${can ? `<button class="gfb" data-g="${g.id}">Olish</button>` : `<span class="gfl0">🔒</span>`}</div>`;
+        ${can ? `<button class="gfb" data-g="${g.id}">Olish</button>` : `<span class="gfl0">${ei("🔒")}</span>`}</div>`;
     }).join("")}</div>` : ""; }).join("")}
     <p class="muted" style="font-size:12px;text-align:center;margin:10px 0 18px">Sovg'alar va coin narxlari akademiya tomonidan o'zgartirilishi mumkin</p>
-    ${r.claims.length ? `<h3 class="okh">🎁 Mening sovg'alarim</h3><div class="rl">${r.claims.map((c) => `<div class="ri"><span class="p gfm"><img src="/lingo/gifts/${c.gift}.jpg?v=4" alt=""></span><span class="nm">${esc(c.name)}<em class="gfs ${st[c.status][1]}">${st[c.status][0]}</em></span><span class="xp">-${c.cost}</span></div>`).join("")}</div>` : ""}`;
+    ${r.claims.length ? `<h3 class="okh">Mening sovg'alarim</h3><div class="rl">${r.claims.map((c) => `<div class="ri"><span class="p gfm"><img src="/lingo/gifts/${c.gift}.jpg?v=4" alt=""></span><span class="nm">${esc(c.name)}<em class="gfs ${st[c.status][1]}">${st[c.status][0]}</em></span><span class="xp">-${c.cost}</span></div>`).join("")}</div>` : ""}`;
   $("#gf").querySelectorAll(".gfb").forEach((b) => (b.onclick = async () => {
     const g = r.gifts.find((x) => x.id === b.dataset.g);
     if (!confirm(`${g.name} uchun ${g.cost.toLocaleString("ru-RU")} coin sarflanadi. Davom etasizmi?`)) return;
     b.disabled = true;
     const x = await api("gifts/claim", { id: g.id });
     if (!x.ok) { b.disabled = false; return toast(x.error, 3000); }
-    toast("🎉 So'rov qabul qilindi! Sovg'ani akademiyadan olasiz", 3500);
+    toast("So'rov qabul qilindi! Sovg'ani akademiyadan olasiz", 3500);
     await loadMe(); renderApp();
   }));
 }
@@ -2547,18 +2748,18 @@ async function viewInvite() {
   $("#main").innerHTML = `<h2 class="t">Do'stlarni taklif qilish</h2><div id="iv"><div class="dots" style="text-align:center;padding:30px"><span></span><span></span><span></span></div></div>`;
   const r = await api("invite");
   if (!r.ok || S.tab !== "invite") return;
-  const sh = shareLink(r.url, `🎁 Zeehn Lingo'da ingliz tilini o'yin kabi o'rganamiz! Shu havola orqali ro'yxatdan o'tsang, ikkalamizga +${r.bonus} coin:`);
-  $("#iv").innerHTML = `<div class="ivhero"><div class="ive">🎁</div><h3>Do'st olib keling — ikkalangizga <span>+${r.bonus} coin</span></h3>
+  const sh = shareLink(r.url, `Zeehn Lingo'da ingliz tilini o'yin kabi o'rganamiz! Shu havola orqali ro'yxatdan o'tsang, ikkalamizga +${r.bonus} coin:`);
+  $("#iv").innerHTML = `<div class="ivhero"><div class="ive">${ei("🎁")}</div><h3>Do'st olib keling — ikkalangizga <span>+${r.bonus} coin</span></h3>
       <p>Do'stingiz havolangiz orqali ro'yxatdan o'tib, birinchi darsini tugatsa, sizga ham, unga ham ${r.bonus} coindan beriladi.</p>
       <div class="lnk">${esc(r.url)}</div>
-      <a class="btn tgb" href="${esc(sh.tg)}" target="_blank" rel="noopener">✈️ Telegram orqali yuborish</a>
-      <button class="btn ghost ivcp" id="ivcp">📋 Havolani nusxalash</button></div>
+      <a class="btn tgb" href="${esc(sh.tg)}" target="_blank" rel="noopener">Telegram orqali yuborish</a>
+      <button class="btn ghost ivcp" id="ivcp">Havolani nusxalash</button></div>
     <div class="grid2" style="margin-top:12px">
       <div class="card"><b style="color:var(--blue)">${r.total}</b><small>Taklif qilinganlar</small></div>
       <div class="card"><b style="color:#C98200">+${r.paid * r.bonus}</b><small>Olingan coin</small></div>
     </div>
-    <div class="oksteps" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[["🔗", "Havolani yuboring"], ["📝", "Do'stingiz ro'yxatdan o'tadi"], ["🎉", "1-darsdan keyin +" + r.bonus + " coin"]].map(([e, t]) => `<div><span>${e}</span>${t}</div>`).join("")}</div>
-    ${r.friends.length ? `<h3 class="okh">👥 Taklif qilgan do'stlarim</h3><div class="rl">${r.friends.map((x, i) => `<div class="ri"><span class="av" style="background:${AVC[i % AVC.length]}">${userPic(x, 38)}</span><span class="nm">${esc(x.name)}</span>${x.paid ? `<span class="xp" style="color:#147A3D">✓ +${r.bonus}</span>` : `<span class="xp muted" style="font-size:12px">1-darsni kutyapmiz</span>`}</div>`).join("")}</div>` : `<div class="card muted" style="text-align:center;margin-top:12px">Hali hech kimni taklif qilmadingiz. Birinchi do'stingizga havola yuboring! 🚀</div>`}`;
+    <div class="oksteps" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[["🔗", "Havolani yuboring"], ["📝", "Do'stingiz ro'yxatdan o'tadi"], ["🎉", "1-darsdan keyin +" + r.bonus + " coin"]].map(([e, t]) => `<div><span>${ei(e)}</span>${t}</div>`).join("")}</div>
+    ${r.friends.length ? `<h3 class="okh">Taklif qilgan do'stlarim</h3><div class="rl">${r.friends.map((x, i) => `<div class="ri"><span class="av" style="background:${AVC[i % AVC.length]}">${userPic(x, 38)}</span><span class="nm">${esc(x.name)}</span>${x.paid ? `<span class="xp" style="color:#147A3D">✓ +${r.bonus}</span>` : `<span class="xp muted" style="font-size:12px">1-darsni kutyapmiz</span>`}</div>`).join("")}</div>` : `<div class="card muted" style="text-align:center;margin-top:12px">Hali hech kimni taklif qilmadingiz. Birinchi do'stingizga havola yuboring!</div>`}`;
   $("#ivcp").onclick = sh.copy;
 }
 
@@ -2578,7 +2779,7 @@ function editProfile() {
       <button class="btn" type="submit">Saqlash</button>
     </form>
     <div class="edsep"></div>
-    <h3 style="font-size:17px;font-weight:800;margin-bottom:12px">🔒 Parolni o'zgartirish</h3>
+    <h3 style="font-size:17px;font-weight:800;margin-bottom:12px">Parolni o'zgartirish</h3>
     <form id="pf">
       ${pwField("old", "Joriy parol", "current-password")}
       ${pwField("new", "Yangi parol", "new-password")}
@@ -2617,23 +2818,23 @@ function viewMe() {
   const m = S.me, all = lessons();
   $("#main").innerHTML = `<div class="card pf"><div class="pfph"><button class="phc" id="phBtn" aria-label="Profil rasmi">${m.user.photo ? `<img src="${esc(m.user.photo)}" alt="Profil rasmi">` : `<span class="phe">${IC.camera}<small>Rasm qo'yish</small></span>`}<span class="phedit">${IC.camera}</span></button></div>
       ${m.user.photo ? `<button class="chip" id="phDel" style="margin:4px auto 8px;background:var(--red-bg);color:var(--red)">Rasmni o'chirish</button>` : ""}
-      <h2 class="t" style="margin:0">${esc(m.user.name)}</h2><span class="chip" style="margin-top:6px">⭐ ${esc(m.tier.name)}</span></div>
+      <h2 class="t" style="margin:0">${esc(m.user.name)}</h2><span class="chip" style="margin-top:6px">${ei("⭐")} ${esc(m.tier.name)}</span></div>
     <div class="grid2">
       <div class="card"><b style="color:#C98200">${m.user.xp}</b><small>Jami coin</small></div>
-      <div class="card"><b style="color:#F2600C">${m.user.streak} 🔥</b><small>Ketma-ket kun</small></div>
+      <div class="card"><b style="color:#F2600C">${m.user.streak}</b><small>Ketma-ket kun</small></div>
       <div class="card"><b>${Object.keys(m.done).length} / ${all.length}</b><small>Darslar</small></div>
     </div>
-    <button class="card invside" id="meInv" style="margin-top:12px;width:100%"><span class="ise">🎁</span><span><b>Do'stingizni taklif qiling</b><small>Ikkalangizga +100 coin</small></span><span class="isa">›</span></button>
-    <h3 style="font-size:16px;font-weight:800;margin:18px 0 10px">🏅 Nishonlar <span class="muted" id="bgc" style="font-weight:600;font-size:14px"></span></h3>
+    <button class="card invside" id="meInv" style="margin-top:12px;width:100%"><span class="ise">${ei("🎁")}</span><span><b>Do'stingizni taklif qiling</b><small>Ikkalangizga +100 coin</small></span><span class="isa">›</span></button>
+    <h3 style="font-size:16px;font-weight:800;margin:18px 0 10px">Nishonlar <span class="muted" id="bgc" style="font-weight:600;font-size:14px"></span></h3>
     <div class="bgrid" id="bgs"><div class="dots" style="text-align:center;padding:20px;grid-column:1/-1"><span></span><span></span><span></span></div></div>
 
     <h3 style="font-size:16px;font-weight:800;margin:18px 0 4px">Xaritadagi qahramonim</h3><p class="muted" style="font-size:13px;margin-bottom:10px">Xaritada siz bilan birga yuradigan qahramon</p>
     <div class="avpick big" id="avp">${["boy", "girl"].map((k) => `<button data-av="${k}" class="${AV() === k ? "on" : ""}">${faceIcon(k, 56)}<b>${k === "girl" ? "Qiz bola" : "O'g'il bola"}</b></button>`).join("")}</div>
     <h3 style="font-size:16px;font-weight:800;margin:18px 0 10px">Ko'rinish</h3>
     <div id="pth">${themeHTML()}</div>
-    <div class="grid2" style="margin-top:18px;grid-template-columns:1fr 1fr 1fr"><button class="btn ghost" id="dSet">⚙️ Sozlamalar</button><button class="btn ghost" id="dNot">🔔 Bildirishnomalar</button><button class="btn ghost" id="dAb">ℹ️ Ilova haqida</button></div>
-    <button class="btn ghost" id="dLv" style="margin-top:10px">🎓 Darajalar (CEFR · IELTS)</button>
-    <button class="btn ghost" id="en" style="margin-top:10px">✏️ Profilni tahrirlash</button>
+    <div class="grid2" style="margin-top:18px;grid-template-columns:1fr 1fr 1fr"><button class="btn ghost" id="dSet">Sozlamalar</button><button class="btn ghost" id="dNot">Bildirishnomalar</button><button class="btn ghost" id="dAb">Ilova haqida</button></div>
+    <button class="btn ghost" id="dLv" style="margin-top:10px">Darajalar (CEFR · IELTS)</button>
+    <button class="btn ghost" id="en" style="margin-top:10px">Profilni tahrirlash</button>
     <button class="btn ghost" id="lo" style="margin-top:10px;color:var(--red)">Chiqish</button>`;
   $("#lo").onclick = logout;
   bindTheme($("#pth"));
@@ -2641,7 +2842,7 @@ function viewMe() {
   const pd = $("#phDel"); if (pd) pd.onclick = async () => { if (!confirm("Profil rasmini o'chirasizmi?")) return; await api("photo", { remove: true }); refresh(); };
   document.querySelectorAll("#avp [data-av]").forEach((b) => (b.onclick = async () => {
     const r = await api("profile", { avatar: b.dataset.av }); if (!r.ok) return toast(r.error);
-    toast(b.dataset.av === "girl" ? "Qahramon: qiz bola 👧" : "Qahramon: o'g'il bola 👦"); refresh();
+    toast(b.dataset.av === "girl" ? "Qahramon: qiz bola" : "Qahramon: o'g'il bola"); refresh();
   }));
   $("#en").onclick = editProfile;
   $("#meInv").onclick = () => go("invite");
@@ -2649,7 +2850,7 @@ function viewMe() {
   api("badges").then((r) => {
     if (!r.ok || S.tab !== "me" || !$("#bgs")) return;
     $("#bgc").textContent = `${r.done} / ${r.list.length}`;
-    $("#bgs").innerHTML = r.list.map((b) => `<div class="bdg ${b.done ? "on" : ""}" title="${esc(b.desc)}"><span class="bde">${b.e}</span><b>${esc(b.name)}</b><small>${esc(b.desc)}</small>
+    $("#bgs").innerHTML = r.list.map((b) => `<div class="bdg ${b.done ? "on" : ""}" title="${esc(b.desc)}"><span class="bde">${ei(b.e) || ei((BADGE_UI[b.id] || [])[0]) || ei("🏅")}</span><b>${esc(b.name)}</b><small>${esc(b.desc)}</small>
       ${b.done ? `<em class="bdk">✓ Olindi</em>` : `<div class="bdp"><div style="width:${Math.round((b.cur / b.n) * 100)}%"></div></div><small class="bdn">${b.cur} / ${b.n}</small>`}</div>`).join("");
   });
 }
@@ -2695,40 +2896,41 @@ const TIPS = [
 ];
 function viewHomeM() {
   const m = S.me, all = lessons(), next = all.find((l) => !m.done[l.id]), doneN = Object.keys(m.done).length;
-  const pct = Math.round((doneN / all.length) * 100), goal = 20, gp = Math.min(100, Math.round((m.todayXp / goal) * 100));
+  const goal = 20, gp = Math.min(100, Math.round((m.todayXp / goal) * 100));
+  const hr = new Date().getHours(), hi = hr < 5 ? "Xayrli tun" : hr < 11 ? "Xayrli tong" : hr < 18 ? "Xayrli kun" : "Xayrli kech";
+  const lvlP = m.tier.total ? Math.round((m.tier.done / m.tier.total) * 100) : 100;
+  const tile = (go_, ic, t, sub, badge = "") => `<button class="pt" data-go="${go_}"><span class="pti">${ic}</span><b>${t}${badge}</b><small>${sub}</small></button>`;
   $("#main").innerHTML = `
-    <p class="mgreet">Salom, <b>${esc(m.user.name)}</b></p>
-    <section class="mc mjour">
-      <div class="mch"><b>Mening yo'lim</b><button class="mlink" data-go="levels">${cefrOf(m.tier.name).c} · Darajalar ${MI.chev}</button></div>
-      <div class="mtrack">
-        <span class="mtl">${esc(m.tiers[0].name)}</span>
-        <div class="mline"><i style="width:${Math.max(3, pct)}%"></i><span class="mme" style="left:${Math.max(3, pct)}%">${userPic(m.user, 30)}</span><span class="mplane">🎓</span></div>
-        <span class="mtl r">${esc(m.tiers[m.tiers.length - 1].name)}</span>
-      </div>
-      <p class="mjs">${next ? `Keyingi: <b>${all.indexOf(next) + 1}-dars · ${esc(next.title)}</b>` : "Barcha darslar tugatildi! 🎉"}<span>${doneN}/${all.length}</span></p>
+    <div class="phd"><small>${hi}</small><h1>${esc(m.user.name)}</h1></div>
+    <section class="phero">
+      ${next ? `<small class="phk">${doneN ? "Davom etish" : "Boshlash"} · ${cefrOf(m.tier.name).c}</small>
+      <b>${all.indexOf(next) + 1}-dars: ${esc(next.title)}</b><p>${esc(next.unit.title)}</p>` : `<small class="phk">Kurs yakunlandi</small><b>Barcha darslar tugatildi</b><p>Takrorlash va mashqlar bilan mustahkamlang</p>`}
+      <div class="pbar"><i style="width:${Math.max(2, Math.round((doneN / all.length) * 100))}%"></i></div>
+      <div class="phf"><span>${doneN} / ${all.length} dars</span><button class="pbtn" id="mqGo">${IC.play}${next ? (doneN ? "Davom etish" : "Boshlash") : "Mashq qilish"}</button></div>
     </section>
-    <div class="mq3">
-      <button class="mc mq" id="mqGo"><span class="mqi f">${IC.play}</span><b>${doneN ? "Davom etish" : "Boshlash"}</b></button>
-      <button class="mc mq" id="mqRev"><span class="mqi">${MI.cards}</span><b>Takrorlash${m.words.due ? ` <em>${m.words.due}</em>` : ""}</b></button>
-      <button class="mc mq" data-go="words"><span class="mqi">${IC.book}</span><b>Lug'at</b></button>
-    </div>
-    <div class="mpromo">
-      <button class="mpc a" data-go="oktagon"><span class="mpi">${IC.swords}</span><span class="mart">⚔️</span><b>Oktagon</b><small>1 ga 1 bellashuv</small><span class="mpa">${MI.chev}</span></button>
-      <button class="mpc b" data-go="gifts"><span class="mpi">${MI.crown}</span><span class="mart c">${coin3d(62)}</span><b>Sovg'alar</b><small>${m.user.xp} coin</small><span class="mpa">${MI.chev}</span></button>
-    </div>
-    <button class="mc mrow" data-go="invite"><span class="mri">${MI.invite}</span><b>Do'stingizni taklif qiling</b><em class="mpill">+100 coin</em><span class="mrc">${MI.chev}</span></button>
-    <button class="mc mrow" data-go="ai"><span class="mri">${IC.ai}</span><b>AI ustoz bilan gaplashing</b><span class="mrc">${MI.chev}</span></button>
-    <section class="mc mgoal">
-      <svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" style="stroke:var(--off)" stroke-width="13"/><circle cx="60" cy="60" r="50" fill="none" stroke="${gp >= 100 ? "#1FB45A" : "#0046E0"}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${(gp / 100) * 314} 314" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" style="fill:var(--ink)">${gp}%</text></svg>
-      <div><b>Kunlik maqsad</b><p class="muted">${gp >= 100 ? "Bajarildi! Barakalla 🎉" : `${m.todayXp} / ${goal} coin · yana ${goal - m.todayXp}`}</p><span class="mfire">🔥 ${m.user.streak} kun ketma-ket</span></div>
+    <div class="psh"><h3>Bugungi maqsad</h3><span>${m.todayXp} / ${goal} coin</span></div>
+    <section class="pcard pgoal">
+      <svg viewBox="0 0 48 48" class="pring" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" style="stroke:var(--off)" stroke-width="5"/><circle cx="24" cy="24" r="19" fill="none" stroke="${gp >= 100 ? "#1FB45A" : "#0046E0"}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(gp / 100) * 119.4} 119.4" transform="rotate(-90 24 24)"/></svg>
+      <div style="flex:1;min-width:0"><b>${gp >= 100 ? "Maqsad bajarildi" : `Yana ${goal - m.todayXp} coin`}</b><small>${m.user.streak ? `${m.user.streak} kunlik seriya` : "Bugun seriyani boshlang"}</small></div>
+      <span class="ptag">${IC.flame}${m.user.streak}</span>
     </section>
-    <div class="msh"><h3>Kurs mavzulari</h3><button class="mlink" data-go="map">Barchasi ${MI.chev}</button></div>
-    <div class="mc mscroll">${S.course.units.map((u, ui) => { const dn = u.lessons.filter((l) => m.done[l.id]).length; return `<button class="mun" data-go="map"><span class="mue ${dn === u.lessons.length ? "d" : ""}">${UNIT_E[ui % UNIT_E.length]}</span><b>${esc(u.title)}</b><small>${dn}/${u.lessons.length} dars</small></button>`; }).join("")}</div>
-    <div class="msh"><h3>Foydali maslahatlar</h3></div>
-    <div class="mtips">${TIPS.map((t) => `<button class="mtip ${t[3]}" data-go="${t[4]}"><span class="mti">${t[0]}</span><b>${t[1]}</b><small>${t[2]}</small></button>`).join("")}</div>`;
-  document.querySelectorAll("#main [data-go]").forEach((b) => (b.onclick = () => go(b.dataset.go)));
+    <div class="psh"><h3>Mashg'ulotlar</h3></div>
+    <div class="pgrid2">
+      ${tile("review", IC.repeat, "Takrorlash", m.words.due ? "So'zlarni mustahkamlash" : "Bugun takror yo'q", m.words.due ? `<em class="pcnt">${m.words.due}</em>` : "")}
+      ${tile("ai", IC.bot, "AI ustoz", "Suxrob bilan gaplashing")}
+      ${tile("oktagon", IC.swords, "Oktagon", "1 ga 1 bellashuv")}
+      ${tile("gifts", IC.gift, "Sovg'alar", `${m.user.xp} coin`)}
+    </div>
+    <div class="psh"><h3>Darajangiz</h3><button class="plink" data-go="levels">Batafsil ${MI.chev}</button></div>
+    <button class="pcard prow" data-go="levels"><span class="pti">${IC.cap}</span><div style="flex:1;min-width:0"><b>${esc(m.tier.name)} · ${cefrOf(m.tier.name).c}</b><small>${m.tier.next ? `${esc(m.tier.next.name)} gacha ${m.tier.left} dars` : "Barcha darajalar tugatildi"}</small><div class="pbar s"><i style="width:${lvlP}%"></i></div></div></button>
+    <button class="pcard prow" data-go="words"><span class="pti">${IC.bookO}</span><div style="flex:1"><b>Lug'atim</b><small>${m.words.learned} ta yodlangan · ${m.words.learning} ta o'rganilmoqda</small></div><span class="prc">${MI.chev}</span></button>
+    <button class="pcard prow" data-go="invite"><span class="pti">${IC.users}</span><div style="flex:1"><b>Do'stingizni taklif qiling</b><small>Ikkalangizga +100 coin</small></div><span class="prc">${MI.chev}</span></button>`;
+  document.querySelectorAll("#main [data-go]").forEach((b) => (b.onclick = () => {
+    const g = b.dataset.go;
+    if (g === "review") return m.words.due ? startReview() : go("practice");
+    go(g);
+  }));
   $("#mqGo").onclick = fabAction;
-  $("#mqRev").onclick = () => (m.words.due ? startReview() : go("practice"));
 }
 function mRow(go_, icon, title, extra = "", cls = "") { return `<button class="mli ${cls}" data-go="${go_}"><span class="mri">${icon}</span><b>${title}</b>${extra}<span class="mrc">${MI.chev}</span></button>`; }
 function viewMeM() {
@@ -2743,7 +2945,7 @@ function viewMeM() {
     </section>
     <button class="mc mlvl" data-go="levels">
       <svg viewBox="0 0 60 60" class="mring" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="none" style="stroke:var(--off)" stroke-width="6"/><circle cx="30" cy="30" r="24" fill="none" stroke="#E8890C" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(lp / 100) * 151} 151" transform="rotate(-90 30 30)"/><text x="30" y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#B86A00">${lp}%</text></svg>
-      <span class="mlt"><b>Daraja: ${esc(t.name)} · ${cefrOf(t.name).c}</b><small>${t.next ? `${esc(t.next.name)} gacha ${t.left} dars qoldi` : t.left ? `Yakunigacha ${t.left} dars` : "Barcha darajalar tugatildi 🏆"}</small></span><span class="mrc">${MI.chev}</span></button>
+      <span class="mlt"><b>Daraja: ${esc(t.name)} · ${cefrOf(t.name).c}</b><small>${t.next ? `${esc(t.next.name)} gacha ${t.left} dars qoldi` : t.left ? `Yakunigacha ${t.left} dars` : "Barcha darajalar tugatildi"}</small></span><span class="mrc">${MI.chev}</span></button>
     <button class="mpc wide" data-go="gifts"><span class="mpi">${MI.crown}</span><span class="mwt"><b>Sovg'alar va bonuslar</b><small>${m.user.xp} coin · ${m.badges ? m.badges.length : 0} ta nishon</small></span><span class="mart c">${coin3d(56)}</span><span class="mpa">${MI.chev}</span></button>
     <section class="mc mlist"><h4>Hisob</h4>
       ${mRow("edit", MI.pen, "Profil ma'lumotlari")}
@@ -2794,7 +2996,7 @@ function heroSheet() {
   $("#hsc", d).onclick = () => d.remove();
   d.querySelectorAll("[data-av]").forEach((b) => (b.onclick = async () => {
     const r = await api("profile", { avatar: b.dataset.av }); if (!r.ok) return toast(r.error);
-    d.remove(); toast(b.dataset.av === "girl" ? "Qahramon: qiz bola 👧" : "Qahramon: o'g'il bola 👦"); refresh();
+    d.remove(); toast(b.dataset.av === "girl" ? "Qahramon: qiz bola" : "Qahramon: o'g'il bola"); refresh();
   }));
 }
 async function viewBadges() {
@@ -2802,7 +3004,7 @@ async function viewBadges() {
   const r = await api("badges");
   if (!r.ok || S.tab !== "badges") return;
   $("#bgc").textContent = `${r.done} / ${r.list.length}`;
-  $("#bgs").innerHTML = r.list.map((b) => `<div class="bdg ${b.done ? "on" : ""}"><span class="bde">${b.e}</span><b>${esc(b.name)}</b><small>${esc(b.desc)}</small>
+  $("#bgs").innerHTML = r.list.map((b) => `<div class="bdg ${b.done ? "on" : ""}"><span class="bde">${ei(b.e) || ei((BADGE_UI[b.id] || [])[0]) || ei("🏅")}</span><b>${esc(b.name)}</b><small>${esc(b.desc)}</small>
     ${b.done ? `<em class="bdk">✓ Olindi</em>` : `<div class="bdp"><div style="width:${Math.round((b.cur / b.n) * 100)}%"></div></div><small class="bdn">${b.cur} / ${b.n}</small>`}</div>`).join("");
 }
 
@@ -2835,9 +3037,9 @@ function viewSettings() {
   const flip = (id, key, after) => { const b = $("#" + id); b.onclick = async () => { const on = !b.classList.contains("on"); b.classList.toggle("on", on); b.setAttribute("aria-checked", on); setPref(key, on); after && after(on); }; };
   flip("tNot", "notif", async (on) => {
     if (on && "Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch {} }
-    toast(on ? "🔔 Eslatmalar yoqildi" : "Eslatmalar o'chirildi");
+    toast(on ? "Eslatmalar yoqildi" : "Eslatmalar o'chirildi");
   });
-  flip("tVib", "vib", (on) => { if (on) haptic(true); toast(on ? "📳 Javoblarda tebranish yoqildi" : "Tebranish o'chirildi"); });
+  flip("tVib", "vib", (on) => { if (on) haptic(true); toast(on ? "Javoblarda tebranish yoqildi" : "Tebranish o'chirildi"); });
   document.querySelectorAll("#sTheme [data-th2]").forEach((b) => (b.onclick = () => { applyTheme(b.dataset.th2); renderApp(); }));
   $("#sLang").onclick = () => toast("Hozircha faqat o'zbek tili. Rus tili tez orada 🇷🇺", 2600);
   $("#sPass").onclick = editProfile; $("#sEdit").onclick = editProfile;
@@ -2847,7 +3049,7 @@ function viewSettings() {
 function deleteAccount() {
   const d = document.createElement("div");
   d.className = "dim";
-  d.innerHTML = `<div class="sheet"><div style="font-size:42px;text-align:center">⚠️</div>
+  d.innerHTML = `<div class="sheet"><div style="font-size:42px;text-align:center">${ei("⚠️")}</div>
     <h2 class="t" style="text-align:center;margin:6px 0">Akkauntni o'chirasizmi?</h2>
     <p class="muted" style="text-align:center;font-size:14px;margin-bottom:14px">Barcha darslaringiz, coinlaringiz, so'zlaringiz, nishon va bellashuvlaringiz <b>butunlay o'chadi</b>. Buni qaytarib bo'lmaydi.</p>
     <form id="delf">${pwField("password", "Tasdiqlash uchun parolingiz", "current-password")}<p class="ferr" id="dfe"></p>
@@ -2885,8 +3087,8 @@ async function viewNotif() {
   bindBack();
   document.querySelectorAll(".mseg2 [data-n]").forEach((b) => (b.onclick = () => { S.ntab = b.dataset.n; viewNotif(); }));
   LS.set("zl-notif-seen", new Date().toISOString());
-  const empty = (e, t, x) => `<div class="mempty"><span>${e}</span><b>${t}</b><p class="muted">${x}</p></div>`;
-  const item = (e, title, text, t) => `<div class="mc mni"><span class="mne">${e}</span><div><b>${esc(title)}</b><p>${esc(text)}</p><small>${fmtDay(t)}</small></div></div>`;
+  const empty = (e, t, x) => `<div class="mempty"><span>${ei(e)}</span><b>${t}</b><p class="muted">${x}</p></div>`;
+  const item = (e, title, text, t) => `<div class="mc mni"><span class="mne">${ei(e) || ei("🔔")}</span><div><b>${esc(title)}</b><p>${esc(text)}</p><small>${fmtDay(t)}</small></div></div>`;
   if (S.ntab === "news") { $("#nl").innerHTML = NEWS.map((n) => item(n[1], n[2], n[3], n[0])).join(""); return; }
   $("#nl").innerHTML = `<div class="dots" style="text-align:center;padding:30px"><span></span><span></span><span></span></div>`;
   const r = await api("notifications");
@@ -3032,14 +3234,14 @@ function viewLevels() {
       <div><small class="muted">Sizning darajangiz</small><b>${esc(S.me.tier.name)} · ${cur.c}</b><small>IELTS taxminan <b>${cur.i}</b></small></div></section>
     <p class="muted" style="font-size:13px;margin:4px 2px 12px">Darajalar xalqaro CEFR shkalasi bo'yicha. IELTS ballari taxminiy moslik.</p>
     ${CEFR.map((x, i) => `<section class="mc lvc ${i === ci ? "cur" : i < ci ? "done" : ""}" style="--lc:${x.col};cursor:pointer" data-cefr="${i}" role="button" tabindex="0">
-      <div class="lvt"><span class="lvcode">${x.c}</span><div style="flex:1;min-width:0"><b>${x.n}</b><span class="lvi">IELTS ${x.i}</span></div>${i === ci ? `<em class="lvhere">📍 Siz shu yerdasiz</em>` : i < ci ? `<em class="lvok">✓</em>` : ""}</div>
-      <p>${x.d}</p><small class="lvgo">${i < ci ? "✓ Tugatilgan · darslarni ko'rish ›" : i === ci ? "▶ Darslarni davom ettirish ›" : "🔒 Oldingi darajani tugating"}</small></section>`).join("")}`;
+      <div class="lvt"><span class="lvcode">${x.c}</span><div style="flex:1;min-width:0"><b>${x.n}</b><span class="lvi">IELTS ${x.i}</span></div>${i === ci ? `<em class="lvhere">Siz shu yerdasiz</em>` : i < ci ? `<em class="lvok">✓</em>` : ""}</div>
+      <p>${x.d}</p><small class="lvgo">${i < ci ? "✓ Tugatilgan · darslarni ko'rish ›" : i === ci ? "▶ Darslarni davom ettirish ›" : "Oldingi darajani tugating"}</small></section>`).join("")}`;
   $("#sBack").onclick = () => history.length && S.prevTab ? go(S.prevTab) : go("home");
   // Daraja kartochkasini bosganda: xaritada shu darajaga o'tadi
   const LV = S.course.levels || [];
   document.querySelectorAll(".lvc[data-cefr]").forEach((el) => (el.onclick = () => {
     const i = +el.dataset.cefr;
-    if (i > ci) { toast(`Avval ${CEFR[ci].c} darajasini tugating 💪`); return; }
+    if (i > ci) { toast(`Avval ${CEFR[ci].c} darajasini tugating`); return; }
     const li = LV.findIndex((lv) => cefrOf(lv.name) === CEFR[i]);
     S.mapLv = li >= 0 ? li : null; S.scrolled = 1;
     go("map");
@@ -3060,7 +3262,7 @@ function drawCards() {
   const prog = `<span class="fcprog">${Math.min(r.done, r.goal)} / ${r.goal}</span>`;
   if (!c) {
     box.innerHTML = `<div class="mc fcard done"><div class="fch"><b>Bugungi so'zlar</b>${prog}</div>
-      <div class="fcend"><span>${r.done >= r.goal ? "🎉" : "✅"}</span><b>${r.done >= r.goal ? "Bugungi 20 ta so'z tugadi!" : "Hozircha takrorlash yo'q"}</b><p class="muted">${r.done >= r.goal ? `Bugun ${r.good} ta so'zni bildingiz. Ertaga yangi so'zlar kutadi.` : "Dars o'ting yoki lug'atdan so'z qo'shing — ular shu yerda chiqadi."}</p></div></div>${tiles}`;
+      <div class="fcend"><span>${ei(r.done >= r.goal ? "🎉" : "✅")}</span><b>${r.done >= r.goal ? "Bugungi 20 ta so'z tugadi!" : "Hozircha takrorlash yo'q"}</b><p class="muted">${r.done >= r.goal ? `Bugun ${r.good} ta so'zni bildingiz. Ertaga yangi so'zlar kutadi.` : "Dars o'ting yoki lug'atdan so'z qo'shing — ular shu yerda chiqadi."}</p></div></div>${tiles}`;
     return;
   }
   const cefr = c.level ? cefrOf(c.level).c : "";
@@ -3070,7 +3272,7 @@ function drawCards() {
       <h2 class="fcw">${esc(c.en)}</h2>
       <button class="fcph" id="fcsp">${c.phonetic ? esc(c.phonetic) + " " : ""}${IC.spk}</button>
       <div class="fcline"></div>
-      <div class="fcback ${S.reveal ? "on" : ""}" id="fcbk">${S.reveal ? `<b>${esc(c.uz)}</b>${c.example ? `<i>${esc(c.example)}</i>` : ""}` : `<span>👆 Tarjimasini ko'rish</span>`}</div>
+      <div class="fcback ${S.reveal ? "on" : ""}" id="fcbk">${S.reveal ? `<b>${esc(c.uz)}</b>${c.example ? `<i>${esc(c.example)}</i>` : ""}` : `<span>Tarjimasini ko'rish</span>`}</div>
     </div>
     <div class="fcbtn"><button class="fcno" id="fcno">Bilmayman</button><button class="fcyes" id="fcyes">Bilaman</button></div></div>${tiles}`;
   $("#fcsp").onclick = () => playWord(c.en, c.audio);
@@ -3118,7 +3320,7 @@ async function viewLeague(box) {
   if (r.result) {
     const up = r.result.move === "up";
     const d = document.createElement("div"); d.className = "dim";
-    d.innerHTML = `<div class="sheet" style="text-align:center"><div style="display:flex;justify-content:center">${SHIELD(r.tier, 90)}</div><h2 class="t" style="margin:12px 0 6px">${up ? `🎉 ${r.result.to} ligaga ko'tarildingiz!` : `${r.result.to} ligaga tushdingiz`}</h2><p class="muted">${up ? "O'tgan hafta top 5 ga kirdingiz. Barakalla!" : "Bu hafta ko'proq dars qilib, qayta ko'tariling 💪"}</p><button class="btn" id="lgok" style="margin-top:14px">Davom etish</button></div>`;
+    d.innerHTML = `<div class="sheet" style="text-align:center"><div style="display:flex;justify-content:center">${SHIELD(r.tier, 90)}</div><h2 class="t" style="margin:12px 0 6px">${up ? `${r.result.to} ligaga ko'tarildingiz!` : `${r.result.to} ligaga tushdingiz`}</h2><p class="muted">${up ? "O'tgan hafta top 5 ga kirdingiz. Barakalla!" : "Bu hafta ko'proq dars qilib, qayta ko'tariling"}</p><button class="btn" id="lgok" style="margin-top:14px">Davom etish</button></div>`;
     document.body.appendChild(d); $("#lgok", d).onclick = () => d.remove(); d.onclick = (e) => { if (e.target === d) d.remove(); };
   }
 }
