@@ -79,11 +79,14 @@ nav.tabs button.on{color:var(--ink);background:var(--card)}
 .cats button{flex:none;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:8px 14px 8px 8px;font-weight:600;font-size:14px;min-height:44px}
 .cats button.on{background:var(--ink);color:var(--bg)}
 .cats svg{width:32px;height:32px}
+.cats .ph{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.ph{display:block;object-fit:cover}
 h2.sec{font-size:26px;font-weight:700;margin:22px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding-bottom:40px}
 .rest{background:var(--card);border-radius:20px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s}
 .rest:hover{transform:translateY(-3px)}
-.rest .pic{height:140px;display:grid;place-items:center}
+.rest .pic{height:170px;overflow:hidden;background:var(--card)}
+.rest .pic .ph{width:100%;height:100%;transition:transform .35s}.rest:hover .pic .ph{transform:scale(1.05)}
 .rest .pic svg{width:110px;height:110px}
 .rest .bd{padding:12px 16px 16px}
 .rest h3{font-size:18px}
@@ -107,6 +110,9 @@ h2.sec{font-size:26px;font-weight:700;margin:22px 0 14px}
 .menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;padding:24px 0 50px}
 .dish{display:flex;gap:14px;background:var(--card);border-radius:18px;padding:14px;align-items:center}
 .dish svg{width:74px;height:74px;flex:none}
+.dish .dp{width:96px;height:96px;border-radius:16px;flex:none}
+.rhead .rh{width:110px;height:110px;border-radius:24px;border:3px solid #fff6}
+.cp{width:52px;height:52px;border-radius:14px;flex:none}
 .dish h3{font-size:16px}
 .dish p{margin:2px 0 8px;color:var(--mut);font-size:13.5px;line-height:1.4}
 .dish .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -194,6 +200,9 @@ const F={
  drink:c=>`<path d="M30 30h40l-5 56H35z" fill="#ffffffcc"/><path d="M33 44h34l-3 40H36z" fill="#e8492e"/><rect x="52" y="10" width="5" height="34" rx="2" fill="#2b2b2b" transform="rotate(12 54 27)"/><rect x="27" y="26" width="46" height="7" rx="3" fill="#fff"/>`,
  cake:c=>`<rect x="18" y="46" width="64" height="36" rx="8" fill="#f7c9d4"/><path d="M18 56c8 6 16-6 24 0s16-6 24 0 16-6 16 0" stroke="#fff" stroke-width="5" fill="none"/><rect x="18" y="66" width="64" height="8" fill="#8a4b2a"/><rect x="47" y="26" width="6" height="20" rx="2" fill="#5b8def"/><path d="M50 14c4 5 4 9 0 11-4-2-4-6 0-11z" fill="#ffb21e"/>`
 };
+const FIG={"plov": "43ac7aec-863a-464b-9bd7-3fe10e1ec95e", "toyosh": "365d2b3e-7518-4de0-9e90-ad77f2844a0b", "achchiq": "13896453-3845-40e5-ac0a-f0734beb3b9a", "choy": "28c14f74-f63d-4d86-b774-f7663a1a1ac2", "burger": "2a80a39b-f71b-4e4d-8e6a-348c228cb495", "dabl": "f4baae10-95b7-4556-8ad0-917de80d0a7f", "lavash": "0ad53be0-117e-410d-bf86-a35d7a86150b", "kola": "72bba2fa-a500-4d63-bc66-828f7f1020dc", "margarita": "22bc1171-eef7-4a02-89ff-8d434907ab88", "pepperoni": "50e4d7b4-5883-41ba-b4d0-18c57295d54f", "sezar": "e3d3b74a-f440-4ab0-9392-b1460f88fc95", "limonad": "3944275c-d814-46a4-abc0-8ad163df6cf3", "shashlik": "cae0c322-4fd1-4dc1-9cd3-8d0e3f78f2c4", "jigar": "edc2173e-6188-4529-906e-02e50ec928dd", "non": "2107da89-acc4-4891-a87e-bb8e3d752942", "ayron": "f3845f60-11c8-41cc-b628-579d47c13c0a", "somsa": "0b988ec3-372f-4dae-9b14-a03d8a33c866", "qovoq": "a3d17c9a-01a0-479d-9c74-51ecc28eccaf", "kartoshka": "ff3b8991-2821-4527-8acd-593e7077e485", "medovik": "51ec6475-fea5-4f6f-a318-496240ad0bd0", "napoleon": "06e56953-fb79-48de-88ab-aec12d57706e", "kapuchino": "8c34d87e-4456-434b-8f07-b29f0c4caf79", "mevali": "f3df1da9-c12a-426e-bcb2-55df1415f06e", "apelsin": "3f0a77f1-82d5-441d-999e-96a8a054fdad", "kokteyl": "3fa8f69d-3444-4cf3-939f-493d040447c3"},DP={"Choyxona oshi": "plov", "To'y oshi": "toyosh", "Achchiq-chuchuk": "achchiq", "Ko'k choy": "choy", "Klassik burger": "burger", "Dabl burger": "dabl", "Lavash": "lavash", "Kola 0.5": "kola", "Margarita": "margarita", "Pepperoni": "pepperoni", "Sezar salati": "sezar", "Limonad": "limonad", "Qo'y go'shti shashlik": "shashlik", "Jigar shashlik": "jigar", "Tandir non": "non", "Ayron": "ayron", "Go'shtli somsa": "somsa", "Qovoqli somsa": "qovoq", "Kartoshkali somsa": "kartoshka", "Medovik": "medovik", "Napoleon": "napoleon", "Kapuchino": "kapuchino", "Mevali salat": "mevali", "Apelsin sharbati": "apelsin", "Mevali kokteyl": "kokteyl", "Muzqaymoq": "kokteyl"},RP={"Osh Markazi": "plov", "Burger Uy": "burger", "Pitsa Lab": "margarita", "Shashlik Bog'i": "shashlik", "Somsa Tandir": "somsa", "Shirin Lahza": "medovik", "Sharbat Bar": "apelsin"},CP={"plov": "plov", "burger": "burger", "pizza": "margarita", "cake": "medovik", "drink": "limonad"};
+// Haqiqiy suratlar (AI bilan yaratilgan)
+const ph=(k,cls="")=>`<img class="ph ${cls}" src="https://www.figma.com/api/mcp/asset/${FIG[k]||FIG.plov}.jpg" alt="" loading="lazy">`;
 const ic=(k,bg)=>`<svg viewBox="0 0 100 100">${bg?`<rect width="100" height="100" rx="24" fill="${bg}"/>`:''}${F[k]()}</svg>`;
 const CATS=[["all","Hammasi","plov"],["milliy","Milliy taomlar","plov"],["fast","Fast food","burger"],["pitsa","Pitsa","pizza"],["shirin","Shirinliklar","cake"],["ichimlik","Ichimliklar","drink"]];
 const R=[
@@ -213,18 +222,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 function show(v){S.view=v;["Home","Rest","Orders","Courier"].forEach(x=>$("#v"+x).classList.toggle("hide",x.toLowerCase()!==v));document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===(v==="rest"?"home":v)));scrollTo(0,0);render()}
 function renderHome(){
- $("#cats").innerHTML=CATS.map(([id,n,k])=>`<button data-c="${id}" class="${S.cat===id?"on":""}">${ic(k)}${n}</button>`).join("");
+ $("#cats").innerHTML=CATS.map(([id,n,k])=>`<button data-c="${id}" class="${S.cat===id?"on":""}">${ph(CP[k]||"plov")}${n}</button>`).join("");
  const q=S.q.toLowerCase();
  const list=R.filter(r=>(S.cat==="all"||r.c===S.cat)&&(!q||r.n.toLowerCase().includes(q)||r.m.some(m=>m[0].toLowerCase().includes(q))));
  $("#secT").textContent=q?`"${S.q}" bo'yicha natijalar`:"Yaqin atrofdagi restoranlar";
- $("#rests").innerHTML=list.length?list.map(r=>`<button class="rest" data-r="${r.id}"><div class="pic" style="background:${r.col}">${ic(r.k)}</div><div class="bd"><h3>${r.n}</h3><div class="meta"><span><b>★ ${r.r}</b></span><span>${r.t}–${r.t+10} daq</span><span>Yetkazish ${fmt(r.fee)}</span></div>${r.t<=20?'<span class="tag" style="margin-top:8px">Tezkor</span>':""}</div></button>`).join(""):`<div class="empty">Hech narsa topilmadi</div>`;
+ $("#rests").innerHTML=list.length?list.map(r=>`<button class="rest" data-r="${r.id}"><div class="pic">${ph(RP[r.n])}</div><div class="bd"><h3>${r.n}</h3><div class="meta"><span><b>★ ${r.r}</b></span><span>${r.t}–${r.t+10} daq</span><span>Yetkazish ${fmt(r.fee)}</span></div>${r.t<=20?'<span class="tag" style="margin-top:8px">Tezkor</span>':""}</div></button>`).join(""):`<div class="empty">Hech narsa topilmadi</div>`;
 }
 const qty=id=>(S.cart.find(c=>c.id===id)||{}).q||0;
 function renderRest(){
  const r=R.find(x=>x.id===S.rest);if(!r)return;
  $("#rHead").style.background=r.col;
- $("#rHead").innerHTML=`<div class="wrap"><button class="back" id="back">← Orqaga</button>${ic(r.k)}<div><h1>${r.n}</h1><div style="opacity:.95">★ ${r.r} · ${r.t}–${r.t+10} daqiqa · yetkazish ${fmt(r.fee)}</div></div></div>`;
- $("#menu").innerHTML=r.m.map((m,i)=>{const id=r.id+"-"+i,qn=qty(id);return `<div class="dish">${ic(m[3],"var(--bg)")}<div style="flex:1"><h3>${m[0]}</h3><p>${m[1]}</p><div class="row"><span class="price">${fmt(m[2])}</span>${qn?`<div class="qty"><button data-m="${id}" data-d="-1" aria-label="Kamaytirish">−</button><b>${qn}</b><button data-m="${id}" data-d="1" aria-label="Ko'paytirish">+</button></div>`:`<button class="add" data-m="${id}" data-d="1" aria-label="Savatga qo'shish">+</button>`}</div></div></div>`}).join("");
+ $("#rHead").innerHTML=`<div class="wrap"><button class="back" id="back">← Orqaga</button>${ph(RP[r.n],"rh")}<div><h1>${r.n}</h1><div style="opacity:.95">★ ${r.r} · ${r.t}–${r.t+10} daqiqa · yetkazish ${fmt(r.fee)}</div></div></div>`;
+ $("#menu").innerHTML=r.m.map((m,i)=>{const id=r.id+"-"+i,qn=qty(id);return `<div class="dish">${ph(DP[m[0]],"dp")}<div style="flex:1"><h3>${m[0]}</h3><p>${m[1]}</p><div class="row"><span class="price">${fmt(m[2])}</span>${qn?`<div class="qty"><button data-m="${id}" data-d="-1" aria-label="Kamaytirish">−</button><b>${qn}</b><button data-m="${id}" data-d="1" aria-label="Ko'paytirish">+</button></div>`:`<button class="add" data-m="${id}" data-d="1" aria-label="Savatga qo'shish">+</button>`}</div></div></div>`}).join("");
 }
 function addItem(id,d){
  const [rid,i]=id.split("-").map(Number);const r=R.find(x=>x.id===rid),m=r.m[i];
@@ -238,7 +247,7 @@ function cartTotals(){const sub=S.cart.reduce((a,c)=>a+c.p*c.q,0);const r=S.cart
 function openCart(){
  const t=cartTotals();
  $("#drawer").innerHTML=`<div style="display:flex;align-items:center"><h2>Savat</h2><button class="x" id="close" aria-label="Yopish">×</button></div>`+
- (S.cart.length?`<div style="color:var(--mut)">${t.r.n}</div>`+S.cart.map(c=>`<div class="ci">${ic(c.k,"var(--card)")}<div class="grow"><b>${c.n}</b><div style="color:var(--mut);font-size:14px">${fmt(c.p)}</div></div><div class="qty" style="background:var(--card)"><button data-m="${c.id}" data-d="-1" aria-label="Kamaytirish">−</button><b>${c.q}</b><button data-m="${c.id}" data-d="1" aria-label="Ko'paytirish">+</button></div></div>`).join("")+
+ (S.cart.length?`<div style="color:var(--mut)">${t.r.n}</div>`+S.cart.map(c=>`<div class="ci">${ph(DP[c.n],"cp")}<div class="grow"><b>${c.n}</b><div style="color:var(--mut);font-size:14px">${fmt(c.p)}</div></div><div class="qty" style="background:var(--card)"><button data-m="${c.id}" data-d="-1" aria-label="Kamaytirish">−</button><b>${c.q}</b><button data-m="${c.id}" data-d="1" aria-label="Ko'paytirish">+</button></div></div>`).join("")+
  `<div class="sum"><span>Taomlar</span><span>${fmt(t.sub)}</span></div><div class="sum"><span>Yetkazib berish</span><span>${fmt(t.fee)}</span></div><div class="sum tot"><span>Jami</span><span>${fmt(t.tot)}</span></div>
  <label>Manzil<input id="adr" value="${esc(S.addr)}"></label>
  <label>Kuryerga izoh<textarea id="note" rows="2" placeholder="Masalan: 3-qavat, domofon 12"></textarea></label>
@@ -269,7 +278,7 @@ function renderOrders(){
  if(live){const p=prog(live),s=stepOf(p),left=Math.max(1,Math.ceil(live.dur*(1-p)));
   $("#track").innerHTML=`<div class="ord"><div class="map" id="mapBox">${mapSvg(p)}</div><div class="panel"><div style="color:var(--mut)">Buyurtma #${live.id} · ${live.rest}</div><div class="eta">${left} daqiqa</div><div style="color:var(--mut);font-size:14px">taxminiy yetib kelish vaqti</div><ul class="steps">${STEPS.map((t,i)=>`<li class="${i<s?"done":i===s?"now":""}"><i></i>${t}</li>`).join("")}</ul>${s>=2?`<div class="cour"><div class="ava">${live.cour[0][0]}</div><div><b>${live.cour[0]}</b> — kuryeringiz<div style="color:var(--mut);font-size:13.5px">${live.cour[1]}</div></div></div>`:""}<div style="margin-top:12px;font-size:14px;color:var(--mut)">Manzil: ${esc(live.addr)} · To'lov: ${live.pay}</div><div style="font-size:12.5px;color:var(--mut);margin-top:8px">Demo rejim: 1 soniya = 1 daqiqa</div></div></div>`}
  else $("#track").innerHTML="";
- $("#hist").innerHTML=S.orders.length?S.orders.map(o=>{const done=prog(o)>=1;return `<div class="hrow">${ic(o.k)}<div style="flex:1 1 200px"><b>#${o.id} · ${o.rest}</b><div style="color:var(--mut);font-size:14px">${o.items.map(i=>i.n+" ×"+i.q).join(", ")}</div></div><span class="st ${done?"ok":""}">${done?"Yetkazildi":STEPS[stepOf(prog(o))]}</span><b>${fmt(o.tot)}</b>${done?`<button class="btn ghost" data-re="${o.id}">Qayta buyurtma</button>`:""}</div>`}).join("").replace(/<svg /g,'<svg style="width:52px;height:52px" '):`<div class="empty">Hali buyurtma yo'q. Bosh sahifadan taom tanlang.</div>`;
+ $("#hist").innerHTML=S.orders.length?S.orders.map(o=>{const done=prog(o)>=1;return `<div class="hrow">${ph(RP[o.rest],"cp")}<div style="flex:1 1 200px"><b>#${o.id} · ${o.rest}</b><div style="color:var(--mut);font-size:14px">${o.items.map(i=>i.n+" ×"+i.q).join(", ")}</div></div><span class="st ${done?"ok":""}">${done?"Yetkazildi":STEPS[stepOf(prog(o))]}</span><b>${fmt(o.tot)}</b>${done?`<button class="btn ghost" data-re="${o.id}">Qayta buyurtma</button>`:""}</div>`}).join("").replace(/<svg /g,'<svg style="width:52px;height:52px" '):`<div class="empty">Hali buyurtma yo'q. Bosh sahifadan taom tanlang.</div>`;
 }
 function renderCourier(){
  const act=S.orders.filter(o=>prog(o)<1),done=S.orders.filter(o=>prog(o)>=1);
